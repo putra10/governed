@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOVERNED · Menu + Intro Redesign — 3 Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-mono:'IBM Plex Mono',monospace; --font-serif:'IBM Plex Serif',serif;
+  --color-bg:#f4f1e8; --color-surface:#fcfaf4; --surface-2:#ece8dc;
+  --color-border:#e0dacb; --color-border-light:#c6beac;
+  --color-text:#1a1813; --color-text-secondary:#454036; --color-text-muted:#6b6457;
+  --color-accent:#0f6e63; --color-red:#b22a1e; --color-amber:#92640b; --color-green:#2e7d32;
+  --shadow-md:0 2px 8px rgba(40,34,22,.10); --shadow-lg:0 8px 28px rgba(40,34,22,.14);
+  --news-paper:#efe7d2; --news-ink:#211c14; --news-muted:#5c5341; --news-rule:#3a3322; --news-accent:#7a1f12;
+}
+:root[data-theme="dark"]{
+  --color-bg:#16150f; --color-surface:#1f1d16; --surface-2:#2c2920;
+  --color-border:#3a3629; --color-border-light:#564f3c;
+  --color-text:#f6f3ea; --color-text-secondary:#d8d2c2; --color-text-muted:#a89f88;
+  --color-accent:#3fbfae; --color-red:#f0685c; --color-amber:#e0a93b; --color-green:#5fb55f;
+  --shadow-md:0 2px 8px rgba(0,0,0,.45); --shadow-lg:0 8px 28px rgba(0,0,0,.55);
+  --news-paper:#211d16; --news-ink:#ece3cf; --news-muted:#b3a886; --news-rule:#6b6045; --news-accent:#e8a14a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-mono);background:var(--surface-2);color:var(--color-text);min-height:100vh;padding:24px 14px 60px;transition:background .25s,color .25s}
+.head{max-width:430px;margin:0 auto 14px}
+.head h1{font-family:var(--font-serif);font-weight:700;font-size:19px}
+.head h1 small{display:block;font-family:var(--font-mono);font-weight:400;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--color-text-muted);margin-top:4px}
+.ctrls{display:flex;gap:6px;flex-wrap:wrap;max-width:430px;margin:0 auto 10px}
+.btn{font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border:1px solid var(--color-border-light);background:var(--color-surface);color:var(--color-text-secondary);cursor:pointer;border-radius:2px}
+.btn.on{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.hint{max-width:430px;margin:0 auto 14px;font-size:10px;color:var(--color-text-muted);line-height:1.6}
+.hint b{color:var(--color-text-secondary)}
+.phone{width:400px;max-width:100%;height:780px;margin:0 auto;border-radius:18px;overflow:hidden;background:var(--color-bg);box-shadow:var(--shadow-lg);border:1px solid var(--color-border-light)}
+.scr{height:100%;overflow-y:auto;scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
+.opt{display:none}.opt.on{display:block}
+.cap{max-width:430px;margin:14px auto 0;font-size:10px;line-height:1.7;color:var(--color-text-muted)}
+.cap b{color:var(--color-text)}
+
+/* ═══════ A · THE MORNING DESK ═══════ */
+.dk{min-height:780px;background:
+  radial-gradient(ellipse at 70% 20%, color-mix(in srgb,var(--color-amber) 6%,transparent), transparent 55%),
+  var(--surface-2);position:relative;overflow:hidden;padding:26px 20px}
+.dk .scrap{position:absolute;font-size:8px;color:var(--color-text-muted);opacity:.5;line-height:1.5;max-width:130px;font-style:italic}
+.dk .paperfold{background:var(--news-paper);color:var(--news-ink);border:1px solid var(--color-border-light);box-shadow:var(--shadow-lg);margin:60px 4px 0;padding:22px 20px 18px;transform:rotate(-1.2deg);position:relative}
+.dk .paperfold::after{content:"";position:absolute;left:0;right:0;top:54%;border-top:1px solid rgba(58,51,34,.25);box-shadow:0 2px 5px rgba(33,28,20,.12)}
+.dk .ring{position:absolute;width:58px;height:58px;border:6px solid rgba(122,80,30,.16);border-radius:50%;top:-22px;right:26px;transform:rotate(-8deg)}
+.dk .kick{font-family:var(--font-mono);font-size:7.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--news-muted);text-align:center}
+.dk .mast{font-family:var(--font-serif);font-weight:700;font-size:52px;text-align:center;letter-spacing:.01em;margin:6px 0 2px}
+.dk .tag{font-family:var(--font-serif);font-style:italic;font-size:12px;text-align:center;color:var(--news-muted);line-height:1.6;padding:0 8px}
+.dk .dl{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--news-muted);border-top:2px solid var(--news-rule);border-bottom:1px solid var(--news-rule);padding:4px 2px;margin-top:12px}
+.dk .memo{background:var(--color-surface);border:1px solid var(--color-border-light);box-shadow:var(--shadow-md);margin:26px 20px 0;padding:14px;transform:rotate(.8deg)}
+.dk .memo .mt{font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--color-text-muted);border-bottom:1px solid var(--color-border);padding-bottom:6px}
+.dk .memo .mb{font-size:10px;line-height:1.7;margin-top:8px;color:var(--color-text-secondary)}
+.dk .stampbtn{display:block;margin:30px auto 0;font-family:var(--font-mono);font-weight:700;font-size:15px;letter-spacing:.3em;text-transform:uppercase;color:var(--color-red);background:transparent;border:3px double var(--color-red);padding:14px 30px;transform:rotate(-2deg);cursor:pointer;transition:transform .12s}
+.dk .stampbtn:hover{transform:rotate(-2deg) scale(1.04)}
+.dk .links{display:flex;justify-content:center;gap:14px;margin-top:34px;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-muted)}
+.dk .links span{cursor:pointer;border-bottom:1px dotted var(--color-border-light);padding-bottom:2px}
+
+/* ═══════ B · OVERSIGHT TERMINAL ═══════ */
+.ov{min-height:780px;background:#0b0b0d;color:#e8e2d2;position:relative;overflow:hidden;padding:40px 26px;font-family:var(--font-mono)}
+.ov::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.014) 3px 4px);pointer-events:none}
+.ov .box{border:2px solid #e8e2d2;margin-top:60px}
+.ov .box .bt{background:#e8e2d2;color:#0b0b0d;font-weight:700;font-size:11px;letter-spacing:.2em;padding:8px 12px;text-align:center}
+.ov .box .bb{padding:16px 14px;font-size:10px;letter-spacing:.12em;text-align:center;line-height:2}
+.ov .big{font-weight:700;font-size:40px;letter-spacing:.06em;text-align:center;margin:44px 0 6px}
+.ov .sub{font-size:9px;letter-spacing:.3em;text-transform:uppercase;text-align:center;color:#8f8878}
+.ov .cmds{margin-top:56px;display:flex;flex-direction:column;gap:14px;font-size:12px;letter-spacing:.1em}
+.ov .cmd{cursor:pointer;padding:8px 4px}
+.ov .cmd b{color:#ff2d18;margin-right:10px}
+.ov .cmd.primary{border:1px solid #e8e2d2;padding:12px 14px;font-weight:700}
+.ov .cmd.primary:hover{background:#e8e2d2;color:#0b0b0d}
+.ov .cmd.primary:hover b{color:#b8231a}
+.ov .foot{position:absolute;bottom:26px;left:26px;right:26px;display:flex;justify-content:space-between;font-size:7.5px;letter-spacing:.18em;color:#8f8878;text-transform:uppercase}
+.ov .cursor{display:inline-block;width:8px;height:14px;background:#e8e2d2;animation:blink 1s steps(1) infinite;vertical-align:-2px}
+@keyframes blink{50%{opacity:0}}
+
+/* ═══════ C · FRONT PAGE MENU ═══════ */
+.fp{min-height:780px;background:var(--news-paper);color:var(--news-ink);font-family:var(--font-serif);padding:20px 18px;position:relative;overflow:hidden}
+.fp .ticker{position:absolute;left:0;right:0;top:0;background:var(--news-ink);color:var(--news-paper);font-family:var(--font-mono);font-size:8px;letter-spacing:.12em;text-transform:uppercase;padding:6px 0;white-space:nowrap;overflow:hidden}
+.fp .ticker span{display:inline-block;animation:tick 26s linear infinite;padding-left:100%}
+@keyframes tick{to{transform:translateX(-100%)}}
+.fp .kick{font-family:var(--font-mono);font-size:7.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--news-muted);text-align:center;margin-top:26px}
+.fp .mast{font-weight:700;font-size:56px;text-align:center;letter-spacing:.005em;margin:4px 0 2px}
+.fp .dl{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--news-muted);border-top:3px solid var(--news-rule);border-bottom:1px solid var(--news-rule);padding:5px 2px;margin-top:8px}
+.fp .hl{font-weight:700;font-size:25px;line-height:1.1;text-align:center;margin:20px 0 8px}
+.fp .deck{font-style:italic;font-size:12px;text-align:center;color:var(--news-muted);line-height:1.6;padding:0 12px}
+.fp .wanted{border:3px double var(--news-rule);margin:24px 14px 0;padding:16px 14px;text-align:center;background:color-mix(in srgb,var(--news-accent) 3%,transparent)}
+.fp .wanted .wt{font-family:var(--font-mono);font-weight:700;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--news-accent)}
+.fp .wanted .wh{font-weight:700;font-size:21px;margin:6px 0 4px}
+.fp .wanted .wb{font-size:10.5px;font-style:italic;color:var(--news-muted);line-height:1.6}
+.fp .wanted .apply{display:inline-block;margin-top:12px;font-family:var(--font-mono);font-weight:700;font-size:11px;letter-spacing:.22em;text-transform:uppercase;border:2px solid var(--news-ink);padding:10px 26px;cursor:pointer;transition:all .15s}
+.fp .wanted .apply:hover{background:var(--news-ink);color:var(--news-paper)}
+.fp .briefs{display:flex;gap:12px;margin:20px 2px 0}
+.fp .brief{flex:1;border-top:2px solid var(--news-rule);padding-top:6px}
+.fp .brief .bt2{font-family:var(--font-mono);font-weight:700;font-size:7px;letter-spacing:.16em;text-transform:uppercase;color:var(--news-accent)}
+.fp .brief .bb2{font-size:9.5px;line-height:1.5;margin-top:3px;color:var(--news-muted)}
+.fp .classifieds{margin:18px 2px 0;border-top:2px solid var(--news-rule);padding-top:8px;display:flex;justify-content:center;gap:16px;font-family:var(--font-mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--news-muted)}
+.fp .classifieds span{cursor:pointer;border-bottom:1px dotted var(--news-rule);padding-bottom:2px}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>Menu + Intro — Redesign Options<small>GOVERNED · first impression screens · 3 directions</small></h1>
+</div>
+<div class="ctrls" id="switch">
+  <button class="btn on" data-o="a">A · Morning Desk</button>
+  <button class="btn" data-o="b">B · Oversight Terminal</button>
+  <button class="btn" data-o="c">C · Front Page</button>
+  <button class="btn" id="theme">◐ Theme</button>
+</div>
+<div class="hint">Each caption notes what happens to the <b>intro sequence</b> under that direction — the menu and intro should feel like one continuous voice.</div>
+
+<div class="phone"><div class="scr">
+
+<!-- ═══════ A · MORNING DESK ═══════ -->
+<div class="opt on" id="opt-a">
+  <div class="dk">
+    <div class="scrap" style="top:18px;left:14px">"the governor hasn't answered a single petition this month"</div>
+    <div class="scrap" style="top:30px;right:12px;text-align:right">"my street flooded again. third time this year."</div>
+    <div class="scrap" style="bottom:150px;left:10px">"another scandal. another statement. nothing changes."</div>
+    <div class="scrap" style="bottom:96px;right:14px;text-align:right">"we didn't vote for this. none of us did."</div>
+
+    <div class="paperfold">
+      <div class="ring"></div>
+      <div class="kick">A Governance Simulator</div>
+      <div class="mast">GOVERNED</div>
+      <div class="tag">The city is a mess. Your advisors are lying.<br>The public is furious. You're in charge now.</div>
+      <div class="dl"><span>25 Cities</span><span>12 Turns</span><span>Infinite Regret</span></div>
+    </div>
+
+    <div class="memo">
+      <div class="mt">Memo · Office of Civic Oversight</div>
+      <div class="mb">The previous administration has… concluded. The seat is empty, the treasury is suspicious, and the press smells blood. Your desk is ready, Governor.</div>
+    </div>
+
+    <button class="stampbtn">Take Office</button>
+
+    <div class="links">
+      <span>How to Play</span><span>Settings</span><span>Credits</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ B · OVERSIGHT TERMINAL ═══════ -->
+<div class="opt" id="opt-b">
+  <div class="ov">
+    <div class="box">
+      <div class="bt">GOVERNED · CIVIC OVERSIGHT</div>
+      <div class="bb">SYSTEM ONLINE<br>25 CITIES UNDER WATCH<br>1 SEAT VACANT</div>
+    </div>
+    <div class="big">GOVERNED</div>
+    <div class="sub">A Governance Simulator</div>
+    <div class="cmds">
+      <div class="cmd primary"><b>&gt;</b>ASSUME CONTROL<span class="cursor" style="margin-left:10px"></span></div>
+      <div class="cmd"><b>&gt;</b>OPERATING MANUAL</div>
+      <div class="cmd"><b>&gt;</b>SYSTEM PARAMETERS</div>
+      <div class="cmd"><b>&gt;</b>PERSONNEL FILE</div>
+    </div>
+    <div class="foot"><span>EST. 2026</span><span>SURVEILLANCE ACTIVE</span></div>
+  </div>
+</div>
+
+<!-- ═══════ C · FRONT PAGE MENU ═══════ -->
+<div class="opt" id="opt-c">
+  <div class="fp">
+    <div class="ticker"><span>APPROVAL AT 34% — HOW IS THAT STILL A JOB? +++ FINANCE MINISTER BUYS YACHT, DENIES OWNING WATER +++ THIRD FLOOD THIS YEAR, ZERO STATEMENTS +++ THE LAST THREE TERMS ENDED IN DISGRACE +++ </span></div>
+    <div class="kick">A Governance Simulator · Final Edition</div>
+    <div class="mast">GOVERNED</div>
+    <div class="dl"><span>Est. 2026</span><span>Vol. I</span><span>Price: Your Reputation</span></div>
+    <div class="hl">CITY SEEKS GOVERNOR;<br>PREVIOUS ONE UNAVAILABLE FOR COMMENT</div>
+    <div class="deck">The seat is empty. The treasury is suspicious. The advisors are already lying. Applications reviewed immediately.</div>
+    <div class="wanted">
+      <div class="wt">Classified · Situations Vacant</div>
+      <div class="wh">WANTED: ONE (1) GOVERNOR</div>
+      <div class="wb">Must survive 12 turns. Clean hands optional.<br>25 cities. No references required. No refunds.</div>
+      <div class="apply">Apply Within ▸</div>
+    </div>
+    <div class="briefs">
+      <div class="brief"><div class="bt2">How to Play</div><div class="bb2">The operating manual, for those who read before signing.</div></div>
+      <div class="brief"><div class="bt2">Settings</div><div class="bb2">Paper or slate. Loud scandals or louder ones.</div></div>
+      <div class="brief"><div class="bt2">Credits</div><div class="bb2">The people responsible. Allegedly.</div></div>
+    </div>
+    <div class="classifieds"><span>How to Play</span><span>Settings</span><span>Credits</span></div>
+  </div>
+</div>
+
+</div></div>
+
+<div class="cap" id="caps"></div>
+
+<script>
+const CAPS={
+ a:"<b>A · Morning Desk.</b> The menu is the governor's desk on day zero — the folded GOVERNED broadsheet (title as masthead, pills as dateline), an Oversight memo explaining the vacancy, TAKE OFFICE as a rubber-stamp button, and your existing ambient citizen feed demoted to paper scraps at the edges. <b>Intro:</b> keep the Samaritan sequence unchanged — the stamp hitting the paper transitions into it naturally.",
+ b:"<b>B · Oversight Terminal.</b> The menu adopts the intro's Samaritan identity so menu → intro → verdict becomes one continuous system voice: scanline boot screen, status box (1 SEAT VACANT), menu items as terminal commands with the red prompt. Cheapest to build — the sv2 CSS already exists. Trade-off: loses the paper warmth on the very first screen, and light theme needs an ink-on-paper terminal variant.",
+ c:"<b>C · Front Page.</b> The menu is the paper the day before you take office — headline 'CITY SEEKS GOVERNOR', PLAY as a classified ad (WANTED: ONE (1) GOVERNOR — Apply Within), your ambient feed compressed into a scrolling ticker strip, submenu items as column briefs. Strongest joke density and matches the turn-paper + share-card identity 1:1. <b>Intro:</b> reframe as 'your application was accepted' — the Samaritan box becomes Oversight processing the new hire.",
+};
+const btns=[...document.querySelectorAll('#switch [data-o]')];
+const show=o=>{btns.forEach(b=>b.classList.toggle('on',b.dataset.o===o));
+ document.querySelectorAll('.opt').forEach(p=>p.classList.toggle('on',p.id==='opt-'+o));
+ document.getElementById('caps').innerHTML=CAPS[o];
+ document.querySelector('.scr').scrollTop=0;};
+btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.o)));
+show('a');
+document.getElementById('theme').addEventListener('click',()=>{
+ const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';});
+</script>
+</body>
+</html>

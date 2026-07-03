@@ -221,6 +221,10 @@ export class ReportScreen {
       avgSpend: spendTurns ? Math.round(totalSpend / spendTurns) : 0,
       highestBudget, biggestDrop, biggestDropWk,
       scandals: topScandals, relations, findings: findingsLines,
+      clipHead: clip.headline, clipDeck: clip.deck, fileno: fileNo,
+      scTotal: (state.activeScandals ?? []).length,
+      endTitle: state.endScandal?.title ?? null,
+      skim: dd.skimmed ?? 0, coerced: dd.threats ?? 0, pressOps: dd.leaks ?? 0,
     };
 
     // Scandal popup gating: only when a scandal actually ended the term.
@@ -451,129 +455,204 @@ export class ReportScreen {
     }
   }
 
-  // Builds a 9:16 (1080x1920) two-column newspaper share card for the active tab.
+  // Builds the 9:16 (1080x1920) leaked-case-file share card: classified
+  // letterhead, verdict stamp, taped-on press clipping, runner-up scandals,
+  // half-censored findings, closing numbers. One card for every tab — the
+  // file IS the share format. (tab kept for signature compatibility.)
   static async _makeNewsCard(tab, d) {
     const W = 1080, H = 1920;
-    const PAPER = '#efe9d9', INK = '#2b2519', MUTE = '#6f6451', RULE = '#b8ad90', RED = '#7a1f12', GREEN = '#3b6d11';
+    const PAPER = '#f0ead9', CLIPPAPER = '#efe7d2', INK = '#211c14', MUTE = '#5c5341',
+          RULE = '#b5ab8e', RED = '#7a1f12', GREEN = '#3b6d11', AMBER = '#92640b',
+          TAPE = 'rgba(197,183,142,.6)';
+    const TONE = d.tone === 'green' ? GREEN : d.tone === 'amber' ? AMBER : RED;
     const SERIF = "'IBM Plex Serif', serif", MONO = "'IBM Plex Mono', monospace";
     try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch { /* ignore */ }
     const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const c = cv.getContext('2d'); c.textBaseline = 'alphabetic';
-    const PAD = 76, RIGHT = W - PAD, MAXW = W - PAD * 2;
-    const GAP = 46, COLW = (MAXW - GAP) / 2, COLX = [PAD, PAD + COLW + GAP];
+    const PAD = 80, RIGHT = W - PAD, MAXW = W - PAD * 2;
+
+    const ent = (t) => String(t ?? '').replace(/&ldquo;/g, '“').replace(/&rdquo;/g, '”').replace(/&mdash;/g, '—').replace(/&middot;/g, '·').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+    const sp = (t) => ent(t).toUpperCase().split('').join(' ');
+    const line = (y, w, color = RULE, x0 = PAD, x1 = RIGHT, dash = null) => {
+      c.strokeStyle = color; c.lineWidth = w;
+      if (dash) c.setLineDash(dash);
+      c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke();
+      c.setLineDash([]);
+    };
+    const wrap = (txt, x, y, maxW, lh, font, color, { align = 'left', maxLines = 99, draw = true } = {}) => {
+      c.font = font; const words = ent(txt).split(' ');
+      const ax = align === 'center' ? x + maxW / 2 : x;
+      if (draw) { c.fillStyle = color; c.textAlign = align; }
+      let ln = '', cy = y, n = 0;
+      for (let i = 0; i < words.length; i++) {
+        const t = ln ? ln + ' ' + words[i] : words[i];
+        if (c.measureText(t).width > maxW && ln) {
+          n++;
+          if (n === maxLines) { if (draw) { c.fillText(ln + '…', ax, cy); c.textAlign = 'left'; } return n * lh; }
+          if (draw) c.fillText(ln, ax, cy);
+          ln = words[i]; cy += lh;
+        } else ln = t;
+      }
+      if (ln) { if (draw) c.fillText(ln, ax, cy); n++; }
+      if (draw) c.textAlign = 'left';
+      return n * lh;
+    };
+    // Half-censored redaction: the text is drawn in full, then a sloppy ink
+    // bar that misses the edges — first and last characters stay readable.
+    const redact = (txt, x, y, font) => {
+      const t = ent(txt);
+      c.font = font; c.fillStyle = INK; c.textAlign = 'left'; c.fillText(t, x, y);
+      const w = c.measureText(t).width;
+      const peek = Math.min(18, w * 0.2);
+      c.save(); c.translate(x + w / 2, y - 9); c.rotate(-0.015);
+      c.globalAlpha = 0.85; c.fillStyle = INK;
+      c.fillRect(-w / 2 + peek, -17, w - peek * 2, 36);
+      c.restore(); c.globalAlpha = 1;
+      return w;
+    };
+    const sect = (label, y) => {
+      c.font = `700 20px ${MONO}`; c.fillStyle = RED; c.textAlign = 'left';
+      c.fillText(sp(label), PAD, y);
+      line(y + 16, 3, INK);
+      return y + 62;
+    };
 
     c.fillStyle = PAPER; c.fillRect(0, 0, W, H);
     c.strokeStyle = INK; c.lineWidth = 3; c.strokeRect(26, 26, W - 52, H - 52);
 
-    const ent = (t) => String(t ?? '').replace(/&ldquo;/g, '“').replace(/&rdquo;/g, '”').replace(/&mdash;/g, '—').replace(/&middot;/g, '·').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"');
-    const center = (txt, y, font, color) => { c.font = font; c.fillStyle = color; c.textAlign = 'center'; c.fillText(ent(txt), W / 2, y); c.textAlign = 'left'; };
-    const hrule = (y, w, x0 = PAD, x1 = RIGHT) => { c.strokeStyle = RULE; c.lineWidth = w; c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke(); };
-    const wrapH = (txt, x, y, maxW, lh, font, color, draw, align) => {
-      c.font = font; const words = ent(txt).split(' '); let ln = '', cy = y, lines = 0;
-      const ax = align === 'center' ? (x + maxW / 2) : x;
-      if (draw) { c.fillStyle = color; c.textAlign = align || 'left'; }
-      for (const w of words) { const t = ln ? ln + ' ' + w : w; if (c.measureText(t).width > maxW && ln) { if (draw) c.fillText(ln, ax, cy); ln = w; cy += lh; lines++; } else ln = t; }
-      if (ln) { if (draw) c.fillText(ln, ax, cy); cy += lh; lines++; }
-      if (draw) c.textAlign = 'left';
-      return lines * lh;
-    };
+    // ── Classified letterhead ──
+    c.font = `700 27px ${MONO}`; c.fillStyle = RED; c.textAlign = 'center';
+    const clsT = sp('classified'), clsW = c.measureText(clsT).width;
+    c.fillText(clsT, W / 2, 172);
+    c.fillRect(PAD, 160, (W - clsW) / 2 - PAD - 24, 5);
+    c.fillRect(W / 2 + clsW / 2 + 24, 160, (W - clsW) / 2 - PAD - 24, 5);
+    c.font = `700 40px ${MONO}`; c.fillStyle = INK;
+    c.fillText('OFFICE OF CIVIC OVERSIGHT', W / 2, 242);
+    c.font = `400 21px ${MONO}`; c.fillStyle = MUTE;
+    c.fillText(`POST-TERM ASSESSMENT · FILE ${ent(d.fileno || '—')} · EYES ONLY`, W / 2, 286);
+    c.textAlign = 'left';
 
-    // ── Header ──
-    center('GOVERNED · CIVIC OVERSIGHT DISPATCH', 108, `700 22px ${MONO}`, MUTE);
-    center(`THE ${d.city || 'CITY'} LEDGER`, 186, `700 60px ${SERIF}`, INK);
-    hrule(212, 4); hrule(220, 2);
-    c.font = `700 20px ${MONO}`; c.fillStyle = MUTE; c.textAlign = 'left'; c.fillText('FINAL EDITION', PAD, 254);
-    c.textAlign = 'right'; c.fillText(`${d.weeks || 0} WEEKS IN OFFICE`, RIGHT, 254); c.textAlign = 'left';
-    hrule(274, 1);
-    const SECTION = { verdict: 'THE VERDICT', record: 'THE SCANDAL FILE', persons: 'THE CABINET', findings: 'THE BOOKS' };
-    center(SECTION[tab] || 'SPECIAL REPORT', 326, `700 24px ${MONO}`, RED);
+    // ── Subject rows ──
+    const rows = [
+      ['SUBJECT', d.name || 'The Administration'],
+      ['DISPOSITION', d.outcomeTitle || 'Term complete'],
+      ['STANDING', `${d.approval ?? '—'}% APPROVAL · ${d.weeks ?? 0} WEEKS`],
+    ];
+    let ry = 366;
+    for (const [k, v] of rows) {
+      c.font = `700 19px ${MONO}`; c.fillStyle = MUTE; c.fillText(k, PAD, ry);
+      wrap(v, PAD + 250, ry + 1, MAXW - 250 - 30, 34, `700 27px ${MONO}`, INK, { maxLines: 1 });
+      line(ry + 24, 2, RULE, PAD, RIGHT, [2, 8]);
+      ry += 68;
+    }
 
-    // ── Column block builders (width = COLW) ──
-    const bPara = (txt, font = `400 26px ${SERIF}`, lh = 35, color = INK, gap = 16) => (x, y, draw) => wrapH(txt, x, y, COLW, lh, font, color, draw) + gap;
-    const bLead = (txt) => bPara(txt, `400 29px ${SERIF}`, 39, INK, 22);
-    const bSub = (txt) => (x, y, draw) => { if (draw) { c.font = `700 18px ${MONO}`; c.fillStyle = RED; c.textAlign = 'left'; c.fillText(ent(txt), x, y); } return 34; };
-    const bStat = (label, val, color = INK) => (x, y, draw) => { if (draw) { c.font = `700 16px ${MONO}`; c.fillStyle = MUTE; c.fillText(label, x, y); c.font = `700 36px ${SERIF}`; c.fillStyle = color; c.fillText(ent(val), x, y + 38); } return 70; };
-    const compose = (...fns) => (x, y, draw) => { let yy = y; for (const fn of fns) yy += fn(x, yy, draw); return yy - y; };
+    // ── Verdict stamp (overlaps the rows/clipping edge, like a real rubber stamp) ──
+    const stampT = ent(d.stamp || 'FILED');
+    const sf = stampT.length > 10 ? 40 : 54;
+    c.save(); c.translate(830, 545); c.rotate(8 * Math.PI / 180); c.globalAlpha = 0.9;
+    c.font = `700 ${sf}px ${MONO}`;
+    const stW = c.measureText(stampT).width;
+    c.strokeStyle = TONE; c.lineWidth = 5;
+    c.strokeRect(-stW / 2 - 36, -sf / 2 - 30, stW + 72, sf + 60);
+    c.lineWidth = 2.5;
+    c.strokeRect(-stW / 2 - 26, -sf / 2 - 20, stW + 52, sf + 40);
+    c.fillStyle = TONE; c.textAlign = 'center'; c.fillText(stampT, 0, sf / 2 - 12);
+    c.restore(); c.globalAlpha = 1; c.textAlign = 'left';
 
-    let headline, deck; const blocks = [];
-    const tierC = (t) => (t === 'major' || t === 'career_ending') ? RED : INK;
+    // ── Taped-on press clipping (the career-ender IS the headline) ──
+    const head = d.clipHead || d.outcomeTitle || 'TERM COMPLETE';
+    const deck = d.clipDeck || d.outcomeDesc || '';
+    const cx = PAD - 12, cw = MAXW + 24, innerW = cw - 80, cy0 = 620;
+    let hf = 80, hlh = 86;
+    if (wrap(head, 0, 0, innerW, hlh, `700 ${hf}px ${SERIF}`, INK, { draw: false }) > 2 * hlh) { hf = 62; hlh = 68; }
+    const hH = wrap(head, 0, 0, innerW, hlh, `700 ${hf}px ${SERIF}`, INK, { draw: false, maxLines: 3 });
+    const deckMax = hH > 2 * hlh ? 1 : 2;
+    const dH = deck ? wrap(deck, 0, 0, innerW, 44, `italic 400 31px ${SERIF}`, MUTE, { draw: false, maxLines: deckMax }) : 0;
+    const cb = 76 + hf + 4 + (hH - hlh) + (deck ? 56 + (dH - 44) : 0);
+    const cH = cb + 46;
+    c.save();
+    c.translate(W / 2, cy0 + cH / 2); c.rotate(-1.6 * Math.PI / 180); c.translate(-W / 2, -(cy0 + cH / 2));
+    c.shadowColor = 'rgba(33,28,20,.28)'; c.shadowBlur = 28; c.shadowOffsetY = 10;
+    c.fillStyle = CLIPPAPER; c.fillRect(cx, cy0, cw, cH);
+    c.shadowColor = 'transparent';
+    c.strokeStyle = RULE; c.lineWidth = 2; c.strokeRect(cx, cy0, cw, cH);
+    c.fillStyle = TAPE; c.fillRect(W / 2 - 110, cy0 - 20, 220, 44);
+    c.strokeStyle = 'rgba(140,125,90,.35)'; c.lineWidth = 1; c.strokeRect(W / 2 - 110, cy0 - 20, 220, 44);
+    c.font = `700 20px ${MONO}`; c.fillStyle = MUTE; c.textAlign = 'center';
+    c.fillText(`ATTACHED · THE ${ent(d.city || 'CITY')} LEDGER · FINAL EDITION`, W / 2, cy0 + 52);
+    c.textAlign = 'left';
+    line(cy0 + 72, 3, INK, cx + 40, cx + cw - 40);
+    let by = cy0 + 76 + hf + 4;
+    wrap(head, cx + 40, by, innerW, hlh, `700 ${hf}px ${SERIF}`, INK, { align: 'center', maxLines: 3 });
+    if (deck) wrap(deck, cx + 40, by + (hH - hlh) + 56, innerW, 44, `italic 400 31px ${SERIF}`, MUTE, { align: 'center', maxLines: deckMax });
+    c.restore();
 
-    if (tab === 'record') {
-      const n = (d.scandals || []).length;
-      headline = n ? `${n} Scandal${n === 1 ? '' : 's'} on the Record` : 'A Clean Record';
-      deck = 'The permanent public record, filed by Civic Oversight.';
-      blocks.push(bLead(n ? `${n === 1 ? 'One story' : 'These stories'} defined how the ${d.weeks}-week term will be remembered.` : `${d.weeks} weeks, and not one scandal reached print.`));
-      (d.scandals || []).forEach(sc => blocks.push(compose(
-        bSub(String(sc.tier || 'minor').replace('_', '-').toUpperCase() + ' SCANDAL'),
-        bPara(sc.title, `700 31px ${SERIF}`, 38, tierC(sc.tier), 6),
-        bPara(sc.story, `400 25px ${SERIF}`, 34, INK, 26))));
-      if (!n) blocks.push(bPara('The auditors went home early. A rare, quiet administration.'));
-      blocks.push(bPara(`The books close with public approval at ${d.approval}%.`, `italic 400 25px ${SERIF}`, 34, MUTE, 0));
-    } else if (tab === 'persons') {
-      headline = 'Inside the Cabinet';
-      deck = `${(d.relations || []).length} figures shaped the term — some loyal, some not.`;
-      (d.relations || []).forEach(t => blocks.push(bPara('▪  ' + t, `400 27px ${SERIF}`, 36, INK, 22)));
-    } else if (tab === 'findings') {
-      headline = 'The Books, Examined';
-      deck = 'What the audit turned up — and what the term cost.';
-      (d.findings || []).forEach(t => blocks.push(bPara(t, `400 26px ${SERIF}`, 35, INK, 20)));
-      blocks.push(compose(bSub('SPENDING'), (x, y, dr) => 8 + 0 * (dr ? 1 : 1)));
-      blocks.push(bStat('AVG SPENDING / TURN', `${d.avgSpend || 0}M`));
-      blocks.push(bStat('HIGHEST TREASURY', `${d.highestBudget || 0}M`));
-      blocks.push(bStat('BIGGEST SINGLE-TURN SPEND', d.biggestDropWk ? `${d.biggestDrop}M · wk ${d.biggestDropWk}` : `${d.biggestDrop || 0}M`));
+    // ── Also on the record (top runners-up by tier; overflow as a counter) ──
+    let fy = cy0 + cH + 84;
+    fy = sect('Also on the record', fy);
+    const TIERS = { minor: 'MINOR', moderate: 'MODERATE', major: 'MAJOR', career_ending: 'CAREER-ENDING' };
+    const runners = (d.scandals || []).filter(s => s.title !== d.endTitle).slice(0, 2);
+    const more = Math.max(0, (d.scTotal || 0) - runners.length - (d.endTitle ? 1 : 0));
+    if (!runners.length && !more) {
+      fy += wrap('Nothing else on the record — a rare, quiet administration.', PAD, fy, MAXW, 38, `italic 400 28px ${SERIF}`, MUTE) + 18;
     } else {
-      headline = d.outcomeTitle || 'Term Complete';
-      deck = 'Final assessment, Office of Civic Oversight.';
-      blocks.push(bLead(d.outcomeDesc || ''));
-      blocks.push(compose(
-        bStat('PUBLIC APPROVAL', `${d.startApproval}% → ${d.approval}%`, d.apprPct >= 0 ? GREEN : RED),
-        bPara(`A ${d.apprPct >= 0 ? '+' : ''}${d.apprPct}% swing in public support across ${d.weeks} weeks in office.`, `400 25px ${SERIF}`, 34, INK, 22)));
-      blocks.push(compose(
-        bStat('CITY TREASURY', `${d.startBudget}M → ${d.budget}M`, d.budgPct >= 0 ? GREEN : RED),
-        bPara(`The treasury ${d.budgPct >= 0 ? 'grew' : 'shrank'} ${Math.abs(d.budgPct)}% from the day you took office.`, `400 25px ${SERIF}`, 34, INK, 22)));
+      for (const sc of runners) {
+        c.font = `700 18px ${MONO}`; c.fillStyle = RED;
+        c.fillText(`${TIERS[sc.tier] || 'MINOR'} SCANDAL`, PAD, fy);
+        fy += 42;
+        wrap(sc.title, PAD, fy, MAXW, 44, `700 36px ${SERIF}`, INK, { maxLines: 1 });
+        fy += 44;
+        wrap(sc.story, PAD, fy, MAXW, 34, `italic 400 25px ${SERIF}`, MUTE, { maxLines: 1 });
+        fy += 42;
+        line(fy - 20, 2, RULE, PAD, RIGHT, [2, 8]);
+        fy += 26;
+      }
+      if (more > 0) {
+        c.font = `700 23px ${MONO}`; c.fillStyle = RED;
+        const moreT = `+ ${more}`;
+        c.fillText(moreT, PAD, fy);
+        c.fillStyle = MUTE;
+        c.fillText(` FURTHER SCANDAL${more > 1 ? 'S' : ''} ON THE RECORD — FILE TOO THICK TO LEAK.`, PAD + c.measureText(moreT).width, fy);
+        fy += 56;
+      }
     }
 
-    // ── Headline + deck (full width, upper third) ──
-    let hy = 404 + wrapH(headline, PAD, 404, MAXW, 62, `700 54px ${SERIF}`, INK, true, 'center');
-    hy += 8;
-    hy += wrapH(deck, PAD, hy, MAXW, 40, `italic 400 30px ${SERIF}`, MUTE, true, 'center');
-    hy += 24; hrule(hy, 2);
-    const colTop = hy + 48;
+    // ── Findings (half-censored skim amount) ──
+    fy = sect('Findings on conduct', fy + 8);
+    c.font = `700 27px ${MONO}`; c.fillStyle = MUTE; c.fillText('— ', PAD, fy);
+    let xx = PAD + c.measureText('— ').width;
+    if ((d.skim || 0) > 0) {
+      xx += redact(`${d.skim}M`, xx, fy, `700 27px ${MONO}`);
+      c.font = `700 27px ${MONO}`; c.fillStyle = INK;
+      c.fillText(' DIVERTED', xx, fy); xx += c.measureText(' DIVERTED').width;
+    }
+    const extras = [];
+    if ((d.coerced || 0) > 0) extras.push(`${d.coerced} COERCED`);
+    if ((d.pressOps || 0) > 0) extras.push(`${d.pressOps} PRESS OP${d.pressOps > 1 ? 'S' : ''}`);
+    let tail = extras.join(' · ');
+    if ((d.skim || 0) > 0 && tail) tail = ' · ' + tail;
+    const clean = !(d.skim || 0) && !tail;
+    c.font = `700 27px ${MONO}`; c.fillStyle = clean ? GREEN : INK;
+    c.fillText(clean ? 'THE AUDIT RETURNED NOTHING. CLEAN HANDS.' : tail, xx, fy);
 
-    // ── Two balanced columns (split near the height midpoint) ──
-    const quoteTop = d.remark ? 1512 : 1660;
-    const colBottom = quoteTop - 40;
-    const availH = colBottom - colTop;
-    const heights = blocks.map(b => b(0, 0, false));
-    const total = heights.reduce((a, b) => a + b, 0);
-    let acc = 0, split = blocks.length;
-    for (let i = 0; i < blocks.length; i++) { acc += heights[i]; if (acc >= total / 2) { split = i + 1; break; } }
-    const leftIdx = []; for (let i = 0; i < split; i++) leftIdx.push(i);
-    const rightIdx = []; for (let i = split; i < blocks.length; i++) rightIdx.push(i);
-    // Justify each column vertically: spread its blocks with even padding so the
-    // content fills from the top of the body down to the pull-quote (no big void).
-    const drawCol = (idxs, x) => {
-      if (!idxs.length) return;
-      const ch = idxs.reduce((a, i) => a + heights[i], 0);
-      const pad = Math.max(16, (availH - ch) / (idxs.length + 1));
-      let cy = colTop;
-      for (const i of idxs) { cy += pad; blocks[i](x, cy, true); cy += heights[i]; }
+    // ── Closing numbers ──
+    const ny = 1650;
+    line(ny, 4, INK); line(ny + 118, 4, INK);
+    const col = (label, val, color, x, align) => {
+      c.textAlign = align; c.font = `700 18px ${MONO}`; c.fillStyle = MUTE; c.fillText(label, x, ny + 42);
+      c.font = `700 31px ${MONO}`; c.fillStyle = color; c.fillText(ent(val), x, ny + 88);
+      c.textAlign = 'left';
     };
-    drawCol(leftIdx, COLX[0]);
-    drawCol(rightIdx, COLX[1]);
-    c.strokeStyle = RULE; c.lineWidth = 1; c.beginPath(); c.moveTo(W / 2, colTop - 18); c.lineTo(W / 2, colBottom); c.stroke();
+    col('APPROVAL', `${d.startApproval ?? '—'}→${d.approval ?? '—'}%`, (d.apprPct ?? 0) >= 0 ? GREEN : RED, PAD, 'left');
+    col('TREASURY', `${d.startBudget ?? '—'}→${d.budget ?? '—'}M`, (d.budgPct ?? 0) >= 0 ? GREEN : RED, W / 2, 'center');
+    col('CLASS', d.cls || '—', TONE, RIGHT, 'right');
 
-    // ── Pull-quote band (anchors the lower golden section) ──
-    if (d.remark) {
-      hrule(quoteTop, 2);
-      const qh = wrapH('“' + ent(d.remark) + '”', PAD + 24, quoteTop + 54, MAXW - 48, 44, `italic 600 32px ${SERIF}`, RED, true, 'center');
-      hrule(quoteTop + 54 + qh - 28, 2);
-    }
-
-    // ── Footer ──
-    hrule(H - 150, 1);
-    center(d.name || 'The Administration', H - 100, `italic 700 30px ${SERIF}`, INK);
-    center('putra10.github.io/governed', H - 64, `400 22px ${MONO}`, MUTE);
+    // ── Footer (the viewer-facing hook) ──
+    c.textAlign = 'center';
+    c.font = `italic 700 31px ${SERIF}`; c.fillStyle = INK;
+    c.fillText('What does your file say?', W / 2, 1806);
+    c.font = `400 22px ${MONO}`; c.fillStyle = MUTE;
+    c.fillText('GOVERNED · putra10.github.io/governed', W / 2, 1850);
 
     return await new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('toBlob failed')), 'image/png'));
   }

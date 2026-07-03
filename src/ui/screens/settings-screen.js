@@ -122,116 +122,114 @@ export class SettingsScreen {
               </div>
             </div>
 
-            <!-- STATS -->
+            <!-- STATS · Records Board -->
             <div class="st-section" id="tab-stats">
-              <div class="st-s-title">CAREER</div>
+              <div class="st-s-title">CAREER RECORDS</div>
               ${(() => {
                 const c = loadCareerStats();
-                return `
-              <div class="st-stat-grid">
-                <div class="st-stat-card">
-                  <div class="st-sc-label">GAMES STARTED</div>
-                  <div class="st-sc-val">${c.gamesStarted}</div>
-                  <div class="st-sc-sub">All time</div>
-                </div>
-                <div class="st-stat-card">
-                  <div class="st-sc-label">TERMS COMPLETED</div>
-                  <div class="st-sc-val">${c.termsCompleted}</div>
-                  <div class="st-sc-sub">Survived all 12 turns</div>
-                </div>
-                <div class="st-stat-card">
-                  <div class="st-sc-label">RECALLED</div>
-                  <div class="st-sc-val">${c.recalled}</div>
-                  <div class="st-sc-sub">Approval collapsed</div>
-                </div>
-                <div class="st-stat-card">
-                  <div class="st-sc-label">RESIGNED</div>
-                  <div class="st-sc-val">${c.resigned}</div>
-                  <div class="st-sc-sub">Career-ending scandals</div>
-                </div>
-                <div class="st-stat-card">
-                  <div class="st-sc-label">BEST APPROVAL</div>
-                  <div class="st-sc-val">${c.bestApproval}%</div>
-                  <div class="st-sc-sub">At term end</div>
-                </div>
-                <div class="st-stat-card">
-                  <div class="st-sc-label">TURNS GOVERNED</div>
-                  <div class="st-sc-val">${c.turnsGoverned}</div>
-                  <div class="st-sc-sub">Across all cities</div>
-                </div>
-              </div>`;
-              })()}
+                const G = 'var(--color-green)', R = 'var(--color-red)', A = 'var(--color-amber)', M = 'var(--color-text-muted)';
+                const pct = (n, d) => d > 0 ? Math.round((n / d) * 100) : 0;
+                const bar = segs => `<div class="st-rb-bar">${segs.filter(s => s[0] > 0).map(([w, col, st]) => `<i class="${st ? 'st-rb-striped' : ''}" style="width:${w}%;background:${col}"></i>`).join('')}</div>`;
+                const leg = items => `<div class="st-rb-legend">${items.map(([col, label, n]) => `<span><em style="background:${col}"></em>${label} <b>${n}</b></span>`).join('')}</div>`;
+                const chip = ([word, col]) => `<span class="st-rb-chip" style="color:${col};border-color:${col}">${word}</span>`;
+                const hero = (label, big, sub, chipDef, barHTML, legHTML) => `
+                  <div class="st-rb-card st-rb-hero">
+                    ${chip(chipDef)}
+                    <div class="st-rb-label">${label}</div>
+                    <div class="st-rb-hrow"><div class="st-rb-big">${big}</div><div class="st-rb-sub">${sub}</div></div>
+                    ${barHTML}${legHTML}
+                  </div>`;
 
-              <div class="st-s-title" style="margin-top: 0.875rem">INCOME</div>
-              ${(() => {
-                const c = loadCareerStats();
-                const total = c.totalIncome ?? 0;
+                // ── Survival ──
+                const done = c.termsCompleted ?? 0, rec = c.recalled ?? 0, res = c.resigned ?? 0;
+                const ended = done + rec + res;
+                const surv = ended ? pct(done, ended) : null;
+                const sChip = surv === null ? ['UNPROVEN', M] : surv > 50 ? ['ENTRENCHED', G] : surv >= 20 ? ['SURVIVOR', A] : ['EXPENDABLE', R];
+                const survHTML = hero(
+                  'Career Survival Rate',
+                  surv === null ? '—' : surv + '%',
+                  surv === null ? 'No careers concluded yet.<br>Records begin when a term ends.' : `${done} of ${ended} administrations<br>reached the end of term`,
+                  sChip,
+                  bar(ended ? [[pct(done, ended), G, false], [pct(rec, ended), R, true], [Math.max(0, 100 - pct(done, ended) - pct(rec, ended)), A, true]] : [[100, 'var(--surface-2)', false]]),
+                  ended ? leg([[G, 'Completed', done], [R, 'Recalled', rec], [A, 'Resigned', res]]) : ''
+                );
+
+                // ── Income integrity: how much of the money was dirty ──
+                const inc = c.totalIncome ?? 0;
+                const dirty = Math.min(c.totalCorruption ?? 0, inc);
+                const clean = inc - dirty;
+                const dp = inc ? pct(dirty, inc) : null;
+                const iChip = dp === null ? ['NO ACCOUNTS', M] : dp === 0 ? ['CLEAN', G] : dp < 25 ? ['QUESTIONABLE', A] : dp < 60 ? ['COMPROMISED', R] : ['KLEPTOCRAT', R];
+                const intHTML = hero(
+                  'Dirty Money Share',
+                  dp === null ? '—' : dp + '%',
+                  dp === null ? 'No income on record yet.<br>The auditors are waiting.' : `${dirty}M of ${inc}M lifetime income<br>cannot be accounted for`,
+                  iChip,
+                  bar(inc ? [[100 - dp, G, false], [dp, R, true]] : [[100, 'var(--surface-2)', false]]),
+                  inc ? leg([[G, 'Clean', clean + 'M'], [R, 'Dirty', dirty + 'M']]) : ''
+                );
+
+                // ── Cabinet loyalty ──
+                const served = c.advisorsServed ?? 0, loyal = c.advisorsLoyal ?? 0,
+                      betr = c.advisorsBetrayed ?? 0, sacr = c.advisorsSacrificed ?? 0;
+                const other = Math.max(0, served - loyal - betr - sacr);
+                const lp = served ? pct(loyal, served) : null;
+                const lChip = lp === null ? ['NO CABINET', M] : lp >= 60 ? ['BELOVED', G] : lp >= 30 ? ['TOLERATED', A] : ['FEARED', R];
+                const loyHTML = hero(
+                  'Cabinet Loyalty Rate',
+                  lp === null ? '—' : lp + '%',
+                  lp === null ? 'No cabinet records yet.<br>Counted when each game ends.' : `${loyal} of ${served} advisors ended<br>their term still on your side`,
+                  lChip,
+                  bar(served ? [[pct(loyal, served), G, false], [pct(betr, served), R, true], [pct(sacr, served), A, true], [Math.max(0, 100 - pct(loyal, served) - pct(betr, served) - pct(sacr, served)), 'var(--color-border-light)', false]] : [[100, 'var(--surface-2)', false]]),
+                  served ? leg([[G, 'Stood by you', loyal], [R, 'Turned', betr], [A, 'Sacrificed', sacr], ['var(--color-border-light)', 'Indifferent', other]]) : ''
+                );
+
+                // ── Record plaques ──
                 const turns = c.turnsGoverned ?? 0;
-                const avg = turns > 0 ? Math.round(total / turns) : 0;
-                const biggest = c.biggestIncome ?? 0;
-                return `
-              <div class="st-stat-grid">
-                <div class="st-stat-card">
-                  <div class="st-sc-label">TOTAL INCOME</div>
-                  <div class="st-sc-val" style="font-size: 1rem">${total}M</div>
-                  <div class="st-sc-sub">Into your pocket, all games</div>
-                </div>
-                <div class="st-stat-card">
-                  <div class="st-sc-label">AVG / TURN</div>
-                  <div class="st-sc-val">${avg}M</div>
-                  <div class="st-sc-sub">Personal income per turn</div>
-                </div>
-                <div class="st-stat-card">
-                  <div class="st-sc-label">BIGGEST TERM</div>
-                  <div class="st-sc-val" style="font-size: 1rem">${biggest}M</div>
-                  <div class="st-sc-sub">Most in one game</div>
-                </div>
-              </div>`;
-              })()}
+                const gv = c.governors ?? [];
+                const bestG = gv.length ? gv.reduce((m, g) => (g.approval ?? 0) > (m.approval ?? 0) ? g : m, gv[0]) : null;
+                const bestHolder = bestG && bestG.approval === c.bestApproval ? `${bestG.name} · ${bestG.city}` : 'At term end';
+                const plaques = `
+                  <div class="st-rb-sech"><span>Records</span><span>lifetime</span></div>
+                  <div class="st-rb-plaques">
+                    <div class="st-rb-plq green"><div class="st-rb-label">Best Approval</div><div class="st-rb-pv">${c.bestApproval ?? 0}<small>%</small></div><div class="st-rb-ps">The golden term</div><span class="st-rb-holder">${bestHolder}</span></div>
+                    <div class="st-rb-plq teal"><div class="st-rb-label">Time in Office</div><div class="st-rb-pv">${turns} <small>turns</small></div><div class="st-rb-ps">${turns * 6} weeks, all cities</div><span class="st-rb-holder">${c.gamesStarted ?? 0} careers</span></div>
+                    <div class="st-rb-plq"><div class="st-rb-label">Lifetime Income</div><div class="st-rb-pv">${inc}<small>M</small></div><div class="st-rb-ps">Salary, gifts, and… arrangements</div><span class="st-rb-holder">≈ ${turns ? Math.round(inc / turns) : 0}M / turn</span></div>
+                    <div class="st-rb-plq red"><div class="st-rb-label">Biggest Haul</div><div class="st-rb-pv">${c.biggestHaul ?? 0}<small>M</small></div><div class="st-rb-ps">Dirty money in a single term</div><span class="st-rb-holder">Best game · ${c.biggestIncome ?? 0}M gross</span></div>
+                  </div>`;
 
-              ${(() => {
-                const c = loadCareerStats();
-                const govs = (c.governors || []).slice(0, 6);
-                if (!govs.length) return '';
-                const oc = o => o === 'Completed term' ? 'var(--color-green)' : o === 'Recalled' ? 'var(--color-red)' : 'var(--color-amber)';
-                return `
-              <div class="st-s-title" style="margin-top: 0.875rem">PAST ADMINISTRATIONS</div>
-              <div class="st-hall">
-                ${govs.map(g => `
-                <div class="st-hall-row">
-                  <span class="st-hall-name">${g.name}</span>
-                  <span class="st-hall-city">${g.city}</span>
-                  <span class="st-hall-out" style="color:${oc(g.outcome)}">${g.outcome}</span>
-                  <span class="st-hall-app">${g.approval}%</span>
-                </div>`).join('')}
-              </div>`;
-              })()}
+                // ── Hall of administrations ──
+                const OUT = {
+                  'Completed term': ['FULL TERM', G],
+                  'Recalled': ['RECALLED', R],
+                  'Disgraced': ['DISGRACED', R],
+                  'Resigned': ['RESIGNED', A],
+                };
+                const hall = gv.length ? `
+                  <div class="st-rb-sech"><span>Hall of Administrations</span><span>newest first</span></div>
+                  <div class="st-rb-idx">
+                    ${gv.map(g => {
+                      const [tag, col] = OUT[g.outcome] ?? [String(g.outcome ?? '—').toUpperCase(), M];
+                      const ap = Math.max(0, Math.min(100, g.approval ?? 0));
+                      return `
+                    <div class="st-rb-irow">
+                      <span class="st-rb-dot" style="background:${col}"></span>
+                      <span class="st-rb-nm">${g.name}<small>${g.city}${g.turn ? ` · ${g.turn} turns` : ''}</small></span>
+                      <span class="st-rb-tag" style="color:${col};border-color:${col}">${tag}</span>
+                      <span class="st-rb-ap" style="color:${col}">${ap}%</span>
+                      <span class="st-rb-abar"><i style="width:${Math.max(ap, 1)}%;background:${col}"></i></span>
+                    </div>`;
+                    }).join('')}
+                  </div>` : '';
 
-              <div class="st-s-title" style="margin-top: 0.875rem">CORRUPTION HISTORY</div>
-              ${(() => {
-                const c = loadCareerStats();
-                const total = c.totalCorruption ?? 0;
-                const turns = c.turnsGoverned ?? 0;
-                const avg = turns > 0 ? Math.round(total / turns) : 0;
-                const biggest = c.biggestHaul ?? 0;
-                return `
-              <div class="st-stat-grid">
-                <div class="st-stat-card">
-                  <div class="st-sc-label">TOTAL DIRTY MONEY</div>
-                  <div class="st-sc-val" style="font-size: 1rem">${total}M</div>
-                  <div class="st-sc-sub">Skim + sell-offs, all games</div>
-                </div>
-                <div class="st-stat-card">
-                  <div class="st-sc-label">AVG / TURN</div>
-                  <div class="st-sc-val">${avg}M</div>
-                  <div class="st-sc-sub">Corruption per turn governed</div>
-                </div>
-                <div class="st-stat-card">
-                  <div class="st-sc-label">BIGGEST HAUL</div>
-                  <div class="st-sc-val" style="font-size: 1rem">${biggest}M</div>
-                  <div class="st-sc-sub">In a single term</div>
-                </div>
-              </div>`;
+                return `${survHTML}
+                  <div class="st-rb-sech"><span>Income Integrity</span><span>all careers</span></div>
+                  ${intHTML}
+                  <div class="st-rb-sech"><span>The Cabinet</span><span>all careers</span></div>
+                  ${loyHTML}
+                  ${plaques}
+                  ${hall}
+                  <div class="st-rb-foot">Records Division · Office of Civic Oversight</div>`;
               })()}
             </div>
 

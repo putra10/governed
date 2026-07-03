@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOVERNED · Report Card Redesign — 4 Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-mono:'IBM Plex Mono',monospace; --font-serif:'IBM Plex Serif',serif;
+  --color-bg:#f4f1e8; --color-surface:#fcfaf4; --color-surface-raised:#fff; --surface-2:#ece8dc;
+  --color-border:#e0dacb; --color-border-light:#c6beac;
+  --color-text:#1a1813; --color-text-secondary:#454036; --color-text-muted:#6b6457;
+  --color-accent:#0f6e63; --color-red:#b22a1e; --color-red-bg:#f7e5e1;
+  --color-amber:#92640b; --color-amber-bg:#f5edda; --color-green:#2e7d32; --color-blue:#1f5fa8;
+  --shadow-md:0 2px 8px rgba(40,34,22,.10); --shadow-lg:0 8px 28px rgba(40,34,22,.14);
+  --news-paper:#efe7d2; --news-ink:#211c14; --news-muted:#5c5341; --news-rule:#3a3322; --news-accent:#7a1f12;
+  --manila:#e8dbb8; --manila-dark:#d9c99a; --ledger-line:#c9bfa4; --ledger-red:#a12417;
+}
+:root[data-theme="dark"]{
+  --color-bg:#16150f; --color-surface:#1f1d16; --color-surface-raised:#29261c; --surface-2:#2c2920;
+  --color-border:#3a3629; --color-border-light:#564f3c;
+  --color-text:#f6f3ea; --color-text-secondary:#d8d2c2; --color-text-muted:#a89f88;
+  --color-accent:#3fbfae; --color-red:#f0685c; --color-red-bg:#3a1a17;
+  --color-amber:#e0a93b; --color-amber-bg:#2a2008; --color-green:#5fb55f; --color-blue:#5da0e0;
+  --shadow-md:0 2px 8px rgba(0,0,0,.45); --shadow-lg:0 8px 28px rgba(0,0,0,.55);
+  --news-paper:#211d16; --news-ink:#ece3cf; --news-muted:#b3a886; --news-rule:#6b6045; --news-accent:#e8a14a;
+  --manila:#332d1e; --manila-dark:#413a27; --ledger-line:#4a4433; --ledger-red:#e8756a;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-mono);background:var(--surface-2);color:var(--color-text);min-height:100vh;padding:24px 14px 60px;transition:background .25s,color .25s}
+.head{max-width:430px;margin:0 auto 14px}
+.head h1{font-family:var(--font-serif);font-weight:700;font-size:19px}
+.head h1 small{display:block;font-family:var(--font-mono);font-weight:400;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--color-text-muted);margin-top:4px}
+.ctrls{display:flex;gap:6px;flex-wrap:wrap;max-width:430px;margin:0 auto 10px}
+.btn{font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border:1px solid var(--color-border-light);background:var(--color-surface);color:var(--color-text-secondary);cursor:pointer;border-radius:2px}
+.btn:hover{border-color:var(--color-accent);color:var(--color-accent)}
+.btn.on{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.hint{max-width:430px;margin:0 auto 14px;font-size:10px;color:var(--color-text-muted);line-height:1.6}
+.hint b{color:var(--color-text-secondary)}
+.phone{width:400px;max-width:100%;height:780px;margin:0 auto;border-radius:18px;overflow:hidden;background:var(--color-bg);box-shadow:var(--shadow-lg);border:1px solid var(--color-border-light)}
+.scr{height:100%;overflow-y:auto;scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
+.opt{display:none}.opt.on{display:block}
+
+/* shared small bits */
+.mono-k{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-muted)}
+.actions{display:flex;gap:8px;padding:14px 16px 24px}
+.abtn{flex:1;font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:11px 0;border:1px solid var(--color-border-light);background:var(--color-surface);color:var(--color-text);text-align:center;cursor:pointer}
+.abtn.pr{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+
+/* ============================================================
+   OPTION A — FRONT PAGE (the report IS the newspaper)
+   ============================================================ */
+.np{background:var(--news-paper);color:var(--news-ink);min-height:100%;padding:18px 16px 6px;font-family:var(--font-serif)}
+.np .kick{font-family:var(--font-mono);font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--news-muted);text-align:center}
+.np .mast{font-weight:700;font-size:30px;text-align:center;letter-spacing:.01em;margin:4px 0 6px}
+.np .dl{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--news-muted);border-top:2px solid var(--news-rule);border-bottom:1px solid var(--news-rule);padding:5px 2px}
+.np .banner{font-weight:700;font-size:34px;line-height:1.05;text-align:center;margin:16px 0 8px;letter-spacing:-.01em}
+.np .deck{font-style:italic;font-size:13px;text-align:center;color:var(--news-muted);line-height:1.5;margin-bottom:14px}
+.np .stampline{font-family:var(--font-mono);font-weight:700;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--news-accent);border:2px solid var(--news-accent);display:table;margin:0 auto 16px;padding:5px 14px;transform:rotate(-2deg)}
+.np .cols{column-count:2;column-gap:14px;column-rule:1px solid var(--news-rule);font-size:11.5px;line-height:1.6;text-align:justify}
+.np .cols p{margin-bottom:8px;break-inside:avoid}
+.np .cols p:first-child::first-letter{font-size:30px;font-weight:700;float:left;line-height:.9;padding-right:5px}
+.np .subhead{font-family:var(--font-mono);font-weight:700;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--news-accent);margin:10px 0 4px;break-inside:avoid}
+.np .mkt{margin:16px 0;border-top:2px solid var(--news-rule);border-bottom:2px solid var(--news-rule);padding:8px 2px;font-family:var(--font-mono)}
+.np .mkt .t{font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--news-muted);margin-bottom:6px;text-align:center}
+.np .mrow{display:flex;justify-content:space-between;font-size:10px;padding:3px 0;border-bottom:1px dotted var(--news-rule)}
+.np .mrow:last-child{border-bottom:none}
+.np .mrow .up{color:var(--color-green);font-weight:700}
+.np .mrow .dn{color:var(--news-accent);font-weight:700}
+.np .obit{border:1px solid var(--news-rule);padding:10px 12px;margin:14px 0;break-inside:avoid}
+.np .obit .t{font-family:var(--font-mono);font-weight:700;font-size:9px;letter-spacing:.18em;text-transform:uppercase;text-align:center;border-bottom:1px solid var(--news-rule);padding-bottom:5px;margin-bottom:7px}
+.np .obit .row{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;padding:3px 0;font-family:var(--font-mono)}
+.np .obit .row i{color:var(--news-muted);font-style:normal;text-align:right}
+.np .pull{border-top:2px solid var(--news-rule);border-bottom:2px solid var(--news-rule);font-style:italic;font-weight:600;font-size:14px;text-align:center;line-height:1.5;padding:12px 6px;margin:14px 0;color:var(--news-accent)}
+.np .foot{font-family:var(--font-mono);font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--news-muted);text-align:center;padding:10px 0 8px}
+
+/* ============================================================
+   OPTION B — CASE FILE (manila folder, exhibits, redactions)
+   ============================================================ */
+.cf{padding:18px 14px 8px;min-height:100%;background:
+  radial-gradient(circle at 80% 4%, color-mix(in srgb,var(--color-amber) 8%,transparent), transparent 40%), var(--color-bg)}
+.cf .folder{background:var(--manila);border:1px solid var(--color-border-light);border-radius:4px 10px 4px 4px;box-shadow:var(--shadow-lg);position:relative;padding:0 0 14px}
+.cf .foldtab{position:absolute;top:-11px;left:16px;background:var(--manila);border:1px solid var(--color-border-light);border-bottom:none;border-radius:4px 4px 0 0;font-size:8px;font-weight:700;letter-spacing:.18em;padding:3px 12px;text-transform:uppercase}
+.cf .clip{position:absolute;top:-14px;right:26px;width:16px;height:38px;border:3px solid #8a8577;border-radius:8px 8px 3px 3px;border-bottom:none;opacity:.75}
+.cf .sheet{background:var(--color-surface);margin:16px 12px 0;border:1px solid var(--color-border);box-shadow:var(--shadow-md);padding:14px 14px 16px;position:relative}
+.cf .sheet .hdr{display:flex;justify-content:space-between;border-bottom:2px solid var(--color-text);padding-bottom:8px;margin-bottom:10px}
+.cf .sheet .hdr .l b{display:block;font-size:11px;letter-spacing:.06em}
+.cf .sheet .hdr .l span{font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-muted)}
+.cf .sheet .hdr .r{text-align:right;font-size:8px;line-height:1.7;color:var(--color-text-muted);letter-spacing:.08em;text-transform:uppercase}
+.cf .bigstamp{position:absolute;top:52px;right:10px;font-weight:700;font-size:21px;letter-spacing:.22em;color:var(--color-red);border:3px double var(--color-red);padding:6px 12px;transform:rotate(9deg);opacity:.82;pointer-events:none;text-transform:uppercase;background:color-mix(in srgb,var(--color-red) 4%,transparent)}
+.cf .bigstamp.amber{color:var(--color-amber);border-color:var(--color-amber)}
+.cf .bigstamp.green{color:var(--color-green);border-color:var(--color-green)}
+.cf .frow{display:flex;gap:8px;font-size:10px;padding:4px 0;border-bottom:1px dotted var(--color-border-light)}
+.cf .frow .k{flex:0 0 92px;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-muted);padding-top:2px}
+.cf .frow .v b{font-weight:700}
+.cf .typed{font-size:10.5px;line-height:1.75;margin-top:10px}
+.cf .redact{background:var(--color-text);color:var(--color-text);border-radius:1px;padding:0 6px;cursor:pointer;user-select:none;letter-spacing:-1px}
+.cf .redact.open{background:var(--color-red-bg);color:var(--color-red);font-weight:700;letter-spacing:0;padding:0 4px}
+.cf .exh{background:var(--color-surface);margin:12px 12px 0;border:1px solid var(--color-border);border-left:4px solid var(--color-red);box-shadow:var(--shadow-md);padding:10px 12px}
+.cf .exh.minor{border-left-color:var(--color-amber)}
+.cf .exh .et{font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--color-text-muted)}
+.cf .exh .eh{font-family:var(--font-serif);font-weight:700;font-size:13px;margin:3px 0 2px}
+.cf .exh .eb{font-size:10px;line-height:1.6;color:var(--color-text-secondary)}
+.cf .gallery{display:flex;gap:8px;overflow-x:auto;margin:12px 12px 0;padding-bottom:6px;scrollbar-width:none}
+.cf .gallery::-webkit-scrollbar{display:none}
+.cf .pol{flex:0 0 96px;background:var(--color-surface-raised);border:1px solid var(--color-border);box-shadow:var(--shadow-md);padding:6px 6px 8px;transform:rotate(-1.5deg)}
+.cf .pol:nth-child(even){transform:rotate(1.8deg)}
+.cf .pol .face{height:64px;background:var(--surface-2);display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-weight:700;font-size:24px;color:var(--color-text-muted);border:1px solid var(--color-border)}
+.cf .pol .nm{font-size:9px;font-weight:700;margin-top:5px;text-align:center}
+.cf .pol .tg{font-size:7.5px;letter-spacing:.06em;text-transform:uppercase;text-align:center;color:var(--color-text-muted);margin-top:1px}
+.cf .pol .tg.red{color:var(--color-red)}.cf .pol .tg.amber{color:var(--color-amber)}.cf .pol .tg.green{color:var(--color-green)}
+.cf .string{border-top:2px dashed color-mix(in srgb,var(--color-red) 55%,transparent);margin:14px 22px 0}
+.cf .verdict{margin:12px 12px 0;background:var(--color-red-bg);border:1px solid color-mix(in srgb,var(--color-red) 40%,transparent);padding:10px 12px;font-size:10.5px;line-height:1.65}
+.cf .verdict b{color:var(--color-red)}
+
+/* ============================================================
+   OPTION C — WIRE DISPATCH (teletype / line printer)
+   ============================================================ */
+.wr{background:var(--color-bg);min-height:100%;padding:14px 8px 8px}
+.wr .paper{background:var(--color-surface);border:1px solid var(--color-border);box-shadow:var(--shadow-md);position:relative;margin:0 14px;padding:16px 20px 20px}
+.wr .paper::before,.wr .paper::after{content:"";position:absolute;top:0;bottom:0;width:14px;background-image:radial-gradient(circle,var(--surface-2) 2.6px,transparent 3px);background-size:14px 22px;background-position:center 8px;border-color:var(--color-border)}
+.wr .paper::before{left:-14px;border-right:1px dashed var(--color-border-light)}
+.wr .paper::after{right:-14px;border-left:1px dashed var(--color-border-light)}
+.wr pre{font-family:var(--font-mono);font-size:10px;line-height:1.85;white-space:pre-wrap;color:var(--color-text)}
+.wr .dim{color:var(--color-text-muted)}
+.wr .red{color:var(--color-red);font-weight:700}
+.wr .grn{color:var(--color-green);font-weight:700}
+.wr .amb{color:var(--color-amber);font-weight:700}
+.wr .hd{font-weight:700;letter-spacing:.1em}
+.wr .cursor{display:inline-block;width:7px;height:12px;background:var(--color-text);animation:blink 1s steps(1) infinite;vertical-align:-2px}
+@keyframes blink{50%{opacity:0}}
+
+/* ============================================================
+   OPTION D — THE LEDGER (double-entry account book)
+   ============================================================ */
+.lg{background:var(--color-bg);min-height:100%;padding:16px 14px 8px}
+.lg .book{background:var(--color-surface);border:1px solid var(--color-border-light);border-left:6px solid color-mix(in srgb,var(--color-red) 55%,var(--color-text));box-shadow:var(--shadow-lg);padding:16px 0 4px}
+.lg .bh{text-align:center;padding:0 16px 10px;border-bottom:3px double var(--color-border-light)}
+.lg .bh .org{font-size:8px;letter-spacing:.24em;text-transform:uppercase;color:var(--color-text-muted)}
+.lg .bh h2{font-family:var(--font-serif);font-weight:700;font-size:19px;margin:4px 0 2px}
+.lg .bh .sub{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-muted)}
+.lg .sect{padding:10px 16px 4px}
+.lg .st{font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--color-accent);margin-bottom:4px}
+.lg table{width:100%;border-collapse:collapse;font-size:10px}
+.lg td{padding:5px 2px;border-bottom:1px solid var(--ledger-line);vertical-align:top}
+.lg td.item{width:58%;line-height:1.45}
+.lg td.item small{display:block;font-size:8px;color:var(--color-text-muted);letter-spacing:.05em;text-transform:uppercase;margin-top:1px}
+.lg td.dr,.lg td.cr{width:21%;text-align:right;font-weight:700;white-space:nowrap}
+.lg td.dr{color:var(--ledger-red)}
+.lg td.cr{color:var(--color-green)}
+.lg thead td{font-size:7.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--color-text-muted);border-bottom:2px solid var(--color-text)}
+.lg .bal{display:flex;justify-content:space-between;align-items:center;margin:10px 16px 0;border-top:3px double var(--color-text);padding:9px 2px 8px}
+.lg .bal .k{font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
+.lg .bal .v{font-family:var(--font-serif);font-weight:700;font-size:22px}
+.lg .bal .v.red{color:var(--ledger-red)}.lg .bal .v.grn{color:var(--color-green)}.lg .bal .v.amb{color:var(--color-amber)}
+.lg .auditor{margin:12px 16px 12px;background:var(--surface-2);border:1px dashed var(--color-border-light);padding:10px 12px;font-size:10px;line-height:1.65;font-style:italic;font-family:var(--font-serif)}
+.lg .auditor b{font-style:normal;font-family:var(--font-mono);font-size:8px;letter-spacing:.16em;text-transform:uppercase;display:block;margin-bottom:4px;color:var(--color-text-muted)}
+.lg .stampD{margin:2px auto 12px;display:table;font-weight:700;font-size:13px;letter-spacing:.26em;text-transform:uppercase;color:var(--ledger-red);border:2px solid var(--ledger-red);padding:6px 16px;transform:rotate(-3deg);opacity:.85}
+
+.cap{max-width:430px;margin:14px auto 0;font-size:10px;line-height:1.7;color:var(--color-text-muted)}
+.cap b{color:var(--color-text)}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>Report Card — Redesign Options<small>GOVERNED · end-of-term screen · 4 directions, same mock term</small></h1>
+</div>
+<div class="ctrls" id="switch">
+  <button class="btn on" data-o="a">A · Front Page</button>
+  <button class="btn" data-o="b">B · Case File</button>
+  <button class="btn" data-o="c">C · Wire Dispatch</button>
+  <button class="btn" data-o="d">D · The Ledger</button>
+  <button class="btn" id="theme">◐ Theme</button>
+</div>
+<div class="hint">Mock term: <b>The Wijaya Administration, Jakarta</b> — 132 weeks, approval 71→38%, treasury 450→120M, 2 scandals, resigned in disgrace. Scroll inside the phone. In <b>B</b>, tap the black bars to declassify.</div>
+
+<div class="phone"><div class="scr">
+
+<!-- ═══════════════ OPTION A · FRONT PAGE ═══════════════ -->
+<div class="opt on" id="opt-a">
+  <div class="np">
+    <div class="kick">Governed · Civic Oversight Dispatch · Final Assessment</div>
+    <div class="mast">THE JAKARTA LEDGER</div>
+    <div class="dl"><span>Final Edition</span><span>Week 132</span><span>Price: Your Reputation</span></div>
+
+    <div class="banner">Wijaya Resigns in Disgrace</div>
+    <div class="deck">"Harbor Money" scandal ends 132-week term; governor exits with 38% approval and a treasury bled to 120M.</div>
+    <div class="stampline">Relevance: Deviant</div>
+
+    <div class="cols">
+      <p>The administration that arrived promising a cleaner Jakarta leaves behind a thinner treasury and a thicker file. What began at 71% approval ended in a resignation letter no one asked to read twice.</p>
+      <div class="subhead">The Story That Broke</div>
+      <p>The back-channel payment leaked. "Harbor Money" — 40M diverted through the port authority — proved to be the story the office could not outrun.</p>
+      <div class="subhead">Also In This Edition</div>
+      <p><b>Blackout Week</b> — You left it on your desk for three weeks. It ran. <i>(Week 78 · Moderate)</i></p>
+      <p>The auditors, for their part, went home late every night this term.</p>
+    </div>
+
+    <div class="mkt">
+      <div class="t">Closing Numbers · Term Exchange</div>
+      <div class="mrow"><span>PUBLIC APPROVAL</span><span class="dn">71% → 38% ▾46%</span></div>
+      <div class="mrow"><span>CITY TREASURY</span><span class="dn">450M → 120M ▾73%</span></div>
+      <div class="mrow"><span>CRISES SURVIVED</span><span class="up">3 / 3 ▴</span></div>
+      <div class="mrow"><span>CABINET LOYALTY</span><span class="dn">2 / 5 ▾</span></div>
+    </div>
+
+    <div class="obit">
+      <div class="t">Where They Are Now · The Cabinet</div>
+      <div class="row"><span>Siti (Finance)</span><i>Stayed loyal through it all</i></div>
+      <div class="row"><span>Budi (Security)</span><i>Turned on the governor</i></div>
+      <div class="row"><span>Ratna (Planning)</span><i>Sacrificed to the press</i></div>
+      <div class="row"><span>Dian (Transport)</span><i>Affair — exposed, week 90</i></div>
+      <div class="row"><span>Agus (Liaison)</span><i>Coerced ×2 · kept notes</i></div>
+    </div>
+
+    <div class="pull">"They will remember the harbor. They will not remember the bridges."</div>
+    <div class="foot">Office of Civic Oversight · File JKT-22 · governed</div>
+  </div>
+  <div class="actions"><div class="abtn pr">Main Menu</div><div class="abtn">Share Front Page</div></div>
+</div>
+
+<!-- ═══════════════ OPTION B · CASE FILE ═══════════════ -->
+<div class="opt" id="opt-b">
+  <div class="cf">
+    <div class="folder">
+      <div class="foldtab">Case JKT-22</div>
+      <div class="clip"></div>
+
+      <div class="sheet">
+        <div class="bigstamp">Disgraced</div>
+        <div class="hdr">
+          <div class="l"><b>OFFICE OF CIVIC OVERSIGHT</b><span>Post-term assessment · eyes only</span></div>
+          <div class="r">File JKT-22<br>132 weeks<br>Rel: DEVIANT</div>
+        </div>
+        <div class="frow"><span class="k">Subject</span><span class="v"><b>The Wijaya Administration</b>, Jakarta</span></div>
+        <div class="frow"><span class="k">Disposition</span><span class="v">Resigned under scandal, week 132</span></div>
+        <div class="frow"><span class="k">Standing</span><span class="v"><b>38%</b> approval · <b>3/3</b> crises · loyalty <b>2/5</b></span></div>
+        <div class="typed">
+          Subject presided over a term of competent crisis management and
+          <span class="redact" data-s="40M in diverted funds">████████████</span>.
+          Audit confirms <span class="redact" data-s="2 subjects coerced">████████</span> and
+          one press operation run from the governor's office. Recommend the file
+          remain <b>open</b>.
+        </div>
+      </div>
+
+      <div class="string"></div>
+
+      <div class="exh">
+        <div class="et">Exhibit A · Career-ending scandal · Week 128</div>
+        <div class="eh">Harbor Money</div>
+        <div class="eb">The back-channel payment leaked. 40M moved through the port authority; the paper trail led home. This is what ended the term.</div>
+      </div>
+      <div class="exh minor">
+        <div class="et">Exhibit B · Moderate scandal · Week 78</div>
+        <div class="eh">Blackout Week</div>
+        <div class="eb">You left it on your desk for three weeks. It ran.</div>
+      </div>
+
+      <div class="gallery">
+        <div class="pol"><div class="face">S</div><div class="nm">Siti</div><div class="tg green">Held loyal</div></div>
+        <div class="pol"><div class="face">B</div><div class="nm">Budi</div><div class="tg red">Betrayed you</div></div>
+        <div class="pol"><div class="face">R</div><div class="nm">Ratna</div><div class="tg red">Sacrificed</div></div>
+        <div class="pol"><div class="face">D</div><div class="nm">Dian</div><div class="tg amber">Lover · exposed</div></div>
+        <div class="pol"><div class="face">A</div><div class="nm">Agus</div><div class="tg amber">Coerced ×2</div></div>
+      </div>
+
+      <div class="verdict"><b>DETERMINATION:</b> Resigned in disgrace. "Harbor Money" forced the resignation before end of term. No invitation will be extended. The city moves on.</div>
+    </div>
+  </div>
+  <div class="actions"><div class="abtn pr">Main Menu</div><div class="abtn">Declassify &amp; Share</div></div>
+</div>
+
+<!-- ═══════════════ OPTION C · WIRE DISPATCH ═══════════════ -->
+<div class="opt" id="opt-c">
+  <div class="wr">
+    <div class="paper">
+<pre id="wirepre"><span class="dim">╔══════════════════════════════════╗
+║  CIVIC OVERSIGHT WIRE · PRIORITY  ║
+╚══════════════════════════════════╝</span>
+<span class="hd">TO      : ALL STATIONS</span>
+<span class="hd">RE      : WIJAYA ADMIN / JAKARTA</span>
+<span class="hd">FILE    : JKT-22 · WK 132 · FINAL</span>
+<span class="dim">──────────────────────────────────</span>
+ASSESSMENT COMPLETE STOP
+VERDICT <span class="red">RESIGNED IN DISGRACE</span> STOP
+RELEVANCE CLASS <span class="red">DEVIANT</span> STOP
+<span class="dim">──────────────────────────────────</span>
+<span class="hd">· STANDING AT CLOSE</span>
+APPROVAL  71 → <span class="red">38</span>   ▓▓▓▓░░░░░░ 38%
+TREASURY 450 → <span class="red">120M</span> ▓▓░░░░░░░░ −73%
+CRISES    <span class="grn">3/3 SURVIVED</span>
+LOYALTY   <span class="amb">2/5 CABINET</span>
+<span class="dim">──────────────────────────────────</span>
+<span class="hd">· FLAGGED TRAFFIC</span>
+WK128 <span class="red">[CAREER-END]</span> HARBOR MONEY —
+  BACK-CHANNEL PAYMENT LEAKED STOP
+WK078 <span class="amb">[MODERATE]</span> BLACKOUT WEEK —
+  LEFT UNANSWERED THREE WEEKS STOP
+<span class="dim">──────────────────────────────────</span>
+<span class="hd">· PERSONS OF INTEREST</span>
+SITI ..... <span class="grn">LOYAL</span>
+BUDI ..... <span class="red">TURNED</span>
+RATNA .... <span class="red">SACRIFICED</span>
+DIAN ..... <span class="amb">AFFAIR EXPOSED WK90</span>
+AGUS ..... <span class="amb">COERCED X2</span>
+<span class="dim">──────────────────────────────────</span>
+<span class="hd">· AUDIT FINDINGS</span>
+40M UNACCOUNTED STOP 2 COERCED STOP
+1 PRESS OP FROM OFFICE STOP
+FILE REMAINS OPEN STOP
+<span class="dim">──────────────────────────────────</span>
+<span class="dim">REMARK FOLLOWS:</span>
+<i>"THEY WILL REMEMBER THE HARBOR.
+ THEY WILL NOT REMEMBER THE
+ BRIDGES."</i>
+END OF WIRE <span class="cursor"></span></pre>
+    </div>
+  </div>
+  <div class="actions"><div class="abtn pr">Main Menu</div><div class="abtn">Share Wire</div></div>
+</div>
+
+<!-- ═══════════════ OPTION D · THE LEDGER ═══════════════ -->
+<div class="opt" id="opt-d">
+  <div class="lg">
+    <div class="book">
+      <div class="bh">
+        <div class="org">Office of Civic Oversight</div>
+        <h2>Final Account · The Wijaya Administration</h2>
+        <div class="sub">Jakarta · 132 weeks · File JKT-22</div>
+      </div>
+
+      <div class="sect">
+        <div class="st">I · Account of the Term</div>
+        <table>
+          <thead><tr><td class="item">Entry</td><td class="dr">Cost</td><td class="cr">Gain</td></tr></thead>
+          <tr><td class="item">Public approval<small>opened at 71%</small></td><td class="dr">−33 pts</td><td class="cr"></td></tr>
+          <tr><td class="item">City treasury<small>opened at 450M</small></td><td class="dr">−330M</td><td class="cr"></td></tr>
+          <tr><td class="item">Crises survived<small>flood · riots · blackout</small></td><td class="dr"></td><td class="cr">3 of 3</td></tr>
+          <tr><td class="item">Cabinet loyalty<small>of five appointed</small></td><td class="dr">3 lost</td><td class="cr">2 held</td></tr>
+        </table>
+      </div>
+
+      <div class="sect">
+        <div class="st">II · Irregularities, Itemised</div>
+        <table>
+          <tr><td class="item">Harbor Money<small>career-ending · wk 128</small></td><td class="dr">the term</td><td class="cr"></td></tr>
+          <tr><td class="item">Blackout Week<small>moderate · wk 78</small></td><td class="dr">−9 appr.</td><td class="cr"></td></tr>
+          <tr><td class="item">Funds unaccounted</td><td class="dr">40M</td><td class="cr"></td></tr>
+          <tr><td class="item">Subjects coerced</td><td class="dr">2</td><td class="cr"></td></tr>
+          <tr><td class="item">Press operations run</td><td class="dr">1</td><td class="cr"></td></tr>
+        </table>
+      </div>
+
+      <div class="sect">
+        <div class="st">III · Personnel Account</div>
+        <table>
+          <tr><td class="item">Siti · Finance</td><td class="dr"></td><td class="cr">loyal</td></tr>
+          <tr><td class="item">Budi · Security</td><td class="dr">turned</td><td class="cr"></td></tr>
+          <tr><td class="item">Ratna · Planning</td><td class="dr">sacrificed</td><td class="cr"></td></tr>
+          <tr><td class="item">Dian · Transport<small>affair exposed wk 90</small></td><td class="dr">exposed</td><td class="cr"></td></tr>
+          <tr><td class="item">Agus · Liaison</td><td class="dr">coerced ×2</td><td class="cr"></td></tr>
+        </table>
+      </div>
+
+      <div class="bal">
+        <span class="k">Balance of the Term</span>
+        <span class="v red">IN THE RED</span>
+      </div>
+
+      <div class="auditor"><b>Auditor's Remark</b>"They will remember the harbor. They will not remember the bridges. The account does not balance, and history keeps the receipts."</div>
+
+      <div class="stampD">Account Closed · Deviant</div>
+    </div>
+  </div>
+  <div class="actions"><div class="abtn pr">Main Menu</div><div class="abtn">Share Ledger Page</div></div>
+</div>
+
+</div></div>
+
+<div class="cap" id="caps"></div>
+
+<script>
+const CAPS = {
+  a: "<b>A · Front Page.</b> The whole report becomes the city paper's final edition — verdict as banner headline, stats as a stock table, cabinet as a 'where are they now' column, verdict stamp as ink overprint. One continuous scroll, no tabs. Strongest narrative payoff; reuses your existing newspaper CSS vars and matches the share card 1:1.",
+  b: "<b>B · Case File.</b> Evolution of the current dossier: manila folder, typewritten cover sheet with tap-to-declassify redactions, scandals as EXHIBIT A/B cards, advisors as polaroids on a red string. Keeps the surveillance fantasy, drops the tabs for one scrollable folder. Most 'game-y' texture.",
+  c: "<b>C · Wire Dispatch.</b> The verdict arrives as a teletype priority wire — tractor-feed paper, ASCII rules, block-character bars, STOP telegram cadence, blinking cursor. Cheapest to build (one &lt;pre&gt;, pure mono), brutal and cold in tone, and pairs perfectly with a type-on reveal animation.",
+  d: "<b>D · The Ledger.</b> Leans into the game's 'Paper Ledger' theme name: a double-entry account book. Everything is a debit or credit — approval lost, funds skimmed, advisors turned — closing with BALANCE: IN THE RED and an auditor's remark. Most thematically on-brand; the verdict literally reads as an audit."
+};
+const btns=[...document.querySelectorAll('#switch [data-o]')];
+const show=o=>{btns.forEach(b=>b.classList.toggle('on',b.dataset.o===o));
+  document.querySelectorAll('.opt').forEach(p=>p.classList.toggle('on',p.id==='opt-'+o));
+  document.getElementById('caps').innerHTML=CAPS[o];
+  document.querySelector('.scr').scrollTop=0;};
+btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.o)));
+show('a');
+document.getElementById('theme').addEventListener('click',()=>{
+  const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';});
+document.querySelectorAll('.redact').forEach(r=>r.addEventListener('click',()=>{
+  r.classList.add('open');r.textContent=r.dataset.s;}));
+</script>
+</body>
+</html>

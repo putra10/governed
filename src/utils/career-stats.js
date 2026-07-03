@@ -16,6 +16,10 @@ const DEFAULTS = {
   biggestHaul: 0,     // most corrupt money in a single game
   totalIncome: 0,     // lifetime gross personal income (salary + starter + skim + sell)
   biggestIncome: 0,   // most personal income in a single game
+  advisorsServed: 0,     // lifetime advisors who served under the player
+  advisorsLoyal: 0,      // ended the game unbetrayed, unsacrificed, trust >= 60
+  advisorsBetrayed: 0,   // turned on the player
+  advisorsSacrificed: 0, // thrown to the press by the player (and did not also betray)
   governors: [], // Hall of administrations: newest first, capped at 12
 };
 
@@ -69,6 +73,13 @@ export function recordGameEnd(state) {
   const income = state.incomeThisGame ?? 0;
   s.totalIncome = (s.totalIncome ?? 0) + income;
   s.biggestIncome = Math.max(s.biggestIncome ?? 0, income);
+
+  // Cabinet loyalty ledger
+  const adv = state.advisors ?? [];
+  s.advisorsServed = (s.advisorsServed ?? 0) + adv.length;
+  s.advisorsLoyal = (s.advisorsLoyal ?? 0) + adv.filter(a => !a.betrayed && !a.sacrificed && (a.trust ?? 0) >= 60).length;
+  s.advisorsBetrayed = (s.advisorsBetrayed ?? 0) + adv.filter(a => a.betrayed).length;
+  s.advisorsSacrificed = (s.advisorsSacrificed ?? 0) + adv.filter(a => a.sacrificed && !a.betrayed).length;
 
   // Hall of administrations — newest first, capped at 12
   if (!Array.isArray(s.governors)) s.governors = [];

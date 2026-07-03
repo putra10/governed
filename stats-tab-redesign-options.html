@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOVERNED · Stats Tab Redesign — 4 Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-mono:'IBM Plex Mono',monospace; --font-serif:'IBM Plex Serif',serif;
+  --color-bg:#f4f1e8; --color-surface:#fcfaf4; --color-surface-raised:#fff; --surface-2:#ece8dc;
+  --color-border:#e0dacb; --color-border-light:#c6beac;
+  --color-text:#1a1813; --color-text-secondary:#454036; --color-text-muted:#6b6457;
+  --color-accent:#0f6e63; --color-red:#b22a1e; --color-red-bg:#f7e5e1;
+  --color-amber:#92640b; --color-amber-bg:#f5edda; --color-green:#2e7d32; --color-blue:#1f5fa8;
+  --shadow-md:0 2px 8px rgba(40,34,22,.10); --shadow-lg:0 8px 28px rgba(40,34,22,.14);
+  --news-paper:#efe7d2; --news-ink:#211c14; --news-muted:#5c5341; --news-rule:#3a3322; --news-accent:#7a1f12;
+  --ledger-line:#c9bfa4; --manila:#e8dbb8;
+}
+:root[data-theme="dark"]{
+  --color-bg:#16150f; --color-surface:#1f1d16; --color-surface-raised:#29261c; --surface-2:#2c2920;
+  --color-border:#3a3629; --color-border-light:#564f3c;
+  --color-text:#f6f3ea; --color-text-secondary:#d8d2c2; --color-text-muted:#a89f88;
+  --color-accent:#3fbfae; --color-red:#f0685c; --color-red-bg:#3a1a17;
+  --color-amber:#e0a93b; --color-amber-bg:#2a2008; --color-green:#5fb55f; --color-blue:#5da0e0;
+  --shadow-md:0 2px 8px rgba(0,0,0,.45); --shadow-lg:0 8px 28px rgba(0,0,0,.55);
+  --news-paper:#211d16; --news-ink:#ece3cf; --news-muted:#b3a886; --news-rule:#6b6045; --news-accent:#e8a14a;
+  --ledger-line:#4a4433; --manila:#332d1e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-mono);background:var(--surface-2);color:var(--color-text);min-height:100vh;padding:24px 14px 60px;transition:background .25s,color .25s}
+.head{max-width:430px;margin:0 auto 14px}
+.head h1{font-family:var(--font-serif);font-weight:700;font-size:19px}
+.head h1 small{display:block;font-family:var(--font-mono);font-weight:400;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--color-text-muted);margin-top:4px}
+.ctrls{display:flex;gap:6px;flex-wrap:wrap;max-width:430px;margin:0 auto 10px}
+.btn{font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border:1px solid var(--color-border-light);background:var(--color-surface);color:var(--color-text-secondary);cursor:pointer;border-radius:2px}
+.btn:hover{border-color:var(--color-accent);color:var(--color-accent)}
+.btn.on{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.hint{max-width:430px;margin:0 auto 14px;font-size:10px;color:var(--color-text-muted);line-height:1.6}
+.hint b{color:var(--color-text-secondary)}
+.phone{width:400px;max-width:100%;height:780px;margin:0 auto;border-radius:18px;overflow:hidden;background:var(--color-bg);box-shadow:var(--shadow-lg);border:1px solid var(--color-border-light)}
+.scr{height:100%;overflow-y:auto;scrollbar-width:none}.scr::-webkit-scrollbar{display:none}
+.opt{display:none}.opt.on{display:block}
+.tb{display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-muted);border-bottom:1px solid var(--color-border);padding:14px 16px 10px;position:sticky;top:0;background:var(--color-bg);z-index:2}
+.tb b{color:var(--color-text)}
+.pad{padding:14px 16px 30px}
+.cap{max-width:430px;margin:14px auto 0;font-size:10px;line-height:1.7;color:var(--color-text-muted)}
+.cap b{color:var(--color-text)}
+
+/* shared tokens */
+.g{color:var(--color-green)}.r{color:var(--color-red)}.a{color:var(--color-amber)}.m{color:var(--color-text-muted)}
+
+/* ═══════════ A · PERSONNEL FILE ═══════════ */
+.pf .sheet{background:var(--color-surface);border:1px solid var(--color-border-light);box-shadow:var(--shadow-md);padding:14px;position:relative}
+.pf .hdr{border-bottom:2px solid var(--color-text);padding-bottom:9px;margin-bottom:10px}
+.pf .hdr b{font-size:11px;letter-spacing:.08em}
+.pf .hdr span{display:block;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--color-text-muted);margin-top:3px}
+.pf .stamp{position:absolute;top:14px;right:10px;font-weight:700;font-size:12px;letter-spacing:.16em;color:var(--color-amber);border:2px double var(--color-amber);padding:4px 9px;transform:rotate(6deg);text-transform:uppercase;opacity:.85}
+.pf .frow{display:flex;font-size:10.5px;padding:6px 0;border-bottom:1px dotted var(--color-border-light)}
+.pf .frow .k{flex:0 0 118px;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-muted);padding-top:2px}
+.pf .frow .v b{font-weight:700}
+.pf .assess{margin-top:12px;font-size:8px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--color-red)}
+.pf .meter{margin:8px 0 2px;height:10px;border:1px solid var(--color-border-light);background:var(--surface-2);position:relative}
+.pf .meter i{position:absolute;inset:1px;width:62%;background:repeating-linear-gradient(45deg,var(--color-red),var(--color-red) 4px,transparent 4px,transparent 8px)}
+.pf .meter-l{display:flex;justify-content:space-between;font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-muted)}
+.pf .note{font-size:9.5px;line-height:1.65;font-style:normal;color:var(--color-text-secondary);margin-top:10px}
+.pf .note .rd{background:var(--color-text);color:var(--color-text);padding:0 5px;cursor:default}
+.pf .prior{margin-top:12px;background:var(--color-surface);border:1px solid var(--color-border-light);box-shadow:var(--shadow-md)}
+.pf .prior .pt{font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;padding:9px 12px;border-bottom:2px solid var(--color-text)}
+.pf .prow{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px dotted var(--color-border-light);font-size:10px}
+.pf .prow:last-child{border-bottom:none}
+.pf .prow .no{font-size:8px;color:var(--color-text-muted);flex:0 0 20px}
+.pf .prow .nm{font-weight:700;flex:1}
+.pf .prow .nm small{display:block;font-weight:400;font-size:8px;color:var(--color-text-muted);letter-spacing:.06em;text-transform:uppercase;margin-top:1px}
+.pf .prow .tag{font-size:8px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 7px;border:1px solid}
+.pf .prow .ap{font-weight:700;font-size:11px;flex:0 0 34px;text-align:right}
+
+/* ═══════════ B · CAREER LEDGER ═══════════ */
+.cl .book{background:var(--color-surface);border:1px solid var(--color-border-light);border-left:5px solid color-mix(in srgb,var(--color-red) 50%,var(--color-text));box-shadow:var(--shadow-md);padding:13px 0 4px}
+.cl .bh{text-align:center;padding:0 14px 10px;border-bottom:3px double var(--color-border-light)}
+.cl .bh .org{font-size:7.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--color-text-muted)}
+.cl .bh h2{font-family:var(--font-serif);font-weight:700;font-size:15px;margin:3px 0 2px}
+.cl .bh .sub{font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-muted)}
+.cl .st{font-size:7.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--color-accent);margin:10px 14px 4px}
+.cl table{width:calc(100% - 28px);margin:0 14px;border-collapse:collapse;font-size:9.5px}
+.cl td{padding:5px 2px;border-bottom:1px solid var(--ledger-line);vertical-align:top}
+.cl td.item{width:56%;line-height:1.4}
+.cl td.item small{display:block;font-size:7.5px;color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.05em;margin-top:1px}
+.cl td.dr,.cl td.cr{width:22%;text-align:right;font-weight:700;white-space:nowrap}
+.cl td.dr{color:var(--color-red)}.cl td.cr{color:var(--color-green)}
+.cl thead td{font-size:7px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-muted);border-bottom:2px solid var(--color-text)}
+.cl .rd2{background:var(--color-text);color:var(--color-text);padding:0 4px}
+.cl .bal{display:flex;justify-content:space-between;align-items:center;margin:10px 14px 0;border-top:3px double var(--color-text);padding:8px 2px}
+.cl .bal .k{font-size:8px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.cl .bal .v{font-family:var(--font-serif);font-weight:700;font-size:17px}
+.cl .aud{margin:10px 14px 12px;background:var(--surface-2);border:1px dashed var(--color-border-light);padding:9px 11px;font-size:9.5px;line-height:1.6;font-style:italic;font-family:var(--font-serif)}
+.cl .aud b{font-style:normal;font-family:var(--font-mono);font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:3px;color:var(--color-text-muted)}
+
+/* ═══════════ C · RECORDS BOARD (enhanced) ═══════════ */
+.rb .card{background:var(--color-surface);border:1px solid var(--color-border-light);box-shadow:var(--shadow-md)}
+.rb .hero{padding:13px 14px 14px;position:relative}
+.rb .hero .rating{position:absolute;top:11px;right:12px;font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-amber);border:1px solid var(--color-amber);padding:3px 7px;background:var(--color-amber-bg)}
+.rb .hero .hl{font-size:8px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--color-text-muted)}
+.rb .hero .hrow{display:flex;align-items:baseline;gap:10px;margin-top:2px}
+.rb .hero .hv{font-family:var(--font-serif);font-weight:700;font-size:44px;line-height:1}
+.rb .hero .hs{font-size:8.5px;letter-spacing:.06em;color:var(--color-text-muted);text-transform:uppercase;line-height:1.5}
+.rb .bar{display:flex;height:18px;margin:12px 0 6px;border:1px solid var(--color-border-light);overflow:hidden}
+.rb .bar i{display:block;height:100%;position:relative}
+.rb .bar i.striped{background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.22) 0 3px,transparent 3px 7px)}
+.rb .legend{display:flex;gap:12px;font-size:7.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-muted)}
+.rb .legend em{font-style:normal;display:inline-block;width:7px;height:7px;margin-right:4px;vertical-align:-1px}
+.rb .legend b{color:var(--color-text)}
+.rb .sec-h{font-size:8px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--color-text-muted);margin:14px 2px 7px;display:flex;justify-content:space-between;align-items:baseline}
+.rb .sec-h span:last-child{font-weight:400;font-size:7.5px;letter-spacing:.08em}
+.rb .chart{padding:12px 14px 10px}
+.rb .ch-grid{display:flex;align-items:flex-end;gap:7px;height:74px;border-bottom:2px solid var(--color-text);position:relative}
+.rb .ch-grid::before{content:"";position:absolute;left:0;right:0;top:26%;border-top:1px dashed var(--color-border-light)}
+.rb .ch-col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.rb .ch-col i{display:block;width:100%;border:1px solid rgba(0,0,0,.12);border-bottom:none}
+.rb .ch-col .cv{position:absolute;top:-2px;left:0;right:0;transform:translateY(-100%);text-align:center;font-size:8px;font-weight:700}
+.rb .ch-lbl{display:flex;gap:7px;margin-top:5px}
+.rb .ch-lbl span{flex:1;text-align:center;font-size:7px;letter-spacing:.06em;text-transform:uppercase;color:var(--color-text-muted)}
+.rb .ch-cap{font-size:7.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--color-text-muted);margin-top:8px;text-align:center}
+.rb .plaques{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rb .plq{background:var(--color-surface);border:1px solid var(--color-border-light);border-top:3px solid var(--color-amber);box-shadow:var(--shadow-md);padding:10px 11px;position:relative}
+.rb .plq.red{border-top-color:var(--color-red)}
+.rb .plq.green{border-top-color:var(--color-green)}
+.rb .plq.teal{border-top-color:var(--color-accent)}
+.rb .plq .pl{font-size:7.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--color-text-muted)}
+.rb .plq .pv{font-family:var(--font-serif);font-weight:700;font-size:20px;margin:3px 0 1px}
+.rb .plq .pv small{font-size:11px;font-weight:600;color:var(--color-text-muted)}
+.rb .plq .ps{font-size:8px;color:var(--color-text-muted);line-height:1.5}
+.rb .plq .holder{display:inline-block;margin-top:5px;font-size:7.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--color-border-light);padding:2px 6px;color:var(--color-text-secondary);background:var(--surface-2)}
+.rb .idx{background:var(--color-surface);border:1px solid var(--color-border-light);box-shadow:var(--shadow-md)}
+.rb .irow{display:grid;grid-template-columns:16px 1fr 64px 30px;align-items:center;column-gap:8px;padding:8px 12px 7px;border-bottom:1px dotted var(--color-border-light)}
+.rb .irow:last-child{border-bottom:none}
+.rb .irow .dot{width:7px;height:7px}
+.rb .irow .nm{font-weight:700;font-size:10px;line-height:1.2}
+.rb .irow .nm small{display:block;font-weight:400;font-size:7.5px;color:var(--color-text-muted);letter-spacing:.05em;text-transform:uppercase;margin-top:1px}
+.rb .irow .tag{font-size:7px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:3px 0;border:1px solid}
+.rb .irow .ap{font-weight:700;font-size:10.5px;text-align:right}
+.rb .irow .abar{grid-column:2/5;height:3px;background:var(--surface-2);margin-top:5px;position:relative}
+.rb .irow .abar i{position:absolute;left:0;top:0;bottom:0}
+.rb .foot-line{margin-top:10px;text-align:center;font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-muted)}
+
+/* ═══════════ D · THE MORGUE (newspaper archive) ═══════════ */
+.mg{background:var(--news-paper);color:var(--news-ink);min-height:100%;font-family:var(--font-serif);padding:16px 16px 30px}
+.mg .kick{font-family:var(--font-mono);font-size:8px;letter-spacing:.22em;text-transform:uppercase;color:var(--news-muted);text-align:center}
+.mg .mast{font-weight:700;font-size:22px;text-align:center;margin:4px 0 6px}
+.mg .dl{display:flex;justify-content:space-between;font-family:var(--font-mono);font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--news-muted);border-top:2px solid var(--news-rule);border-bottom:1px solid var(--news-rule);padding:4px 2px;margin-bottom:12px}
+.mg .almanac{border:2px solid var(--news-rule);padding:10px 12px;margin-bottom:14px;font-family:var(--font-mono)}
+.mg .almanac .at{font-size:8px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;text-align:center;color:var(--news-accent);margin-bottom:8px}
+.mg .arow{display:flex;justify-content:space-between;font-size:9.5px;padding:3px 0;border-bottom:1px dotted var(--news-rule)}
+.mg .arow:last-child{border-bottom:none}
+.mg .arow b{font-weight:700}
+.mg .sub2{font-family:var(--font-mono);font-weight:700;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--news-accent);text-align:center;margin:14px 0 10px}
+.mg .story{border-top:1px solid var(--news-rule);padding:10px 2px 12px}
+.mg .story .sdl{font-family:var(--font-mono);font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--news-muted);margin-bottom:4px;display:flex;justify-content:space-between}
+.mg .story .shl{font-weight:700;font-size:17px;line-height:1.15}
+.mg .story .shl.red{color:var(--news-accent)}
+.mg .story .sdk{font-style:italic;font-size:11px;color:var(--news-muted);margin-top:4px;line-height:1.5}
+.mg .foot{font-family:var(--font-mono);font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--news-muted);text-align:center;border-top:2px solid var(--news-rule);padding-top:8px;margin-top:6px}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>Stats Tab — Redesign Options<small>GOVERNED · settings → session → stats · 4 directions, same mock career</small></h1>
+</div>
+<div class="ctrls" id="switch">
+  <button class="btn on" data-o="a">A · Personnel File</button>
+  <button class="btn" data-o="b">B · Career Ledger</button>
+  <button class="btn" data-o="c">C · Records Board</button>
+  <button class="btn" data-o="d">D · The Morgue</button>
+  <button class="btn" id="theme">◐ Theme</button>
+</div>
+<div class="hint">Mock career: <b>14 games · 5 terms completed · 4 recalled · 5 resigned/disgraced</b> · best 82% · 131 turns · 1,240M income · 610M dirty. All fields map 1:1 to <b>career-stats.js</b> — nothing new needs tracking.</div>
+
+<div class="phone"><div class="scr">
+
+<!-- ═══════════ A · PERSONNEL FILE ═══════════ -->
+<div class="opt on" id="opt-a">
+  <div class="tb"><span><b>SETTINGS</b> · SESSION</span><span>STATS</span></div>
+  <div class="pad pf">
+    <div class="sheet">
+      <div class="stamp">Habitual</div>
+      <div class="hdr"><b>SUBJECT: THE PLAYER</b><span>Office of Civic Oversight · Career File CAR-14</span></div>
+      <div class="frow"><span class="k">Careers opened</span><span class="v"><b>14</b> administrations</span></div>
+      <div class="frow"><span class="k">Survived full term</span><span class="v"><b class="g">5</b> — a 36% survival rate</span></div>
+      <div class="frow"><span class="k">Removed / fled</span><span class="v"><b class="r">4 recalled</b> · <b class="a">5 resigned</b></span></div>
+      <div class="frow"><span class="k">Peak approval</span><span class="v"><b>82%</b> — never repeated</span></div>
+      <div class="frow"><span class="k">Time in office</span><span class="v"><b>131</b> turns · 786 weeks</span></div>
+      <div class="assess">Threat Assessment · Corruption Profile</div>
+      <div class="meter"><i></i></div>
+      <div class="meter-l"><span>Clean</span><span>610M lifetime · Habitual</span></div>
+      <div class="note">Subject has drawn <b>1,240M</b> in personal income across all appointments, of which <span class="rd">610M</span> cannot be accounted for. Largest single-term haul: <b>180M</b>. Pattern suggests the subject will do it again.</div>
+    </div>
+    <div class="prior">
+      <div class="pt">Prior Administrations · 6 on record</div>
+      <div class="prow"><span class="no">01</span><span class="nm">Wijaya<small>Jakarta · 22 turns</small></span><span class="tag" style="color:var(--color-red);border-color:var(--color-red)">Disgraced</span><span class="ap r">38%</span></div>
+      <div class="prow"><span class="no">02</span><span class="nm">Chen<small>Shenzhen · 12 turns</small></span><span class="tag" style="color:var(--color-green);border-color:var(--color-green)">Full term</span><span class="ap g">82%</span></div>
+      <div class="prow"><span class="no">03</span><span class="nm">Okafor<small>Lagos · 9 turns</small></span><span class="tag" style="color:var(--color-red);border-color:var(--color-red)">Recalled</span><span class="ap r">12%</span></div>
+      <div class="prow"><span class="no">04</span><span class="nm">Mahato<small>Johannesburg · 11 turns</small></span><span class="tag" style="color:var(--color-red);border-color:var(--color-red)">Recalled</span><span class="ap r">0%</span></div>
+      <div class="prow"><span class="no">05</span><span class="nm">Tanaka<small>Tokyo · 12 turns</small></span><span class="tag" style="color:var(--color-green);border-color:var(--color-green)">Full term</span><span class="ap g">71%</span></div>
+      <div class="prow"><span class="no">06</span><span class="nm">Petrov<small>Vladivostok · 8 turns</small></span><span class="tag" style="color:var(--color-amber);border-color:var(--color-amber)">Resigned</span><span class="ap a">44%</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ B · CAREER LEDGER ═══════════ -->
+<div class="opt" id="opt-b">
+  <div class="tb"><span><b>SETTINGS</b> · SESSION</span><span>STATS</span></div>
+  <div class="pad cl">
+    <div class="book">
+      <div class="bh">
+        <div class="org">Office of Civic Oversight</div>
+        <h2>Career Account · The Player</h2>
+        <div class="sub">14 administrations · 131 turns · all cities</div>
+      </div>
+      <div class="st">I · Account of Careers</div>
+      <table>
+        <thead><tr><td class="item">Entry</td><td class="dr">Cost</td><td class="cr">Gain</td></tr></thead>
+        <tr><td class="item">Terms completed<small>survived all 12 turns</small></td><td class="dr"></td><td class="cr">5</td></tr>
+        <tr><td class="item">Recalled<small>approval collapsed</small></td><td class="dr">4</td><td class="cr"></td></tr>
+        <tr><td class="item">Resigned / disgraced<small>scandal or walked</small></td><td class="dr">5</td><td class="cr"></td></tr>
+        <tr><td class="item">Peak approval<small>Chen · Shenzhen</small></td><td class="dr"></td><td class="cr">82%</td></tr>
+      </table>
+      <div class="st">II · Personal Accounts</div>
+      <table>
+        <tr><td class="item">Gross income, all careers<small>salary · pacts · sell-offs</small></td><td class="dr"></td><td class="cr">1,240M</td></tr>
+        <tr><td class="item">Of which unaccounted<small>the auditors keep asking</small></td><td class="dr"><span class="rd2">610M</span></td><td class="cr"></td></tr>
+        <tr><td class="item">Largest single-term haul</td><td class="dr">180M</td><td class="cr"></td></tr>
+        <tr><td class="item">Average per turn governed</td><td class="dr"></td><td class="cr">9M</td></tr>
+      </table>
+      <div class="st">III · Administrations</div>
+      <table>
+        <tr><td class="item">Wijaya · Jakarta<small>disgraced · wk 132</small></td><td class="dr">38%</td><td class="cr"></td></tr>
+        <tr><td class="item">Chen · Shenzhen<small>full term</small></td><td class="dr"></td><td class="cr">82%</td></tr>
+        <tr><td class="item">Okafor · Lagos<small>recalled</small></td><td class="dr">12%</td><td class="cr"></td></tr>
+        <tr><td class="item">Mahato · Johannesburg<small>recalled</small></td><td class="dr">0%</td><td class="cr"></td></tr>
+        <tr><td class="item">Tanaka · Tokyo<small>full term</small></td><td class="dr"></td><td class="cr">71%</td></tr>
+        <tr><td class="item">Petrov · Vladivostok<small>resigned</small></td><td class="dr">44%</td><td class="cr"></td></tr>
+      </table>
+      <div class="bal"><span class="k">Career Balance</span><span class="v" style="color:var(--color-amber)">5 UP · 9 DOWN</span></div>
+      <div class="aud"><b>Auditor's Remark</b>"Fourteen careers, one pattern: the money grows, the terms don't. The ledger never forgets, Governor."</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ C · RECORDS BOARD ═══════════ -->
+<div class="opt" id="opt-c">
+  <div class="tb"><span><b>SETTINGS</b> · SESSION</span><span>STATS</span></div>
+  <div class="pad rb">
+    <div class="card hero">
+      <div class="rating">Rating: Survivor</div>
+      <div class="hl">Career Survival Rate</div>
+      <div class="hrow">
+        <div class="hv">36%</div>
+        <div class="hs">5 of 14 administrations<br>reached the end of term</div>
+      </div>
+      <div class="bar">
+        <i style="width:36%;background:var(--color-green)" title="Completed"></i>
+        <i class="striped" style="width:28%;background:var(--color-red)" title="Recalled"></i>
+        <i class="striped" style="width:36%;background:var(--color-amber)" title="Resigned"></i>
+      </div>
+      <div class="legend">
+        <span><em style="background:var(--color-green)"></em>Completed <b>5</b></span>
+        <span><em style="background:var(--color-red)"></em>Recalled <b>4</b></span>
+        <span><em style="background:var(--color-amber)"></em>Resigned <b>5</b></span>
+      </div>
+    </div>
+
+    <div class="sec-h"><span>Approval at Exit</span><span>last 6 administrations</span></div>
+    <div class="card chart">
+      <div class="ch-grid">
+        <div class="ch-col"><span class="cv" style="color:var(--color-red)">38</span><i style="height:38%;background:var(--color-red)"></i></div>
+        <div class="ch-col"><span class="cv" style="color:var(--color-green)">82</span><i style="height:82%;background:var(--color-green)"></i></div>
+        <div class="ch-col"><span class="cv" style="color:var(--color-red)">12</span><i style="height:12%;background:var(--color-red)"></i></div>
+        <div class="ch-col"><span class="cv" style="color:var(--color-red)">0</span><i style="height:2%;background:var(--color-red)"></i></div>
+        <div class="ch-col"><span class="cv" style="color:var(--color-green)">71</span><i style="height:71%;background:var(--color-green)"></i></div>
+        <div class="ch-col"><span class="cv" style="color:var(--color-amber)">44</span><i style="height:44%;background:var(--color-amber)"></i></div>
+      </div>
+      <div class="ch-lbl"><span>JKT</span><span>SZX</span><span>LOS</span><span>JNB</span><span>TYO</span><span>VVO</span></div>
+      <div class="ch-cap">Dashed line = recall threshold territory. Newest on the left.</div>
+    </div>
+
+    <div class="sec-h"><span>Records</span><span>lifetime</span></div>
+    <div class="plaques">
+      <div class="plq green"><div class="pl">Best Approval</div><div class="pv">82<small>%</small></div><div class="ps">The golden term</div><span class="holder">Chen · Shenzhen</span></div>
+      <div class="plq teal"><div class="pl">Time in Office</div><div class="pv">131 <small>turns</small></div><div class="ps">786 weeks, all cities</div><span class="holder">14 careers</span></div>
+      <div class="plq"><div class="pl">Lifetime Income</div><div class="pv">1,240<small>M</small></div><div class="ps">Salary, gifts, and… arrangements</div><span class="holder">≈ 9M / turn</span></div>
+      <div class="plq red"><div class="pl">Dirty Money</div><div class="pv">610<small>M</small></div><div class="ps">Unaccounted, all careers</div><span class="holder">Biggest haul · 180M</span></div>
+    </div>
+
+    <div class="sec-h"><span>Hall of Administrations</span><span>newest first</span></div>
+    <div class="idx">
+      <div class="irow">
+        <span class="dot" style="background:var(--color-red)"></span>
+        <span class="nm">Wijaya<small>Jakarta · 22 turns</small></span>
+        <span class="tag" style="color:var(--color-red);border-color:var(--color-red)">Disgraced</span>
+        <span class="ap r">38%</span>
+        <span class="abar"><i style="width:38%;background:var(--color-red)"></i></span>
+      </div>
+      <div class="irow">
+        <span class="dot" style="background:var(--color-green)"></span>
+        <span class="nm">Chen<small>Shenzhen · 12 turns</small></span>
+        <span class="tag" style="color:var(--color-green);border-color:var(--color-green)">Full term</span>
+        <span class="ap g">82%</span>
+        <span class="abar"><i style="width:82%;background:var(--color-green)"></i></span>
+      </div>
+      <div class="irow">
+        <span class="dot" style="background:var(--color-red)"></span>
+        <span class="nm">Okafor<small>Lagos · 9 turns</small></span>
+        <span class="tag" style="color:var(--color-red);border-color:var(--color-red)">Recalled</span>
+        <span class="ap r">12%</span>
+        <span class="abar"><i style="width:12%;background:var(--color-red)"></i></span>
+      </div>
+      <div class="irow">
+        <span class="dot" style="background:var(--color-red)"></span>
+        <span class="nm">Mahato<small>Johannesburg · 11 turns</small></span>
+        <span class="tag" style="color:var(--color-red);border-color:var(--color-red)">Recalled</span>
+        <span class="ap r">0%</span>
+        <span class="abar"><i style="width:1%;background:var(--color-red)"></i></span>
+      </div>
+      <div class="irow">
+        <span class="dot" style="background:var(--color-green)"></span>
+        <span class="nm">Tanaka<small>Tokyo · 12 turns</small></span>
+        <span class="tag" style="color:var(--color-green);border-color:var(--color-green)">Full term</span>
+        <span class="ap g">71%</span>
+        <span class="abar"><i style="width:71%;background:var(--color-green)"></i></span>
+      </div>
+      <div class="irow">
+        <span class="dot" style="background:var(--color-amber)"></span>
+        <span class="nm">Petrov<small>Vladivostok · 8 turns</small></span>
+        <span class="tag" style="color:var(--color-amber);border-color:var(--color-amber)">Resigned</span>
+        <span class="ap a">44%</span>
+        <span class="abar"><i style="width:44%;background:var(--color-amber)"></i></span>
+      </div>
+    </div>
+    <div class="foot-line">Records Division · Office of Civic Oversight</div>
+  </div>
+</div>
+
+<!-- ═══════════ D · THE MORGUE ═══════════ -->
+<div class="opt" id="opt-d">
+  <div class="tb"><span><b>SETTINGS</b> · SESSION</span><span>STATS</span></div>
+  <div class="mg">
+    <div class="kick">The Newspaper Morgue · Every Front Page You Ever Made</div>
+    <div class="mast">THE GOVERNOR ALMANAC</div>
+    <div class="dl"><span>Archive Edition</span><span>14 Careers on File</span></div>
+    <div class="almanac">
+      <div class="at">Career Box Score</div>
+      <div class="arow"><span>GAMES STARTED</span><b>14</b></div>
+      <div class="arow"><span>FULL TERMS</span><b class="g">5</b></div>
+      <div class="arow"><span>RECALLED / RESIGNED</span><b class="r">4 / 5</b></div>
+      <div class="arow"><span>BEST APPROVAL</span><b>82% — SHENZHEN</b></div>
+      <div class="arow"><span>TURNS GOVERNED</span><b>131</b></div>
+      <div class="arow"><span>LIFETIME INCOME</span><b>1,240M</b></div>
+      <div class="arow"><span>OF WHICH DIRTY</span><b class="r">610M</b></div>
+    </div>
+    <div class="sub2">From the Archive · Newest First</div>
+    <div class="story">
+      <div class="sdl"><span>Jakarta · 22 turns</span><span>38%</span></div>
+      <div class="shl red">Wijaya Resigns in Disgrace</div>
+      <div class="sdk">"Harbor Money" ends a 132-week term. The treasury never recovered.</div>
+    </div>
+    <div class="story">
+      <div class="sdl"><span>Shenzhen · 12 turns</span><span>82%</span></div>
+      <div class="shl">Chen Completes Term at Record 82%</div>
+      <div class="sdk">The golden administration — an invitation followed.</div>
+    </div>
+    <div class="story">
+      <div class="sdl"><span>Lagos · 9 turns</span><span>12%</span></div>
+      <div class="shl red">Okafor Recalled After Nine Turns</div>
+      <div class="sdk">Public confidence collapsed. The city moved on.</div>
+    </div>
+    <div class="story">
+      <div class="sdl"><span>Johannesburg · 11 turns</span><span>0%</span></div>
+      <div class="shl red">Johannesburg Turns on Mahato</div>
+      <div class="sdk">"We gave them the keys and they drove us into the ditch."</div>
+    </div>
+    <div class="story">
+      <div class="sdl"><span>Tokyo · 12 turns</span><span>71%</span></div>
+      <div class="shl">Tanaka Exits With Head High</div>
+      <div class="sdk">A quiet, competent term. The auditors went home early.</div>
+    </div>
+    <div class="story">
+      <div class="sdl"><span>Vladivostok · 8 turns</span><span>44%</span></div>
+      <div class="shl">Petrov Walks Away Mid-Term</div>
+      <div class="sdk">Resigned on his own terms. The city shrugged.</div>
+    </div>
+    <div class="foot">Office of Civic Oversight · Records Division</div>
+  </div>
+</div>
+
+</div></div>
+
+<div class="cap" id="caps"></div>
+
+<script>
+const CAPS={
+ a:"<b>A · Personnel File.</b> The stats tab becomes Oversight's file on YOU — the player, not the governors. Survival rate as a typed row, corruption as a hatched threat meter with a rating word ('Habitual'), income note with one redacted figure, past admins as a numbered rap sheet. Strongest voice; turns raw counters into an accusation. Cheap: pure CSS on existing data.",
+ b:"<b>B · Career Ledger.</b> Same double-entry book as the end-of-term direction you liked: careers, personal accounts, and administrations as debit/credit lines, closing with CAREER BALANCE: 5 UP · 9 DOWN and an auditor's remark. Most on-brand with the 'Paper Ledger' theme; pairs perfectly if you later adopt the ledger look elsewhere.",
+ c:"<b>C · Records Board (enhanced).</b> Hero survival rate with a career rating chip and stacked outcome bar; an 'Approval at Exit' bar chart over the last 6 administrations (outcome-colored, from governors[] you already store); record plaques with holder chips (Chen · Shenzhen); hall rows upgraded with outcome tags, turn counts, and per-row approval bars. Flavor lives in microcopy only — the layout stays a clean stats screen.",
+ d:"<b>D · The Morgue.</b> A newspaper archive: box-score almanac up top, then every past administration as the front page it earned — outcome-colored headlines with a one-line deck. Reuses your newspaper CSS wholesale and makes the governors list (the emotional core) the star instead of a footnote. Headlines generate from outcome + city + approval.",
+};
+const btns=[...document.querySelectorAll('#switch [data-o]')];
+const show=o=>{btns.forEach(b=>b.classList.toggle('on',b.dataset.o===o));
+ document.querySelectorAll('.opt').forEach(p=>p.classList.toggle('on',p.id==='opt-'+o));
+ document.getElementById('caps').innerHTML=CAPS[o];
+ document.querySelector('.scr').scrollTop=0;};
+btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.o)));
+show('a');
+document.getElementById('theme').addEventListener('click',()=>{
+ const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';});
+</script>
+</body>
+</html>
