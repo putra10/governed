@@ -1404,11 +1404,12 @@
 .md-mast {
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: clamp(2.25rem, 7vw, 3.25rem);
+  font-size: clamp(1.5rem, 8vw, 3.25rem);
   text-align: center;
   letter-spacing: .01em;
   line-height: 1;
   margin: 0.25rem 0 0.25rem;
+  overflow: hidden;
 }
 
 .md-tag {
@@ -1426,10 +1427,9 @@
 
 .md-dl {
   display: flex;
-  justify-content: space-between;
   font-family: var(--font-mono);
   font-size: 0.5rem;
-  letter-spacing: .12em;
+  letter-spacing: .07em;
   text-transform: uppercase;
   color: var(--news-muted);
   border-top: 2px solid var(--news-rule);
@@ -1437,6 +1437,10 @@
   padding: 0.25rem 0.125rem;
   margin-top: 0.75rem;
 }
+.md-dl { justify-content: space-between; }
+.md-dl span:first-child { text-align: left; }
+.md-dl span:nth-child(2) { text-align: center; }
+.md-dl span:last-child  { text-align: right; }
 
 .md-memo {
   background: var(--color-surface);
