@@ -11,6 +11,7 @@ import { ActorSystem } from './actor-system.js';
 import { buildNewspaper } from './newspaper.js';
 import { getGenericProblemById } from './generic-problems.js';
 import { heatLevel, scandalChanceMult, addHeat } from './heat-system.js';
+import { logCrossGameEvent, fetchCrossGameHeadlines } from './cross-game-news.js';
 
 export class TurnManager {
   constructor(state) {
@@ -27,10 +28,29 @@ export class TurnManager {
     this.actorSystem    = new ActorSystem(state);
   }
 
+  // ── Cross-game wire ───────────────────────────────────────────────────
+
+  _ensureGameId() {
+    if (!this.state.gameId) {
+      this.state.gameId = crypto.randomUUID();
+    }
+  }
+
+  // Fire-and-forget: fetches headlines for the NEXT turn's newspaper.
+  // Called at the end of processTurn so results land in state before
+  // the next buildNewspaper call.
+  _refreshCrossGameNews() {
+    const s = this.state;
+    fetchCrossGameHeadlines(s.gameId, s.city?.city_name ?? '', s.turn)
+      .then(headlines => { s.crossGameHeadlines = headlines; })
+      .catch(() => {});
+  }
+
   // ── Main turn loop ────────────────────────────────────────────────────
 
   processTurn() {
     const s = this.state;
+    this._ensureGameId();
     console.log(`[Turn ${s.turn}] Processing...`);
 
     // 0. Auto-fire any scandal the player left unhandled last turn
@@ -52,6 +72,8 @@ export class TurnManager {
         line:        betrayedAdvisor.dialogue?.betrayal ?? 'I can no longer serve you.',
         relationship: betrayedAdvisor.relationshipType ?? 'neutral',
       });
+      // Log betrayal to cross-game wire
+      logCrossGameEvent(s, 'betrayal', { significance: 2 }).catch(() => {});
     });
     this.advisorSystem.tickRelationships(this.scandalSystem);
     this.advisorSystem.processCorruptPacts(this.scandalSystem);
@@ -109,8 +131,11 @@ export class TurnManager {
     s.lastMeetingResult = null;
     s.decisionMods = {};
 
-    // The morning paper lands on the desk (built from yesterday's events)
+    // The morning paper lands on the desk (built from yesterday's events).
+    // crossGameHeadlines was fetched async after the previous turn ended.
     s.pendingNewspaper = buildNewspaper(s);
+    // Kick off next turn's cross-game fetch now (non-blocking)
+    this._refreshCrossGameNews();
 
     // Problems ignored for 3 turns disclose themselves — badly
     this._processOverdueProblems();
@@ -353,6 +378,16 @@ export class TurnManager {
       consequences: option.consequences
     });
 
+    // Log to cross-game wire if decision was notable
+    const crossDelta = option.consequences?.approval_delta ?? 0;
+    if (Math.abs(crossDelta) >= 3) {
+      const crossType = crossDelta > 3 ? 'decision_good' : 'decision_bad';
+      logCrossGameEvent(s, crossType, {
+        title:        decision.title ?? 'a city matter',
+        significance: Math.abs(crossDelta) > 8 ? 2 : 1,
+      }).catch(() => {});
+    }
+
     // Track how many generic problems resolved this turn (for quota cap)
     s.recordDecisionResolved?.();
 
@@ -454,6 +489,12 @@ export class TurnManager {
       optionIndex,
       consequences: option.consequences
     });
+
+    // Log crisis to cross-game wire
+    logCrossGameEvent(s, 'crisis', {
+      title:        crisis.name ?? 'an emergency',
+      significance: 2,
+    }).catch(() => {});
 
     this._generateReaction(option.consequences.approval_delta ?? 0, 'crisis');
     this.saveState();
@@ -853,6 +894,11 @@ export class TurnManager {
   _fireScandal(scandal, sourceId = 'auto_fired') {
     this.scandalSystem._applyScandal(scandal, sourceId);
     console.log(`[Scandal fired] ${scandal.title ?? scandal.id} (${sourceId})`);
+    const SCANDAL_SIG = { minor: 1, moderate: 1, major: 2, career_ending: 3 };
+    logCrossGameEvent(this.state, 'scandal', {
+      title:        scandal.title ?? 'City Hall Scandal',
+      significance: SCANDAL_SIG[scandal.severity_tier ?? 'minor'] ?? 1,
+    }).catch(() => {});
   }
 
   acceptScandal() {

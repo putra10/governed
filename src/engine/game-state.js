@@ -106,6 +106,10 @@ export const state = {
   lastNewspaperApproval: null,
   pendingRecMeta: {},        // advisorId → { scheming } for today's recs
 
+  // Cross-game wire — populated async each turn via Supabase
+  gameId: null,              // uuid generated on first loadCity, persists per run
+  crossGameHeadlines: [],    // [{headline, city}] fetched from other sessions
+
   // ── Lifecycle ─────────────────────────────────────────────────────────
 
   loadCity(cityData) {

@@ -686,6 +686,187 @@
   border-left-color: var(--color-green);
 }
 
+/* ── Intercept-feed advisor card (ac2) ── */
+.acard.ac2 {
+  padding: 0.4375rem 0.5rem 0.4375rem;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-green);
+  border-radius: 2px;
+  position: relative;
+}
+
+.acard.ac2:hover {
+  background: var(--surface-2);
+}
+
+.acard.ac2.s-amber { border-left-color: var(--color-amber); }
+.acard.ac2.s-red { border-left-color: var(--color-red); }
+.acard.ac2.s-dim { border-left-color: var(--color-border-light); }
+
+.ac2-unread {
+  position: absolute;
+  top: -0.3125rem;
+  right: -0.3125rem;
+  background: var(--color-red);
+  color: #fff;
+  font-size: 0.5rem;
+  font-weight: 700;
+  min-width: 1rem;
+  height: 1rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-bg);
+  z-index: 1;
+}
+
+.ac2-nm {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.3;
+  padding-right: 0.875rem; /* clear the unread badge */
+}
+
+.ac2-l2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.375rem;
+  margin-top: 0.0625rem;
+}
+
+.ac2-l2 small {
+  font-weight: 400;
+  font-size: 0.4688rem;
+  color: var(--color-text-muted);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.ac2-rel {
+  font-size: 0.5625rem;
+}
+
+.ac2-sig {
+  font-size: 0.4688rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.ac2-blip {
+  display: inline-block;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 50%;
+  margin-right: 0.25rem;
+  vertical-align: 1px;
+}
+
+.ac2-blip.live {
+  animation: ac2blip 1.2s ease infinite;
+}
+
+@keyframes ac2blip {
+  50% { opacity: .25; }
+}
+
+.ac2-twin {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.375rem;
+}
+
+.ac2-tw {
+  flex: 1;
+  min-width: 0;
+}
+
+.ac2-tw .k {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.4375rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 0.1875rem;
+}
+
+.ac2-tw .k b {
+  font-size: 0.5rem;
+}
+
+.ac2-tw .bar {
+  height: 0.3125rem;
+  background: var(--surface-2);
+  position: relative;
+  overflow: hidden;
+}
+
+.ac2-tw .bar i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+}
+
+.ac2-tw .bar .tick {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 1px;
+  background: var(--color-text-muted);
+  opacity: .55;
+}
+
+.ac2-int {
+  margin-top: 0.4375rem;
+  background: var(--surface-2);
+  border-left: 2px solid var(--color-border-light);
+  padding: 0.3125rem 0.5rem;
+  font-size: 0.5625rem;
+  line-height: 1.5;
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+.ac2-il {
+  display: block;
+  font-size: 0.375rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  margin-bottom: 0.125rem;
+  font-style: normal;
+}
+
+.ac2-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.375rem;
+  margin-top: 0.375rem;
+  font-size: 0.4375rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.ac2-alert {
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .an {
   font-size: 0.6875rem;
   color: var(--color-text);
@@ -1943,6 +2124,29 @@
   line-height: 1.5;
 }
 
+/* ── Cross-game wire ── */
+.np-wire {
+  border-top: 1px solid #8a8270;
+  margin: 0.5rem 0 0;
+  padding-top: 0.3125rem;
+}
+.np-wire-label {
+  font-size: 0.42rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7a1f12;
+  margin-bottom: 0.3rem;
+}
+.np-wire-item {
+  font-size: 0.48rem;
+  color: #3a3428;
+  line-height: 1.5;
+  padding: 0.1rem 0;
+  border-bottom: 1px dotted #c8bfa8;
+}
+.np-wire-item:last-child { border-bottom: none; }
+
 /* ── Ad strip ── */
 .np-ad {
   border: 1px dashed #8a8270;
@@ -1972,6 +2176,123 @@
 
 .np-dismiss:hover {
   background: #322e22;
+}
+
+/* ── Edition states (calm / crisis / scandal) ── */
+.np-sheet {
+  position: relative;
+}
+
+.np-turnstamp {
+  position: absolute;
+  top: 0.625rem;
+  right: 0.75rem;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.5rem;
+  letter-spacing: .14em;
+  color: #7a1f12;
+  border: 2px solid #7a1f12;
+  padding: 0.125rem 0.375rem;
+  transform: rotate(4deg);
+  opacity: 0.8;
+  z-index: 1;
+}
+
+.np-ring {
+  position: absolute;
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 0.4rem solid rgba(122, 80, 30, .13);
+  border-radius: 50%;
+  top: 6.5rem;
+  right: 1.25rem;
+  transform: rotate(-8deg);
+  pointer-events: none;
+}
+
+.np-edstrip {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.5625rem;
+  letter-spacing: .3em;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 0.3125rem 0;
+  margin: 0 -1.5rem 0.375rem;
+  background: #7a1f12;
+  color: #f2ead8;
+  animation: np-edpulse 1.6s ease infinite;
+}
+
+@keyframes np-edpulse {
+  50% { opacity: .85; }
+}
+
+.np-headline--banner {
+  font-size: 1.25rem;
+  text-align: center;
+  letter-spacing: -.01em;
+}
+
+.np-headline--red {
+  color: #7a1f12;
+}
+
+.np-scbrief {
+  border: 1px solid #3a3220;
+  border-left: 4px solid #7a1f12;
+  padding: 0.5rem 0.625rem;
+  margin-bottom: 0.625rem;
+}
+
+.np-scbrief-t {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.4375rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: #7a1f12;
+}
+
+.np-scbrief-h {
+  font-weight: 700;
+  font-size: 0.8125rem;
+  margin: 0.125rem 0;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.np-scbrief-b {
+  font-size: 0.5625rem;
+  line-height: 1.55;
+  color: #5a5444;
+}
+
+.np-num {
+  font-family: var(--font-mono);
+  font-size: 0.5625rem;
+  line-height: 1.8;
+  color: #2e2a20;
+}
+
+.np-num b {
+  font-size: 0.8125rem;
+}
+
+.np-poll {
+  font-size: 0.5rem;
+  font-style: italic;
+  color: #5a5444;
+  line-height: 1.5;
+  margin-top: 0.25rem;
+}
+
+.np-dismiss--hot {
+  background: #7a1f12;
+}
+
+.np-dismiss--hot:hover {
+  background: #8f2a1a;
 }
 
 @media (max-width:520px) {
@@ -5063,3 +5384,231 @@
 }
 .clip-brief.major .cb-dl,
 .clip-brief.career_ending .cb-dl { color: var(--news-accent); font-weight: 700; }
+
+/* ══════════════════════════════════════════════════════════════════════════
+   CORRESPONDENCE CHAT (cor-room) — the unwatched room.
+   Messages are hand-delivered notes; your replies are handwritten. The room
+   tints with the relationship (thm-love / thm-rival / thm-pact), and dirty
+   business arrives as black envelopes.
+   ══════════════════════════════════════════════════════════════════════════ */
+.cor-room .msg-wrap {
+  background: var(--surface-2);
+}
+
+.cor-room .msg-top {
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.cor-room .adv-nm {
+  font-family: var(--font-serif);
+  font-weight: 700;
+}
+
+.cor-room .av {
+  border-radius: 2px;
+  font-family: var(--font-serif);
+}
+
+.cor-room .ctx {
+  background: var(--surface-2);
+  font-style: italic;
+  letter-spacing: .06em;
+}
+
+.cor-room .msgs {
+  background: var(--surface-2);
+  padding: 0.875rem 1rem;
+}
+
+/* ── Notes ── */
+.cr-note {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-md);
+  padding: 0.625rem 0.75rem;
+  margin: 0 0 0.75rem;
+  max-width: 88%;
+  transform: rotate(-.5deg);
+}
+
+.cr-note.mine {
+  margin-left: auto;
+  transform: rotate(.45deg);
+  background: var(--news-paper);
+}
+
+.cr-note:nth-child(even) {
+  transform: rotate(.35deg);
+}
+
+.cr-note.mine:nth-child(even) {
+  transform: rotate(-.4deg);
+}
+
+.cr-nh {
+  font-size: 0.4375rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+  border-bottom: 1px dotted var(--color-border-light);
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.375rem;
+}
+
+.cr-nb {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.6875rem;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+.cr-note.mine .cr-nb {
+  font-family: var(--font-hand, 'Caveat', cursive);
+  font-style: normal;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.cr-sys {
+  text-align: center;
+  font-size: 0.5rem;
+  font-style: italic;
+  color: var(--color-text-muted);
+  margin: 0.25rem 0 0.75rem;
+}
+
+.cr-rec {
+  border-left: 3px solid var(--color-accent);
+  max-width: 100%;
+}
+
+.cor-room .adv-rec-note {
+  margin-top: 0.375rem;
+  font-size: 0.4688rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* ── Reply bar: pen, not chat ── */
+.cor-room .qr-bar {
+  background: var(--surface-2);
+  border-top: 1px solid var(--color-border-light);
+}
+
+.cor-room .qr {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-light);
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+/* ── The black envelopes: demands + back channel go dark ── */
+.cor-room .adv-bc {
+  background: #1c1a15;
+  border: 1px solid #3a352a;
+  border-radius: 2px;
+  box-shadow: var(--shadow-md);
+  color: #e8e2d2;
+  padding: 0.625rem 0.75rem;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.cor-room .adv-bc-header {
+  color: #c8b98a;
+  font-size: 0.5rem;
+  letter-spacing: .18em;
+}
+
+.cor-room .adv-bc::before {
+  content: "SEALED · BURN AFTER READING";
+  display: block;
+  font-size: 0.375rem;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: #8f8878;
+  border-bottom: 1px dashed #3a352a;
+  padding-bottom: 0.25rem;
+  margin-bottom: 0.375rem;
+}
+
+.cor-room .adv-bc .ld-ask {
+  font-family: var(--font-serif);
+  font-style: italic;
+  color: #e8e2d2;
+}
+
+.cor-room .bc-action {
+  background: #262218;
+  border: 1px solid #4a4433;
+  color: #e8e2d2;
+}
+
+.cor-room .bc-action:hover {
+  border-color: #c8b98a;
+}
+
+.cor-room .bc-action .bca-note,
+.cor-room .bc-action .bca-desc {
+  color: #a89f88;
+}
+
+.cor-room .bc-status,
+.cor-room .adv-bc-warn,
+.cor-room .bc-used {
+  color: #a89f88;
+}
+
+/* ── Relationship themes (auto from relationshipType / corruptPact) ── */
+.cor-room.thm-love  { --th: #c2547a; --thbg: rgba(214, 110, 140, .10); --thg: " ♥"; }
+.cor-room.thm-rival { --th: #3e5f7d; --thbg: rgba(70, 100, 130, .10);  --thg: " ⚔"; }
+.cor-room.thm-pact  { --th: #5d6b2a; --thbg: rgba(120, 130, 60, .10);  --thg: " ▪"; }
+
+.cor-room.thm-love .msg-wrap,
+.cor-room.thm-rival .msg-wrap,
+.cor-room.thm-pact .msg-wrap {
+  background: linear-gradient(var(--thbg), var(--thbg)), var(--surface-2);
+}
+
+.cor-room.thm-love .msgs,
+.cor-room.thm-rival .msgs,
+.cor-room.thm-pact .msgs,
+.cor-room.thm-love .msg-top,
+.cor-room.thm-rival .msg-top,
+.cor-room.thm-pact .msg-top,
+.cor-room.thm-love .ctx,
+.cor-room.thm-rival .ctx,
+.cor-room.thm-pact .ctx,
+.cor-room.thm-love .qr-bar,
+.cor-room.thm-rival .qr-bar,
+.cor-room.thm-pact .qr-bar {
+  background: transparent;
+}
+
+.cor-room.thm-love .adv-nm::after,
+.cor-room.thm-rival .adv-nm::after,
+.cor-room.thm-pact .adv-nm::after {
+  content: var(--thg);
+  color: var(--th);
+}
+
+.cor-room.thm-love .cr-note.mine,
+.cor-room.thm-rival .cr-note.mine,
+.cor-room.thm-pact .cr-note.mine {
+  background: color-mix(in srgb, var(--th) 9%, var(--news-paper));
+}
+
+.cor-room.thm-love .cr-nh,
+.cor-room.thm-rival .cr-nh,
+.cor-room.thm-pact .cr-nh {
+  color: color-mix(in srgb, var(--th) 60%, var(--color-text-muted));
+}
+
+.cor-room.thm-love .qr.dng,
+.cor-room.thm-rival .qr.dng,
+.cor-room.thm-pact .qr.dng {
+  border-color: var(--th);
+  color: var(--th);
+}

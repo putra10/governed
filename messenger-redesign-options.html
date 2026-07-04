@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GOVERNED · Advisor Chat Redesign — 6 Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=IBM+Plex+Serif:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --font-mono:'IBM Plex Mono',monospace; --font-serif:'IBM Plex Serif',serif; --font-hand:'Caveat',cursive;
+  --color-bg:#f4f1e8; --color-surface:#fcfaf4; --surface-2:#ece8dc;
+  --color-border:#e0dacb; --color-border-light:#c6beac;
+  --color-text:#1a1813; --color-text-secondary:#454036; --color-text-muted:#6b6457;
+  --color-accent:#0f6e63; --color-red:#b22a1e; --color-amber:#92640b; --color-green:#2e7d32;
+  --shadow-md:0 2px 8px rgba(40,34,22,.10); --shadow-lg:0 8px 28px rgba(40,34,22,.14);
+  --news-paper:#efe7d2; --news-ink:#211c14; --news-muted:#5c5341; --news-rule:#3a3322; --news-accent:#7a1f12;
+  --manila:#e8dbb8;
+}
+:root[data-theme="dark"]{
+  --color-bg:#16150f; --color-surface:#1f1d16; --surface-2:#2c2920;
+  --color-border:#3a3629; --color-border-light:#564f3c;
+  --color-text:#f6f3ea; --color-text-secondary:#d8d2c2; --color-text-muted:#a89f88;
+  --color-accent:#3fbfae; --color-red:#f0685c; --color-amber:#e0a93b; --color-green:#5fb55f;
+  --shadow-md:0 2px 8px rgba(0,0,0,.45); --shadow-lg:0 8px 28px rgba(0,0,0,.55);
+  --news-paper:#211d16; --news-ink:#ece3cf; --news-muted:#b3a886; --news-rule:#6b6045; --news-accent:#e8a14a;
+  --manila:#332d1e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-mono);background:var(--surface-2);color:var(--color-text);min-height:100vh;padding:24px 14px 60px;transition:background .25s,color .25s}
+.head{max-width:430px;margin:0 auto 14px}
+.head h1{font-family:var(--font-serif);font-weight:700;font-size:19px}
+.head h1 small{display:block;font-family:var(--font-mono);font-weight:400;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--color-text-muted);margin-top:4px}
+.ctrls{display:flex;gap:6px;flex-wrap:wrap;max-width:430px;margin:0 auto 10px}
+.btn{font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;text-transform:uppercase;padding:7px 11px;border:1px solid var(--color-border-light);background:var(--color-surface);color:var(--color-text-secondary);cursor:pointer;border-radius:2px}
+.btn.on{background:var(--color-text);color:var(--color-bg);border-color:var(--color-text)}
+.btn.bc{border-color:var(--color-red);color:var(--color-red)}
+.btn.bc.on{background:var(--color-red);color:#fff;border-color:var(--color-red)}
+.hint{max-width:430px;margin:0 auto 14px;font-size:10px;color:var(--color-text-muted);line-height:1.6}
+.hint b{color:var(--color-text-secondary)}
+.phone{width:400px;max-width:100%;height:780px;margin:0 auto;border-radius:18px;overflow:hidden;background:var(--color-bg);box-shadow:var(--shadow-lg);border:1px solid var(--color-border-light)}
+.scr{height:100%;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column}.scr::-webkit-scrollbar{display:none}
+.opt{display:none;height:100%}.opt.on{display:flex;flex-direction:column}
+.cap{max-width:430px;margin:14px auto 0;font-size:10px;line-height:1.7;color:var(--color-text-muted)}
+.cap b{color:var(--color-text)}
+.qrb{margin-top:auto;padding:10px 14px 16px;border-top:1px solid var(--color-border);flex-shrink:0}
+.qrl{font-size:7.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--color-text-muted);margin-bottom:7px}
+.qr{font-size:10px;padding:8px 10px;border:1px solid var(--color-border-light);background:var(--color-surface);margin-bottom:6px;cursor:pointer;line-height:1.45}
+.qr.dng{border-color:color-mix(in srgb,var(--color-red) 45%,transparent);color:var(--color-red)}
+.bcnote{font-size:8px;letter-spacing:.1em;text-transform:uppercase;text-align:center;color:var(--color-red);padding:6px 0 0;display:none}
+.bc-on .bcnote{display:block}
+
+/* ═══ RELATIONSHIP THEMES (IG-DM style, auto from relationshipType) ═══ */
+.thm-love{--th:#c2547a;--thbg:rgba(214,110,140,.24);--thg:" ♥"}
+.thm-rival{--th:#3e5f7d;--thbg:rgba(70,100,130,.22);--thg:" ⚔"}
+.thm-pact{--th:#5d6b2a;--thbg:rgba(120,130,60,.22);--thg:" ▪"}
+/* backgrounds — yield to back-channel darkness */
+.thm:not(.bc-on) .sit{background:radial-gradient(ellipse 90% 55% at 78% 6%, var(--thbg), transparent 60%), color-mix(in srgb, var(--th) 6%, var(--color-bg))}
+.thm:not(.bc-on) .lin{background:color-mix(in srgb, var(--th) 5%, var(--color-bg))}
+.thm:not(.bc-on) .cor{background:color-mix(in srgb, var(--th) 6%, var(--surface-2))}
+.thm:not(.bc-on) .wlk{background:linear-gradient(180deg, color-mix(in srgb, var(--th) 11%, var(--color-bg)) 0%, var(--color-bg) 45%)}
+.thm:not(.bc-on) .bkr::before{box-shadow:inset 0 0 90px 30px color-mix(in srgb, var(--th) 24%, transparent)}
+/* accents — persist even in the dark */
+.thm .sit .lamp{color:var(--th)}
+.thm .sit .me{background:color-mix(in srgb, var(--th) 14%, var(--color-surface));border-color:color-mix(in srgb, var(--th) 40%, transparent)}
+.thm .lin .t1 .ok{color:var(--th)}
+.thm .lin .ln.them .spk{color:var(--th)}
+.thm .cor .note.mine{background:color-mix(in srgb, var(--th) 10%, var(--news-paper))}
+.thm .bkr .them{border-left-color:var(--th)}
+.thm .bkr .rel{color:var(--th);border-color:var(--th)}
+.thm .brn .me{background:color-mix(in srgb, var(--th) 55%, #222)}
+.thm .qr.dng{border-color:var(--th);color:var(--th)}
+.thm .sit .who b::after, .thm .lin .t2::after, .thm .cor .top b::after,
+.thm .wlk .top b::after, .thm .bkr .who b::after, .thm .brn .top b::after{content:var(--thg);color:var(--th)}
+
+/* ═══ A · THE SITTING ROOM ═══ */
+.sit{height:100%;display:flex;flex-direction:column;background:
+  radial-gradient(ellipse 90% 55% at 78% 6%, rgba(226,178,90,.20), transparent 60%), var(--color-bg);
+  transition:background .6s}
+.sit .top{display:flex;align-items:center;gap:10px;padding:13px 16px 11px;border-bottom:1px solid var(--color-border)}
+.sit .av{width:34px;height:34px;border-radius:50%;background:var(--surface-2);border:1px solid var(--color-border-light);display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-weight:700;font-size:14px}
+.sit .who b{display:block;font-size:12px}
+.sit .who span{font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-muted)}
+.sit .lamp{margin-left:auto;font-size:8px;letter-spacing:.12em;color:var(--color-amber)}
+.sit .msgs{flex:1;overflow-y:auto;padding:16px 14px;display:flex;flex-direction:column;gap:10px;scrollbar-width:none}
+.sit .m{max-width:78%;padding:8px 11px;font-size:10.5px;line-height:1.55;border-radius:10px;box-shadow:var(--shadow-md)}
+.sit .them{align-self:flex-start;background:var(--color-surface);border:1px solid var(--color-border);border-bottom-left-radius:2px;font-family:var(--font-serif)}
+.sit .me{align-self:flex-end;background:color-mix(in srgb,var(--color-accent) 10%,var(--color-surface));border:1px solid color-mix(in srgb,var(--color-accent) 30%,transparent);border-bottom-right-radius:2px}
+.sit .mm{font-size:7px;color:var(--color-text-muted);margin-top:4px;letter-spacing:.06em}
+.sit .sys{align-self:center;font-size:8px;color:var(--color-text-muted);font-style:italic;background:none;border:none;box-shadow:none}
+/* back channel: the lamp goes out */
+.bc-on .sit{background:radial-gradient(ellipse 90% 55% at 78% 6%, rgba(60,20,14,.35), transparent 60%), color-mix(in srgb,#000 22%,var(--color-bg))}
+.bc-on .sit .lamp{color:var(--color-red)}
+.bc-on .sit .them{background:color-mix(in srgb,#000 10%,var(--color-surface))}
+
+/* ═══ B · THE LATE-NIGHT LINE ═══ */
+.lin{height:100%;display:flex;flex-direction:column;background:var(--color-bg)}
+.lin .top{padding:13px 16px 9px;border-bottom:2px solid var(--color-text)}
+.lin .t1{display:flex;justify-content:space-between;font-size:8px;letter-spacing:.16em;text-transform:uppercase;color:var(--color-text-muted)}
+.lin .t1 .ok{color:var(--color-green);font-weight:700}
+.lin .t2{font-family:var(--font-serif);font-weight:700;font-size:15px;margin-top:3px}
+.lin .t2 small{font-family:var(--font-mono);font-weight:400;font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:var(--color-text-muted);margin-left:8px}
+.lin .msgs{flex:1;overflow-y:auto;padding:14px 16px;scrollbar-width:none}
+.lin .ln{margin-bottom:12px;font-size:10.5px;line-height:1.6}
+.lin .ln .spk{font-size:7.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--color-text-muted);display:block;margin-bottom:2px}
+.lin .ln.them .spk{color:var(--color-accent)}
+.lin .ln.me{padding-left:22px;border-left:2px solid var(--color-border)}
+.lin .ln.them{font-family:var(--font-serif)}
+.lin .wave{display:flex;gap:2px;align-items:flex-end;height:10px;margin:2px 0 12px}
+.lin .wave i{width:2px;background:var(--color-border-light)}
+/* back channel: scrambler on */
+.bc-on .lin{background:#12100c;color:#e8e2d2}
+.bc-on .lin .top{border-color:#e8e2d2}
+.bc-on .lin .t2{color:#e8e2d2}
+.bc-on .lin .t1 .ok{color:var(--color-red)}
+.bc-on .lin .ln.me{border-color:#3a352a}
+.bc-on .lin .ln .spk{color:#8f8878}
+
+/* ═══ C · CORRESPONDENCE ═══ */
+.cor{height:100%;display:flex;flex-direction:column;background:var(--surface-2)}
+.cor .top{padding:13px 16px;border-bottom:1px solid var(--color-border);display:flex;justify-content:space-between;align-items:baseline}
+.cor .top b{font-family:var(--font-serif);font-size:13px}
+.cor .top span{font-size:8px;letter-spacing:.14em;text-transform:uppercase;color:var(--color-text-muted)}
+.cor .msgs{flex:1;overflow-y:auto;padding:16px 18px;scrollbar-width:none}
+.cor .note{background:var(--color-surface);border:1px solid var(--color-border-light);box-shadow:var(--shadow-md);padding:12px 14px;margin-bottom:14px;transform:rotate(-.6deg);max-width:88%}
+.cor .note.mine{margin-left:auto;transform:rotate(.5deg);background:var(--news-paper)}
+.cor .note .nh{font-size:7px;letter-spacing:.16em;text-transform:uppercase;color:var(--color-text-muted);border-bottom:1px dotted var(--color-border-light);padding-bottom:4px;margin-bottom:6px}
+.cor .note .nb{font-family:var(--font-serif);font-style:italic;font-size:11px;line-height:1.6}
+.cor .note.mine .nb{font-family:var(--font-hand);font-style:normal;font-size:15px;line-height:1.35}
+/* back channel: the black envelope */
+.bc-on .cor{background:color-mix(in srgb,#000 30%,var(--surface-2))}
+.bc-on .cor .note{background:#1c1a15;border-color:#3a352a;color:#e8e2d2}
+.bc-on .cor .note .nb{color:#e8e2d2}
+.bc-on .cor .note .nh{color:#8f8878;border-color:#3a352a}
+.bc-on .cor .note.mine{background:#241d12}
+
+/* ═══ D · WALK WITH ME ═══ */
+.wlk{height:100%;display:flex;flex-direction:column;background:
+  linear-gradient(180deg, color-mix(in srgb,var(--color-accent) 7%,var(--color-bg)) 0%, var(--color-bg) 40%)}
+.wlk .top{padding:13px 16px 10px;text-align:center}
+.wlk .top b{font-family:var(--font-serif);font-size:13px;display:block}
+.wlk .top span{font-size:7.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--color-text-muted)}
+.wlk .msgs{flex:1;overflow-y:auto;padding:10px 26px;scrollbar-width:none}
+.wlk .ln{margin-bottom:16px;font-size:11px;line-height:1.65}
+.wlk .ln.them{font-family:var(--font-serif);font-style:italic}
+.wlk .ln.them::before{content:"— ";color:var(--color-text-muted)}
+.wlk .ln.me{text-align:right;color:var(--color-text-secondary)}
+.wlk .ln.me::after{content:" —";color:var(--color-text-muted)}
+.wlk .amb{text-align:center;font-size:8px;color:var(--color-text-muted);font-style:italic;margin:10px 0}
+/* back channel: stepping into shadow */
+.bc-on .wlk{background:linear-gradient(180deg,#0f0e0b 0%, color-mix(in srgb,#000 45%,var(--color-bg)) 100%);color:#e8e2d2}
+.bc-on .wlk .ln.me{color:#cfc7b2}
+
+/* ═══ E · THE BACK ROOM ═══ */
+.bkr{height:100%;display:flex;flex-direction:column;position:relative;background:var(--color-bg)}
+.bkr::before{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 90px 30px rgba(40,30,14,.18);transition:box-shadow .6s}
+.bkr .top{display:flex;align-items:center;gap:10px;padding:13px 16px 11px;border-bottom:3px double var(--color-border-light)}
+.bkr .av{width:38px;height:44px;background:var(--surface-2);border:1px solid var(--color-border-light);display:flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-weight:700;font-size:16px}
+.bkr .who b{display:block;font-family:var(--font-serif);font-size:13px}
+.bkr .who span{font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-text-muted)}
+.bkr .rel{margin-left:auto;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:var(--color-accent);border:1px solid;padding:3px 7px}
+.bkr .msgs{flex:1;overflow-y:auto;padding:16px 16px;display:flex;flex-direction:column;gap:10px;scrollbar-width:none;position:relative;z-index:1}
+.bkr .m{max-width:80%;padding:9px 12px;font-size:10.5px;line-height:1.55;box-shadow:var(--shadow-md)}
+.bkr .them{align-self:flex-start;background:var(--color-surface);border:1px solid var(--color-border);border-left:3px solid var(--color-accent);font-family:var(--font-serif)}
+.bkr .me{align-self:flex-end;background:var(--surface-2);border:1px solid var(--color-border)}
+.bkr .toast{align-self:center;font-size:8px;letter-spacing:.08em;color:var(--color-text-muted);font-style:italic}
+/* back channel: curtains drawn */
+.bc-on .bkr::before{box-shadow:inset 0 0 140px 70px rgba(10,6,4,.72)}
+.bc-on .bkr .them{border-left-color:var(--color-red)}
+.bc-on .bkr .rel{color:var(--color-red)}
+
+/* ═══ F · THE BURNER ═══ */
+.brn{height:100%;display:flex;flex-direction:column;background:var(--surface-2);align-items:center;justify-content:center;padding:18px 0}
+.brn .dev{width:86%;height:100%;background:#111;border-radius:22px;border:1px solid #000;box-shadow:var(--shadow-lg), inset 0 0 0 3px #262626;display:flex;flex-direction:column;overflow:hidden;padding:10px}
+.brn .devscr{flex:1;background:#f6f2e6;border-radius:10px;display:flex;flex-direction:column;overflow:hidden;transition:background .4s}
+.brn .top{display:flex;justify-content:space-between;padding:10px 12px 8px;border-bottom:1px solid #d8d2c0;font-size:8px;letter-spacing:.1em;text-transform:uppercase;color:#6b6457}
+.brn .top b{color:#1a1813;font-size:10px;letter-spacing:.04em}
+.brn .msgs{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px;scrollbar-width:none}
+.brn .m{max-width:80%;padding:7px 10px;font-size:10px;line-height:1.5;border-radius:9px}
+.brn .them{align-self:flex-start;background:#e6dfc9;color:#1a1813;border-bottom-left-radius:2px}
+.brn .me{align-self:flex-end;background:#284a38;color:#eef;border-bottom-right-radius:2px}
+.brn .sim{font-size:7.5px;letter-spacing:.14em;text-transform:uppercase;color:#6b6457;text-align:center;padding:4px 0}
+/* back channel: the ghost SIM */
+.bc-on .brn .devscr{background:#0c0f0b}
+.bc-on .brn .top{border-color:#1d241c;color:#4c6b4c}
+.bc-on .brn .top b{color:#7ddf7d}
+.bc-on .brn .them{background:#14201a;color:#9adf9a}
+.bc-on .brn .me{background:#1d3527;color:#c4f5c4}
+.bc-on .brn .sim{color:#4c6b4c}
+</style>
+</head>
+<body>
+
+<div class="head">
+  <h1>Advisor Chat — 6 Options<small>GOVERNED · the unwatched room · toggle BACK CHANNEL on each</small></h1>
+</div>
+<div class="ctrls" id="switch">
+  <button class="btn on" data-o="a">A · Sitting Room</button>
+  <button class="btn" data-o="b">B · Late-Night Line</button>
+  <button class="btn" data-o="c">C · Correspondence</button>
+  <button class="btn" data-o="d">D · Walk With Me</button>
+  <button class="btn" data-o="e">E · Back Room</button>
+  <button class="btn" data-o="f">F · The Burner</button>
+  <button class="btn bc" id="bctoggle">Back channel: OFF</button>
+  <button class="btn" id="theme">◐ Theme</button>
+</div>
+<div class="ctrls" id="thmswitch">
+  <button class="btn on" data-t="">Room: neutral</button>
+  <button class="btn" data-t="thm-love">💕 Romance</button>
+  <button class="btn" data-t="thm-rival">⚔ Rivalry</button>
+  <button class="btn" data-t="thm-pact">▪ Pact</button>
+</div>
+<div class="hint">Same scene everywhere: <b>Dimas Prasetyo</b> (Transport, trust 63) briefing you, then making a demand. Two independent layers, IG-DM style: the <b>room theme</b> follows the relationship (auto from <b>relationshipType</b> in game — romance tints the whole chat rose), and <b>BACK CHANNEL</b> is the action overlay that darkens any room for dirty business. Stack them: romance + back channel = dark rose.</div>
+
+<div class="phone"><div class="scr" id="phone-scr">
+
+<!-- ═══ A · SITTING ROOM ═══ -->
+<div class="opt on" id="opt-a"><div class="sit">
+  <div class="top">
+    <div class="av">D</div>
+    <div class="who"><b>Dimas Prasetyo</b><span>Transport · trust 63 · 💬 close</span></div>
+    <div class="lamp">◉ lamp lit</div>
+  </div>
+  <div class="msgs">
+    <div class="m sys">The door closes. It's just the two of you.</div>
+    <div class="m them">We need a unified digital transit app before the high season peaks. The operators will scream, but they always scream.<div class="mm">Dimas · morning</div></div>
+    <div class="m me">And if the ferry unions walk?<div class="mm">You · morning</div></div>
+    <div class="m them">Then you call me, and I fix it. That's what I'm for.<div class="mm">Dimas · morning</div></div>
+    <div class="m them" style="border-color:color-mix(in srgb,var(--color-red) 40%,transparent)">One more thing. My harbor project — the one we talked about. It needs money, and it can't go through the budget office.<div class="mm">Dimas · needs an answer</div></div>
+  </div>
+  <div class="qrb">
+    <div class="bcnote">◼ THE LAMP IS OUT · NOTHING SAID HERE LEAVES THIS ROOM</div>
+    <div class="qrl">Choose response</div>
+    <div class="qr">"Tell me about the app first."</div>
+    <div class="qr">"The unions won't walk. I've seen the numbers."</div>
+    <div class="qr dng">Turn off the lamp ▸ (open the back channel)</div>
+  </div>
+</div></div>
+
+<!-- ═══ B · LATE-NIGHT LINE ═══ -->
+<div class="opt" id="opt-b"><div class="lin">
+  <div class="top">
+    <div class="t1"><span>PRIVATE LINE · 23:41</span><span class="ok">● NOT RECORDED</span></div>
+    <div class="t2">Dimas Prasetyo<small>Transport · trust 63</small></div>
+  </div>
+  <div class="msgs">
+    <div class="wave"><i style="height:3px"></i><i style="height:7px"></i><i style="height:10px"></i><i style="height:5px"></i><i style="height:8px"></i><i style="height:4px"></i><i style="height:9px"></i><i style="height:3px"></i><i style="height:6px"></i></div>
+    <div class="ln them"><span class="spk">Dimas</span>We need a unified digital transit app before the high season peaks. The operators will scream, but they always scream.</div>
+    <div class="ln me"><span class="spk">You</span>And if the ferry unions walk?</div>
+    <div class="ln them"><span class="spk">Dimas</span>Then you call me, and I fix it. That's what I'm for.</div>
+    <div class="ln them"><span class="spk">Dimas · quieter now</span>One more thing. My harbor project. It needs money, and it can't go through the budget office.</div>
+  </div>
+  <div class="qrb">
+    <div class="bcnote">◼ SCRAMBLER ON · THIS CALL NEVER HAPPENED</div>
+    <div class="qrl">Choose response</div>
+    <div class="qr">"Tell me about the app first."</div>
+    <div class="qr">"The unions won't walk. I've seen the numbers."</div>
+    <div class="qr dng">Switch on the scrambler ▸</div>
+  </div>
+</div></div>
+
+<!-- ═══ C · CORRESPONDENCE ═══ -->
+<div class="opt" id="opt-c"><div class="cor">
+  <div class="top"><b>Dimas Prasetyo</b><span>Private correspondence · unnumbered</span></div>
+  <div class="msgs">
+    <div class="note">
+      <div class="nh">Received this morning · by hand</div>
+      <div class="nb">We need a unified digital transit app before the high season peaks. The operators will scream — they always do. Come find me when you've read this. — D.</div>
+    </div>
+    <div class="note mine">
+      <div class="nh">Your reply · unsigned</div>
+      <div class="nb">And if the ferry unions walk?</div>
+    </div>
+    <div class="note">
+      <div class="nh">Received · same hour</div>
+      <div class="nb">Then you call me, and I fix it. That's what I'm for. P.S. — the harbor project needs money, and it cannot go through the budget office. You know what I'm asking.</div>
+    </div>
+  </div>
+  <div class="qrb">
+    <div class="bcnote">◼ BLACK ENVELOPE · BURN AFTER READING</div>
+    <div class="qrl">Write back</div>
+    <div class="qr">"Tell me about the app first."</div>
+    <div class="qr">"The unions won't walk. I've seen the numbers."</div>
+    <div class="qr dng">Reach for the black envelope ▸</div>
+  </div>
+</div></div>
+
+<!-- ═══ D · WALK WITH ME ═══ -->
+<div class="opt" id="opt-d"><div class="wlk">
+  <div class="top"><b>Walking with Dimas Prasetyo</b><span>The harbor esplanade · no phones · no aides</span></div>
+  <div class="msgs">
+    <div class="amb">Gulls. Ferry horns. Nobody close enough to hear.</div>
+    <div class="ln them">We need a unified digital transit app before the high season peaks. The operators will scream, but they always scream.</div>
+    <div class="ln me">And if the ferry unions walk?</div>
+    <div class="ln them">Then you call me, and I fix it. That's what I'm for.</div>
+    <div class="amb">He slows. Waits for a couple to pass.</div>
+    <div class="ln them">One more thing. My harbor project. It needs money — and it can't go through the budget office.</div>
+  </div>
+  <div class="qrb">
+    <div class="bcnote">◼ YOU'VE STEPPED OFF THE ESPLANADE · INTO THE SHADOW OF THE WAREHOUSES</div>
+    <div class="qrl">Say it</div>
+    <div class="qr">"Tell me about the app first."</div>
+    <div class="qr">"The unions won't walk. I've seen the numbers."</div>
+    <div class="qr dng">Step into the alley ▸</div>
+  </div>
+</div></div>
+
+<!-- ═══ E · BACK ROOM ═══ -->
+<div class="opt" id="opt-e"><div class="bkr">
+  <div class="top">
+    <div class="av">D</div>
+    <div class="who"><b>Dimas Prasetyo</b><span>Transport · across the desk</span></div>
+    <div class="rel">💬 Close</div>
+  </div>
+  <div class="msgs">
+    <div class="toast">He pours two glasses without asking.</div>
+    <div class="m them">We need a unified digital transit app before the high season peaks. The operators will scream, but they always scream.</div>
+    <div class="m me">And if the ferry unions walk?</div>
+    <div class="m them">Then you call me, and I fix it. That's what I'm for.</div>
+    <div class="toast">He sets his glass down. Looks at the window.</div>
+    <div class="m them">One more thing. My harbor project. It needs money, and it can't go through the budget office.</div>
+  </div>
+  <div class="qrb">
+    <div class="bcnote">◼ CURTAINS DRAWN · WHAT HAPPENS IN THIS ROOM STAYS IN IT</div>
+    <div class="qrl">Choose response</div>
+    <div class="qr">"Tell me about the app first."</div>
+    <div class="qr">"The unions won't walk. I've seen the numbers."</div>
+    <div class="qr dng">Draw the curtains ▸</div>
+  </div>
+</div></div>
+
+<!-- ═══ F · THE BURNER ═══ -->
+<div class="opt" id="opt-f"><div class="brn">
+  <div class="dev"><div class="devscr">
+    <div class="top"><b>D.</b><span>SIM 1 · personal</span></div>
+    <div class="msgs">
+      <div class="m them">We need a unified digital transit app before high season. Operators will scream. They always scream.</div>
+      <div class="m me">And if the ferry unions walk?</div>
+      <div class="m them">Then you call me and I fix it. That's what I'm for.</div>
+      <div class="m them">One more thing. The harbor project. Needs money. Can't go through the budget office. You know the number.</div>
+    </div>
+    <div class="sim">this phone does not exist</div>
+    <div class="qrb" style="border-color:#d8d2c0">
+      <div class="bcnote">◼ GHOST SIM ACTIVE · MESSAGES SELF-DELETE</div>
+      <div class="qrl" style="color:#6b6457">Reply</div>
+      <div class="qr" style="background:#efe9d8;border-color:#d8d2c0">"Tell me about the app first."</div>
+      <div class="qr dng" style="background:#efe9d8">Flip to the second SIM ▸</div>
+    </div>
+  </div></div>
+</div></div>
+
+</div></div>
+
+<div class="cap" id="caps"></div>
+
+<script>
+const CAPS={
+ a:"<b>A · Sitting Room.</b> Keeps your bubble layout and all bindings — restyled soft: serif advisor bubbles, lamplight glow top-right, a door-closes system line. Back channel = <b>the lamp goes out</b>: the glow dies, the room darkens, red creeps in. Cheapest of the six; the mode switch is one class + CSS transitions. Selective motion: only the lamp transition animates.",
+ b:"<b>B · Late-Night Line.</b> A private phone call at 23:41 — speaker-labeled transcript lines instead of bubbles, a tiny waveform, and the header says ● NOT RECORDED (the only screen in the game that promises that). Back channel = <b>scrambler on</b>: full blackout flip. Strong intimacy through the 'quieter now' speaker labels.",
+ c:"<b>C · Correspondence.</b> Abandons chat entirely: the advisor writes folded notes (serif italic, delivered by hand), you reply in handwriting (Caveat font). Slowest, most romantic — perfect for lovers and old-fashioned advisors. Back channel = <b>the black envelope</b>, burn after reading. Risk: quick-fire QR exchanges feel odd as letters.",
+ d:"<b>D · Walk With Me.</b> No boxes at all — a walk along the esplanade, dialogue as script lines with stage directions ('He slows. Waits for a couple to pass.'). The stage directions are generated from state (trust, agenda, pending demand) — flavor that teaches. Back channel = <b>stepping into the warehouse shadow</b>. Most literary, most new writing.",
+ e:"<b>E · Back Room.</b> Bubbles survive but the room is physical: vignette lighting, a poured drink, toasts as stage business, advisor bubbles carry their accent color. Relationship chip top-right recolors with state. Back channel = <b>curtains drawn</b> — the vignette closes in like a noose. Best balance of warmth, cheapness, and drama.",
+ f:"<b>F · The Burner.</b> A second physical phone rendered inside the screen — this conversation doesn't happen on government systems. Terse SMS voice, 'this phone does not exist' footer. Back channel = <b>the ghost SIM</b>: green-on-black flip, self-deleting messages. Funniest and most modern; slightly off the game's paper-era aesthetic.",
+};
+const btns=[...document.querySelectorAll('#switch [data-o]')];
+const scr=document.getElementById('phone-scr');
+const show=o=>{btns.forEach(b=>b.classList.toggle('on',b.dataset.o===o));
+ document.querySelectorAll('.opt').forEach(p=>p.classList.toggle('on',p.id==='opt-'+o));
+ document.getElementById('caps').innerHTML=CAPS[o];};
+btns.forEach(b=>b.addEventListener('click',()=>show(b.dataset.o)));
+show('a');
+const tbtns=[...document.querySelectorAll('#thmswitch [data-t]')];
+tbtns.forEach(b=>b.addEventListener('click',()=>{
+ tbtns.forEach(x=>x.classList.toggle('on',x===b));
+ scr.classList.remove('thm','thm-love','thm-rival','thm-pact');
+ if(b.dataset.t){scr.classList.add('thm',b.dataset.t);}
+}));
+const bct=document.getElementById('bctoggle');
+bct.addEventListener('click',()=>{
+ const on=scr.classList.toggle('bc-on');
+ bct.classList.toggle('on',on);
+ bct.textContent='Back channel: '+(on?'ON':'OFF');});
+document.querySelectorAll('.qr.dng').forEach(q=>q.addEventListener('click',()=>{
+ const on=scr.classList.toggle('bc-on');
+ bct.classList.toggle('on',on);
+ bct.textContent='Back channel: '+(on?'ON':'OFF');}));
+document.getElementById('theme').addEventListener('click',()=>{
+ const r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';});
+</script>
+</body>
+</html>

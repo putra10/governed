@@ -1,34 +1,35 @@
 export class MenuScreen {
   static render(state) {
+    // Morning Desk: the governor's desk on day zero. The ambient citizen feed
+    // (#menu-feed-layer, spawned in bind) keeps cycling behind everything.
     return `
-      <div class="screen menu-screen">
-        <div class="bg-text">GOV</div>
+      <div class="screen menu-screen md">
         <div class="menu-feed-layer" id="menu-feed-layer"></div>
 
-        <div class="menu-top">
-          <div class="menu-eyebrow">A GOVERNANCE SIMULATOR</div>
-          <div class="menu-title">GOVERNED</div>
-          <div class="menu-tagline">
-            The city is a mess. Your advisors are lying.<br>
-            The public is furious. <em>You're in charge now. Good luck.</em>
+        <div class="md-center">
+          <div class="md-paper">
+            <div class="md-ring"></div>
+            <div class="md-kick">A GOVERNANCE SIMULATOR</div>
+            <div class="md-mast">GOVERNED</div>
+            <div class="md-tag">
+              The city is a mess. Your advisors are lying.<br>
+              The public is furious. <em>You're in charge now. Good luck.</em>
+            </div>
+            <div class="md-dl"><span>25 Cities</span><span>12 Turns</span><span>Infinite Regret</span></div>
           </div>
-        </div>
 
-        <div class="menu-mid">
-          <div class="pill-row">
-            <div class="pill pill-red">25 CITIES</div>
-            <div class="pill pill-amber">12 TURNS</div>
-            <div class="pill pill-green">INFINITE REGRET</div>
+          <div class="md-memo">
+            <div class="mt">Memo &middot; Office of Civic Oversight</div>
+            <div class="mb">The previous administration has&hellip; concluded. The seat is empty, the treasury is suspicious, and the press smells blood. Your desk is ready, Governor.</div>
           </div>
-          <button class="play-btn" id="btn-play">&#9654;&nbsp; PLAY</button>
-        </div>
 
-        <div class="menu-bottom">
-          <div class="menu-link" id="btn-howto">HOW TO PLAY</div>
-          <div class="menu-vline">|</div>
-          <div class="menu-link" id="btn-settings">SETTINGS</div>
-          <div class="menu-vline">|</div>
-          <div class="menu-link" id="btn-credits">CREDITS</div>
+          <button class="md-stamp" id="btn-play">Take Office</button>
+
+          <div class="md-links">
+            <div class="menu-link" id="btn-howto">HOW TO PLAY</div>
+            <div class="menu-link" id="btn-settings">SETTINGS</div>
+            <div class="menu-link" id="btn-credits">CREDITS</div>
+          </div>
         </div>
       </div>`;
   }

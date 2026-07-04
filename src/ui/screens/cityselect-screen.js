@@ -93,7 +93,7 @@ export class CitySelectScreen {
         <div class="cs-body">
           <div class="cs-ledger">
             <div class="cs-term-header">
-              <div class="cs-term-title">CITY_SELECT &gt; POSTING_BOARD</div>
+              <div class="cs-term-title">CITY SELECT &gt; POSTING BOARD</div>
               <input class="cs-term-search" id="cs-term-search" placeholder="search cities..." />
             </div>
             <div class="cs-term-list cs-ledger-list" id="cs-term-list">${termList}</div>
@@ -112,7 +112,7 @@ export class CitySelectScreen {
             <div class="cs-term-detail" id="cs-term-detail">
               <div class="cs-td-empty" id="cs-td-empty">
                 <div class="cs-td-empty-icon">_</div>
-                <div class="cs-td-empty-text">hover or click a city<br>to view posting details</div>
+                <div class="cs-td-empty-text">Hover or Click a city<br>to view posting details</div>
               </div>
               <div class="cs-td-content" id="cs-td-content" style="display:none">
                 <div class="cs-td-tier" id="cs-td-tier"></div>

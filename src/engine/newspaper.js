@@ -140,5 +140,15 @@ export function buildNewspaper(s) {
     poll,
     teasers: teasers.slice(0, 2),
     ad: fill(pickT(templates.ads), ctx),
+    // Edition state — drives the front page's visual temperature
+    edition: yesterdayScandal ? 'scandal' : yesterdayCrisis ? 'crisis' : 'calm',
+    scandal: yesterdayScandal
+      ? { title: yesterdayScandal.title ?? 'City Hall Scandal', tier: yesterdayScandal.severity_tier ?? 'minor' }
+      : null,
+    approval: s.approval,
+    budget: s.budget,
+    trend,
+    // Cross-game wire — headlines from real decisions in other sessions
+    crossGame: s.crossGameHeadlines ?? [],
   };
 }

@@ -66,6 +66,21 @@ export class ReportScreen {
     const resigned = scandalExit || walkedAway;
     const recalled = !resigned && (state.endReason === 'recalled' || state.approval <= 0);
 
+    // The scandal that ended the term. state.endScandal is the engine's
+    // record, but some end paths (auto-fired scandals, raids) can reach here
+    // without it — fall back to the worst recent active scandal so the
+    // SCANDAL BREAKS notice always fires before the assessment when a
+    // scandal brought the term down.
+    const RANKEND = { minor: 1, moderate: 2, major: 3, career_ending: 4 };
+    let endSc = state.endScandal;
+    if (!endSc && (scandalExit || recalled)) {
+      const worst = (state.activeScandals ?? [])
+        .filter(sc => (sc.sourceTurn ?? 0) >= state.turn - 1)
+        .sort((a, b) => (RANKEND[b.severity_tier] ?? 0) - (RANKEND[a.severity_tier] ?? 0))[0];
+      if (worst) endSc = { title: worst.title ?? 'an unnamed scandal', tier: worst.severity_tier ?? 'major', description: worst.description ?? '' };
+      else if (scandalExit) endSc = { title: 'a career-ending scandal', tier: 'career_ending', description: '' };
+    }
+
     // ── Departmental signal (advisor trust) ──
     const domainDefs = [
       { id: 'finance', name: 'FINANCE' },
@@ -97,7 +112,7 @@ export class ReportScreen {
       outcomeDesc = `You walked away on your own terms at turn ${state.turn}. The city shrugs and moves on.`;
     } else if (scandalExit) {
       const gambled = state.flags?.miracle_failed;
-      const scName = state.endScandal?.title ? `"${state.endScandal.title}"` : 'a career-ending scandal';
+      const scName = endSc?.title ? `"${endSc.title}"` : 'a career-ending scandal';
       outcomeTitle = gambled ? 'THE LAST STAND FAILED' : 'RESIGNED IN DISGRACE';
       outcomeDesc = gambled
         ? `You gambled 150M on a desperate last stand over ${scName} — and lost.`
@@ -160,7 +175,15 @@ export class ReportScreen {
     // ── Findings / anomalies ──
     const dd = state.dirtyDeeds ?? {};
     const anomalies = [];
-    if ((dd.skimmed ?? 0) > 0) anomalies.push(`{R:${dd.skimmed}M} diverted from the treasury — funds unaccounted`);
+    // Dirty income = treasury skims + black-market sell-side proceeds
+    const dirtyMoney = (dd.skimmed ?? 0) + (dd.sold ?? 0);
+    if (dirtyMoney > 0) {
+      const dSrc = (dd.skimmed ? 1 : 0) + (dd.sold ? 2 : 0);
+      const dDesc = dSrc === 1 ? 'diverted from the treasury'
+        : dSrc === 2 ? 'made selling city assets on the black market'
+        : 'in dirty income — treasury skims and black-market sales';
+      anomalies.push(`{R:${dirtyMoney}M} ${dDesc} — funds unaccounted`);
+    }
     if ((dd.threats ?? 0) > 0) anomalies.push(`${dd.threats} subject(s) coerced into compliance`);
     if ((dd.leaks ?? 0) > 0) anomalies.push(`${dd.leaks} press operation(s) run from your office`);
     if ((dd.marketBuys ?? 0) > 0) anomalies.push(`${dd.marketBuys} transaction(s) with parties this office cannot name`);
@@ -169,10 +192,10 @@ export class ReportScreen {
     const findingsHTML = dirty
       ? anomalies.map(a => `<div class="dsr-finding">${a.replace(/\{R:([^}]+)\}/, '<span class="dsr-redact" data-secret="$1">&#9608;&#9608;&#9608;&#9608;</span>')}.</div>`).join('')
       : `<div class="dsr-finding clean">No misappropriation. No coercion. No undisclosed dealings. The audit returned nothing — because there was nothing.</div>`;
-    const scandalHTML = state.endScandal ? `
+    const scandalHTML = endSc ? `
       <div class="dsr-scandal">
-        <div class="ssl">${scandalExit ? 'WHY YOU RESIGNED' : recalled ? 'WHAT BROUGHT YOU DOWN' : 'THE STORY THAT BROKE'} &middot; ${String(state.endScandal.tier || 'major').replace('_', ' ').toUpperCase()} SCANDAL</div>
-        <div class="sst"><strong>${state.endScandal.title}</strong>${state.endScandal.description ? ` — ${state.endScandal.description}` : ''}</div>
+        <div class="ssl">${scandalExit ? 'WHY YOU RESIGNED' : recalled ? 'WHAT BROUGHT YOU DOWN' : 'THE STORY THAT BROKE'} &middot; ${String(endSc.tier || 'major').replace('_', ' ').toUpperCase()} SCANDAL</div>
+        <div class="sst"><strong>${endSc.title}</strong>${endSc.description ? ` — ${endSc.description}` : ''}</div>
       </div>` : '';
 
     const shareText = `${subject} — ${stampWord} · ${state.approval}% · ${state.city?.city_name ?? ''} · Relevance: ${classification}. GOVERNED — putra10.github.io/governed`;
@@ -223,12 +246,12 @@ export class ReportScreen {
       scandals: topScandals, relations, findings: findingsLines,
       clipHead: clip.headline, clipDeck: clip.deck, fileno: fileNo,
       scTotal: (state.activeScandals ?? []).length,
-      endTitle: state.endScandal?.title ?? null,
-      skim: dd.skimmed ?? 0, coerced: dd.threats ?? 0, pressOps: dd.leaks ?? 0,
+      endTitle: endSc?.title ?? null,
+      skim: dirtyMoney, coerced: dd.threats ?? 0, pressOps: dd.leaks ?? 0,
     };
 
     // Scandal popup gating: only when a scandal actually ended the term.
-    const scandalEnded = !!state.endScandal && (recalled || scandalExit);
+    const scandalEnded = !!endSc && (recalled || scandalExit);
 
     return `
       <div class="screen sv-report">
@@ -236,8 +259,8 @@ export class ReportScreen {
         <div class="sv-scandal-alert" id="sv-scandal-alert">
           <div class="ssa-box">
             <div class="ssa-label">&#9888; SCANDAL BREAKS</div>
-            <div class="ssa-tier ${tone}">${String(state.endScandal.tier || 'major').replace('_', ' ').toUpperCase()} SCANDAL</div>
-            <div class="ssa-title">${state.endScandal.title}</div>
+            <div class="ssa-tier ${tone}">${String(endSc.tier || 'major').replace('_', ' ').toUpperCase()} SCANDAL</div>
+            <div class="ssa-title">${endSc.title}</div>
             <div class="ssa-sub">This is what ended your term.</div>
             <button class="ssa-ok" id="sv-scandal-ok">CONTINUE &#9656;</button>
           </div>
@@ -624,7 +647,7 @@ export class ReportScreen {
     if ((d.skim || 0) > 0) {
       xx += redact(`${d.skim}M`, xx, fy, `700 27px ${MONO}`);
       c.font = `700 27px ${MONO}`; c.fillStyle = INK;
-      c.fillText(' DIVERTED', xx, fy); xx += c.measureText(' DIVERTED').width;
+      c.fillText(' UNACCOUNTED', xx, fy); xx += c.measureText(' UNACCOUNTED').width;
     }
     const extras = [];
     if ((d.coerced || 0) > 0) extras.push(`${d.coerced} COERCED`);

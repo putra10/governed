@@ -2,7 +2,7 @@ import { renderTopBar } from '../components/top-bar.js';
 import { renderPublicFeed } from '../components/public-feed.js';
 import { renderStoryCard } from '../components/story-card.js';
 import { renderDecisionCards } from '../components/decision-cards.js';
-import { renderAdvisorCard } from '../components/advisor-card.js';
+import { renderAdvisorCard, buildIntercept } from '../components/advisor-card.js';
 import { pick } from '../ui-helpers.js';
 import { SCANDAL_SEVERITY } from '../../engine/scandal-system.js';
 import { renderNewspaper, bindNewspaper } from './newspaper-screen.js';
@@ -643,7 +643,8 @@ export class DispatchScreen {
                 a,
                 (state.pendingBribes ?? []).some(b => b.advisorId === a.id),
                 state.pendingLoverDemand?.advisorId === a.id || state.pendingPartnerDemand?.advisorId === a.id || state.pendingFundingRequest?.advisorId === a.id,
-                !!a.pendingReactionMsg
+                !!a.pendingReactionMsg,
+                buildIntercept(state, a, decision)
               )).join('')}
               ${renderBribeOffers(state.pendingBribes)}
               ${renderContractOffers(state.pendingContractOffers, state.activeContractDeals)}

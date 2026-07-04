@@ -29,49 +29,60 @@ export class MessengerScreen {
       advisor.pendingReactionMsg = null;
     }
 
-    const trust    = Math.round(advisor.trust);
-    const status   = trustStatus(trust);
-    const cardCls  = advisorCardClass(trust, advisor.betrayed);
+    const trust = Math.round(advisor.trust);
+    const status = trustStatus(trust);
+    const cardCls = advisorCardClass(trust, advisor.betrayed);
     const initials = advisor.name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
 
     let tpClass = 'tp-neut';
-    if (trust < 40)  tpClass = 'tp-warn';
+    if (trust < 40) tpClass = 'tp-warn';
     if (trust >= 70) tpClass = 'tp-safe';
 
-    const agendaPct  = Math.min(100, advisor.agendaProgress ?? 0);
+    const agendaPct = Math.min(100, advisor.agendaProgress ?? 0);
     const showAgenda = agendaPct > 25;
 
     const qrs = advisor.dialogue?.quick_replies?.length
       ? advisor.dialogue.quick_replies
       : [
-          "What's your assessment of the situation?",
-          "Any concerns I should know about?",
-          "I need your full support on this.",
-          "Are you with me or not?",
-        ];
+        "What's your assessment of the situation?",
+        "Any concerns I should know about?",
+        "I need your full support on this.",
+        "Are you with me or not?",
+      ];
 
+    // Correspondence: messages render as hand-delivered notes, not bubbles.
     const msgHTML = advisor._msgLog.map(m => {
-      if (m.type === 'sys') return `<div class="msg" style="align-self:center"><div class="bub sys">${m.text}</div></div>`;
+      if (m.type === 'sys') return `<div class="cr-sys">${m.text}</div>`;
+      if (m.type === 'me') return `
+        <div class="cr-note mine">
+          <div class="cr-nh">Your reply &middot; unsigned${m.time ? ` &middot; ${m.time}` : ''}</div>
+          <div class="cr-nb">${m.text}</div>
+        </div>`;
       return `
-        <div class="msg ${m.type}">
-          <div class="bub ${m.type}">${m.text}</div>
-          <div class="mm">${m.sender ? m.sender + ' - ' : ''}${m.time ?? ''}</div>
+        <div class="cr-note">
+          <div class="cr-nh">Received &middot; by hand${m.time ? ` &middot; ${m.time}` : ''}</div>
+          <div class="cr-nb">${m.text}</div>
         </div>`;
     }).join('');
 
+    // Relationship theme — the room carries who they are to you (IG-DM style)
+    const thm = advisor.relationshipType === 'romantic' ? 'thm-love'
+      : advisor.relationshipType === 'rivalry' ? 'thm-rival'
+        : advisor.corruptPact ? 'thm-pact' : '';
+
     return `
-      <div class="screen msg-screen-override">
+      <div class="screen msg-screen-override cor-room ${thm}">
         <div class="msg-wrap">
           <div class="msg-top">
-            <div class="back-btn" id="btn-back">back</div>
+            <div class="back-btn" id="btn-back">Back</div>
             <div class="av ${cardCls === 'sus' ? 'sus' : ''}">${initials}</div>
             <div>
               <div class="adv-nm">${advisor.name}</div>
-              <div class="adv-rl">${advisor.domain}</div>
+              <div class="adv-rl">${advisor.domain} &middot; private correspondence</div>
             </div>
             <div class="tp ${tpClass}">${status.label} - ${trust}%</div>
           </div>
-          <div class="ctx">Turn ${state.turn} - ${state.activeCrises.length ? 'Crisis active' : 'City stable'} - Trust: ${trust}%</div>
+          <div class="ctx">Turn ${state.turn} &middot; ${state.activeCrises.length ? 'Crisis active' : 'City stable'} &middot; unnumbered &middot; no copies kept</div>
           <div class="msgs" id="msg-list">
             ${msgHTML}
             ${showAgenda ? `
@@ -91,12 +102,12 @@ export class MessengerScreen {
             ${MessengerScreen._renderResign(state, advisor)}
           </div>
           <div class="qr-bar">
-            <div class="qr-l">CHOOSE RESPONSE</div>
+            <div class="qr-l">WRITE BACK</div>
             <div class="qrs">
               ${qrs.slice(0, 4).map((qr, i) => {
-                const dng = trust < 40 && i >= 2 ? 'dng' : '';
-                return `<div class="qr ${dng}" data-qr-index="${i}">${qr}</div>`;
-              }).join('')}
+      const dng = trust < 40 && i >= 2 ? 'dng' : '';
+      return `<div class="qr ${dng}" data-qr-index="${i}">${qr}</div>`;
+    }).join('')}
             </div>
           </div>
         </div>
@@ -104,7 +115,7 @@ export class MessengerScreen {
   }
 
   static _renderRecommendation(state, advisor) {
-    const recs   = state.pendingDecisionRecommendations ?? {};
+    const recs = state.pendingDecisionRecommendations ?? {};
     const recIdx = recs[advisor.id];
     if (recIdx === undefined) return '';
 
@@ -121,16 +132,15 @@ export class MessengerScreen {
       : '';
 
     return `
-      <div class="msg them">
-        <div class="bub them adv-rec">
-          <div class="adv-rec-header">\u{1F4CB} RECOMMENDATION</div>
+      <div class="cr-note cr-rec">
+        <div class="cr-nh">Enclosed &middot; a recommendation &middot; ${advisor.name}</div>
+        <div class="cr-nb">
           ${reason}
           <div class="adv-rec-body">
             My recommendation: <strong>${opt.label ?? opt.tag ?? `Option ${recIdx + 1}`}</strong>
           </div>
-          <div class="adv-rec-note">Following my advice +3 trust &middot; Ignoring -2 trust</div>
         </div>
-        <div class="mm">${advisor.name}</div>
+        <div class="adv-rec-note">Following my advice +3 trust &middot; Ignoring -2 trust</div>
       </div>`;
   }
 
@@ -240,7 +250,7 @@ export class MessengerScreen {
     const afford = (state.budget ?? 0) >= r.amount;
     const acc = r.accept || {};
     const parts = [`-${r.amount}M`];
-    if (acc.trust)    parts.push(`+${acc.trust} trust`);
+    if (acc.trust) parts.push(`+${acc.trust} trust`);
     if (acc.approval) parts.push(`${acc.approval > 0 ? '+' : ''}${acc.approval}% approval`);
     if (acc.scandalRisk) parts.push(`${Math.round(acc.scandalRisk * 100)}% scandal`);
     const dec = r.decline || {};
