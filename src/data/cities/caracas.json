@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇻🇪",
+    "platform": "X / Twitter",
+    "media": {
+      "handle": "@ElNacionalWeb",
+      "label": "El Nacional",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@AsambleaWatch",
+      "label": "Asamblea Monitor",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@BarrioAdentro_No",
+        "label": "Community Voice"
+      },
+      {
+        "handle": "@VenezuelaSOS",
+        "label": "Venezuela SOS"
+      },
+      {
+        "handle": "@CaracasLuz",
+        "label": "Luz Caracas"
+      }
+    ],
+    "citizens": [
+      "@catia_sobrevive",
+      "@baruta_familia",
+      "@petare_watcher",
+      "@la_castellana_ex",
+      "@chacao_vecino",
+      "@macarao_gente"
+    ],
+    "ticker_prefix": "CCS"
+  },
   "id": "caracas",
   "name": "Caracas",
   "country": "Venezuela",

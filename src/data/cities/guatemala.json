@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇬🇹",
+    "platform": "X / Facebook",
+    "media": {
+      "handle": "@prensa_libre",
+      "label": "Prensa Libre",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@CongresoGtWatch",
+      "label": "Congreso Monitor",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@NoNosCallaran",
+        "label": "Citizen Reform"
+      },
+      {
+        "handle": "@AntiCorrupcionGt",
+        "label": "Anti-Corruption"
+      },
+      {
+        "handle": "@AguaGuate",
+        "label": "Water Coalition"
+      }
+    ],
+    "citizens": [
+      "@zona1_vecino",
+      "@mixco_commuter",
+      "@villa_nueva_fam",
+      "@zona10_oficinista",
+      "@el_gallito_local",
+      "@carretera_worker"
+    ],
+    "ticker_prefix": "GUA"
+  },
   "city_id": "guatemala_city",
   "city_name": "Guatemala City",
   "tier": "hard",

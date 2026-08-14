@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇵🇰",
+    "platform": "X / Twitter",
+    "media": {
+      "handle": "@dawn_com",
+      "label": "Dawn",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@SindhAssembly",
+      "label": "Sindh Assembly Watch",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@KarachiBachao",
+        "label": "Karachi Bachao"
+      },
+      {
+        "handle": "@KElectricWatch",
+        "label": "K-Electric Watch"
+      },
+      {
+        "handle": "@WaterBoardKHI",
+        "label": "Water Board Watch"
+      }
+    ],
+    "citizens": [
+      "@lyari_local",
+      "@defence_phase6",
+      "@nazimabad_fam",
+      "@korangi_worker",
+      "@saddar_trader",
+      "@gulshan_commuter"
+    ],
+    "ticker_prefix": "KHI"
+  },
   "city_id": "karachi",
   "city_name": "Karachi",
   "tier": "hard",

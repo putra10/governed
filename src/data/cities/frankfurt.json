@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇩🇪",
+    "platform": "X / Mastodon",
+    "media": {
+      "handle": "@FAZ_Net",
+      "label": "Frankfurter Allgemeine",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@StadtratWatch",
+      "label": "Stadtrat Monitor",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@FrankfurtMiete",
+        "label": "Mieterbund"
+      },
+      {
+        "handle": "@GrueneSachsen",
+        "label": "Grüne Frankfurt"
+      },
+      {
+        "handle": "@BUND_Frankfurt",
+        "label": "BUND Ortsgruppe"
+      }
+    ],
+    "citizens": [
+      "@sachsenhausen_mieter",
+      "@bockenheim_student",
+      "@bornheim_anwohner",
+      "@gallus_pendler",
+      "@nordend_eltern",
+      "@west_end_banker"
+    ],
+    "ticker_prefix": "FRA"
+  },
   "id": "frankfurt",
   "name": "Frankfurt",
   "country": "Germany",

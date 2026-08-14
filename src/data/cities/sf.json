@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇺🇸",
+    "platform": "X / Bluesky",
+    "media": {
+      "handle": "@SFChronicle",
+      "label": "SF Chronicle",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@BoardOfSuperv",
+      "label": "Board of Supervisors",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@TenderloinCare",
+        "label": "Tenderloin Advocates"
+      },
+      {
+        "handle": "@SF_YIMBY",
+        "label": "YIMBY Action"
+      },
+      {
+        "handle": "@MissionLocal",
+        "label": "Mission District"
+      }
+    ],
+    "citizens": [
+      "@sunset_sf_local",
+      "@soma_techie_tired",
+      "@richmond_family",
+      "@castro_longtime",
+      "@bayview_resident",
+      "@haight_renter"
+    ],
+    "ticker_prefix": "SFO"
+  },
   "id": "sf",
   "name": "San Francisco",
   "country": "USA",

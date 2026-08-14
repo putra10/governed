@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇨🇳",
+    "platform": "WeChat / Weibo",
+    "media": {
+      "handle": "@SZDailyNews",
+      "label": "深圳日报 SZ Daily",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@SZCityHall",
+      "label": "深圳市委宣传部",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@SZLabourVoice",
+        "label": "Labour Rights SZ"
+      },
+      {
+        "handle": "@BayArea_Green",
+        "label": "Greater Bay Green"
+      },
+      {
+        "handle": "@SZ_TechWorkers",
+        "label": "Tech Workers SZ"
+      }
+    ],
+    "citizens": [
+      "@nanshan_engineer",
+      "@longhua_factory",
+      "@futian_finance",
+      "@luohu_commuter",
+      "@bao_an_worker",
+      "@longgang_migrant"
+    ],
+    "ticker_prefix": "SZX"
+  },
   "id": "shenzhen",
   "name": "Shenzhen",
   "country": "China",

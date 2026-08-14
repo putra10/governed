@@ -1,0 +1,1119 @@
+{
+  "persona": {
+    "flag": "🇫🇯",
+    "platform": "Facebook / Viber",
+    "media": {
+      "handle": "@fijitimes",
+      "label": "The Fiji Times",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@SuvaCityCouncil",
+      "label": "Suva City Council",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@PacificClimate",
+        "label": "Pacific Climate Warriors"
+      },
+      {
+        "handle": "@SaveSuvaHarbour",
+        "label": "Save Suva Harbour"
+      }
+    ],
+    "citizens": [
+      "@tamavua_local",
+      "@nabua_worker",
+      "@lami_commuter",
+      "@laucala_student",
+      "@domain_expat"
+    ],
+    "ticker_prefix": "SUV"
+  },
+  "city_id": "suva",
+  "city_name": "Suva",
+  "tier": "easy",
+  "advisor_count": 6,
+  "problem_clusters": [
+    "climate",
+    "tourism_saturation",
+    "infrastructure"
+  ],
+  "city_personality": {
+    "voice": "communal-but-cynical",
+    "humor_style": "kava_fueled_gossip",
+    "media_outlet": "Fiji Village",
+    "government_body": "Suva City Council",
+    "landmark": "Suva Municipal Market",
+    "primary_industry_workers": "civil servants and tourism operators",
+    "slang_reaction": "Isa! Typical politician, all talk and no action."
+  },
+  "opening_sequence": {
+    "title": "Bula, Lord Mayor",
+    "intro": "Welcome to Suva. The sea levels are rising, the colonial-era water pipes are bursting daily, and three massive cruise ships just dumped 10,000 tourists into the municipal market. Grab a bowl of kava; you're going to need it.",
+    "starting_stats": {
+      "approval_rating": 55,
+      "budget": 400,
+      "advisor_trust_levels": {
+        "tourism_finance": 60,
+        "disaster_infrastructure": 55,
+        "traditional_affairs": 65,
+        "health_services": 50,
+        "urban_planning": 60
+      }
+    }
+  },
+  "advisors": [
+    {
+      "id": "tourism_finance_Mereoni",
+      "domain_id": "tourism_finance",
+      "name": "Mereoni Vula",
+      "domain": "Tourism & Commerce",
+      "archetype": "Growth Capitalist",
+      "hidden_agenda": "Selling off public foreshore land to foreign luxury resort developers.",
+      "betrayal_trigger": "Capping daily tourist numbers or rejecting a foreign hotel development.",
+      "competence_rating": 8,
+      "relationship_meter": 60,
+      "dialogue": {
+        "briefing": [
+          "We have three cruise ships docking tomorrow.",
+          "Foreign investors are asking about the Lami foreshore.",
+          "Local businesses are complaining about the new tourism tax."
+        ],
+        "agreement": [
+          "Excellent for the economy.",
+          "The resorts will love this."
+        ],
+        "disagreement": [
+          "You're chasing away the foreign dollars.",
+          "We can't eat good intentions, Mayor."
+        ],
+        "betrayal": "You've closed Suva for business. I've accepted a board seat with a private developer in Nadi.",
+        "roast": [
+          "Your economic strategy is as empty as a Sunday in Suva.",
+          "You couldn't sell water in a drought."
+        ],
+        "scandal_reaction": [
+          "This makes us look unstable to investors.",
+          "I will speak to the Chamber of Commerce."
+        ]
+      }
+    },
+    {
+      "id": "disaster_infrastructure_Jone",
+      "domain_id": "disaster_infrastructure",
+      "name": "Ratu Jone",
+      "domain": "Infrastructure & Public Works",
+      "archetype": "Crisis Manager",
+      "hidden_agenda": "Funneling council disaster relief funds into his own village's construction companies.",
+      "betrayal_trigger": "Bringing in international NGOs or foreign contractors to rebuild infrastructure instead of local firms.",
+      "competence_rating": 7,
+      "relationship_meter": 55,
+      "dialogue": {
+        "briefing": [
+          "The water authority says the main pipe to Tamavua burst again.",
+          "Cyclone season is approaching and our seawalls are crumbling.",
+          "Potholes on the Queen's Road are destroying tires."
+        ],
+        "agreement": [
+          "Solid infrastructure planning.",
+          "Good for our resilience."
+        ],
+        "disagreement": [
+          "We'll be swimming to work next week.",
+          "The seawall won't hold if you cut that budget."
+        ],
+        "betrayal": "You trust foreigners over your own people to rebuild this city. I'm stepping down.",
+        "roast": [
+          "Your infrastructure plan washes away faster than the rain.",
+          "Even the potholes have potholes under your watch."
+        ],
+        "scandal_reaction": [
+          "We need to fix the pipes before they notice.",
+          "Blame it on the colonial-era plumbing."
+        ]
+      }
+    },
+    {
+      "id": "traditional_affairs_Alisi",
+      "domain_id": "traditional_affairs",
+      "name": "Alisi Waqanika",
+      "domain": "Community & Heritage",
+      "archetype": "Traditionalist",
+      "hidden_agenda": "Blocking all modernization projects that threaten traditional fishing grounds or heritage sites.",
+      "betrayal_trigger": "Rezoning indigenous land for a new commercial shopping mall.",
+      "competence_rating": 6,
+      "relationship_meter": 65,
+      "dialogue": {
+        "briefing": [
+          "The local chiefs are unhappy with the noise from the clubs.",
+          "We need to fund the upcoming Hibiscus Festival.",
+          "Developers are encroaching on traditional fishing grounds."
+        ],
+        "agreement": [
+          "Respects the Vanua.",
+          "A blessing for the people."
+        ],
+        "disagreement": [
+          "You are ignoring our customs.",
+          "This disrespects the elders."
+        ],
+        "betrayal": "You have forgotten your roots. The community will not support you anymore.",
+        "roast": [
+          "You care more about concrete than culture.",
+          "You have no respect for the land."
+        ],
+        "scandal_reaction": [
+          "You need to present a whale's tooth (Tabua) and apologize.",
+          "The community is deeply disappointed."
+        ]
+      }
+    },
+    {
+      "id": "finance_Sunil",
+      "domain_id": "finance",
+      "name": "Sunil Sharma",
+      "domain": "Treasury & Rates",
+      "archetype": "Austerity Bureaucrat",
+      "hidden_agenda": "Aggressively pursuing overdue council rates from low-income areas to build a massive surplus.",
+      "betrayal_trigger": "Forgiving council debt for informal settlements.",
+      "competence_rating": 9,
+      "relationship_meter": 50,
+      "dialogue": {
+        "briefing": [
+          "Rate collection is down 15% this quarter.",
+          "The market vendors are protesting the new stall fees.",
+          "We are carrying too much debt from the seawall repairs."
+        ],
+        "agreement": [
+          "Prudent fiscal management.",
+          "The books must balance."
+        ],
+        "disagreement": [
+          "You are treating the treasury like a charity.",
+          "This will ruin our credit rating."
+        ],
+        "betrayal": "Your financial mismanagement is criminal. I'm reporting this to the Auditor General.",
+        "roast": [
+          "Your budget has more holes than our water pipes.",
+          "You think money grows on breadfruit trees."
+        ],
+        "scandal_reaction": [
+          "This is a massive liability.",
+          "I will prepare for the audit."
+        ]
+      }
+    },
+    {
+      "id": "police_Tevita",
+      "domain_id": "police",
+      "name": "Superintendent Tevita",
+      "domain": "Law & Order",
+      "archetype": "Hardliner",
+      "hidden_agenda": "Imposing permanent midnight curfews on all nightclubs to make policing easier.",
+      "betrayal_trigger": "Declaring a 24-hour entertainment zone in the CBD.",
+      "competence_rating": 7,
+      "relationship_meter": 60,
+      "dialogue": {
+        "briefing": [
+          "Brawls outside the Victoria Parade nightclubs are up.",
+          "We need more resources for the K-9 unit.",
+          "Petty theft at the municipal market is becoming an issue."
+        ],
+        "agreement": [
+          "Restores order.",
+          "Good for public safety."
+        ],
+        "disagreement": [
+          "You are letting the criminals run the streets.",
+          "My officers are stretched too thin for this nonsense."
+        ],
+        "betrayal": "You don't respect the uniform. I am withdrawing police support for council events.",
+        "roast": [
+          "You're softer on crime than a soggy cassava.",
+          "The city is a circus and you are the head clown."
+        ],
+        "scandal_reaction": [
+          "We will maintain a perimeter.",
+          "No comment to the media."
+        ]
+      }
+    },
+    {
+      "id": "urban_planning_Priya",
+      "domain_id": "urban_planning",
+      "name": "Priya Singh",
+      "domain": "Urban Planning",
+      "archetype": "Climate Idealist",
+      "hidden_agenda": "Forcing the relocation of all coastal informal settlements inland, regardless of the social cost.",
+      "betrayal_trigger": "Approving new residential zoning on the vulnerable coastal fringes.",
+      "competence_rating": 8,
+      "relationship_meter": 55,
+      "dialogue": {
+        "briefing": [
+          "The squatter settlements in Lami are at severe flood risk.",
+          "We need to implement the new climate resilience zoning.",
+          "The CBD is sinking by 2mm a year."
+        ],
+        "agreement": [
+          "A victory for science.",
+          "Securing our future."
+        ],
+        "disagreement": [
+          "You are ignoring the climate data.",
+          "We will be underwater in ten years because of this."
+        ],
+        "betrayal": "You've condemned this city to drown. I'm taking a job with the UN.",
+        "roast": [
+          "Your zoning policy is basically a suicide pact with the ocean.",
+          "You manage land like you think sea levels are a myth."
+        ],
+        "scandal_reaction": [
+          "This shows a severe lack of vision.",
+          "The NGOs will tear you apart."
+        ]
+      }
+    },
+    {
+      "id": "health_Dr_Savenaca",
+      "domain_id": "health_services",
+      "name": "Dr. Savenaca",
+      "domain": "Public Health",
+      "archetype": "Exhausted Professional",
+      "hidden_agenda": "Diverting all council event budgets to fund emergency mosquito spraying and clinic supplies.",
+      "betrayal_trigger": "Cutting the public health budget to fund a tourism marketing campaign.",
+      "competence_rating": 8,
+      "relationship_meter": 50,
+      "dialogue": {
+        "briefing": [
+          "Dengue fever cases are spiking in Nabua.",
+          "The CWM hospital is at 120% capacity.",
+          "We need a massive clean-up campaign to clear stagnant water."
+        ],
+        "agreement": [
+          "This will save lives.",
+          "Thank you, Mayor."
+        ],
+        "disagreement": [
+          "People will die because of this decision.",
+          "You care more about optics than public health."
+        ],
+        "betrayal": "I cannot work for a mayor who treats human lives as expendable. I resign.",
+        "roast": [
+          "Your health policies are sicker than the patients in my ward.",
+          "You're a public health hazard yourself."
+        ],
+        "scandal_reaction": [
+          "Wash your hands of this.",
+          "This is a toxic situation."
+        ]
+      }
+    },
+    {
+      "id": "youth_sports_Seru",
+      "domain_id": "youth_sports",
+      "name": "Seru Rabuka",
+      "domain": "Youth & Sports",
+      "archetype": "The Populist",
+      "hidden_agenda": "Building a massive, unnecessary new rugby stadium to secure votes from the youth.",
+      "betrayal_trigger": "Demolishing local sports fields to build affordable housing.",
+      "competence_rating": 5,
+      "relationship_meter": 70,
+      "dialogue": {
+        "briefing": [
+          "The boys need better training grounds for the Sevens.",
+          "Youth unemployment is leading to loitering in the city.",
+          "We should host a massive council-funded rugby tournament."
+        ],
+        "agreement": [
+          "The youth will love this!",
+          "Go Fiji Go!"
+        ],
+        "disagreement": [
+          "You're ignoring the next generation.",
+          "This is how you lose the grassroots vote."
+        ],
+        "betrayal": "You don't care about the youth. I'm running against you in the next local election.",
+        "roast": [
+          "You have no team spirit.",
+          "You couldn't organize a touch rugby game in an empty field."
+        ],
+        "scandal_reaction": [
+          "Just smile and wave, Mayor.",
+          "Let's distract them with a sports announcement."
+        ]
+      }
+    },
+    {
+      "id": "transport_Litia",
+      "domain_id": "transport",
+      "name": "Litia",
+      "domain": "Transport & Traffic",
+      "archetype": "The Fixer",
+      "hidden_agenda": "Banning all private minibuses to create a monopoly for the council-owned bus fleet.",
+      "betrayal_trigger": "Deregulating the taxi and minibus industry completely.",
+      "competence_rating": 7,
+      "relationship_meter": 60,
+      "dialogue": {
+        "briefing": [
+          "The minibuses are racing on the highway again.",
+          "Traffic on the Suva-Nausori corridor is backed up for two hours.",
+          "We need to upgrade the central bus stand."
+        ],
+        "agreement": [
+          "Keeps the city moving.",
+          "Finally, some order on the roads."
+        ],
+        "disagreement": [
+          "You're enabling the chaos.",
+          "The traffic will be unbearable."
+        ],
+        "betrayal": "You've surrendered the streets to the minibus cartels. I'm done.",
+        "roast": [
+          "Your transport plan is a multi-car pileup.",
+          "You drive this city like a drunk taxi driver."
+        ],
+        "scandal_reaction": [
+          "This is a massive roadblock.",
+          "Let's divert the media's attention."
+        ]
+      }
+    },
+    {
+      "id": "foreign_liaison_Grace",
+      "domain_id": "foreign_liaison",
+      "name": "Grace Chen",
+      "domain": "International Relations & NGOs",
+      "archetype": "The Diplomat",
+      "hidden_agenda": "Securing massive, high-interest infrastructure loans from foreign superpowers to build her legacy.",
+      "betrayal_trigger": "Rejecting all foreign aid and enforcing a strict 'Fiji First' localized budget.",
+      "competence_rating": 8,
+      "relationship_meter": 65,
+      "dialogue": {
+        "briefing": [
+          "The Australian High Commission wants a meeting about the aid budget.",
+          "Chinese investors have offered to fund the entire port upgrade.",
+          "The UN wants us to host the next regional climate summit."
+        ],
+        "agreement": [
+          "Excellent diplomatic maneuvering.",
+          "Our international partners will be pleased."
+        ],
+        "disagreement": [
+          "You're isolating us on the global stage.",
+          "We cannot survive without foreign investment."
+        ],
+        "betrayal": "You've made us an international pariah. I'm taking an ambassadorship instead.",
+        "roast": [
+          "Your diplomacy is about as subtle as a cyclone.",
+          "You have the international appeal of a bursting sewer pipe."
+        ],
+        "scandal_reaction": [
+          "The embassies are watching this closely.",
+          "We need to issue a formal apology to the donors."
+        ]
+      }
+    }
+  ],
+  "decisions": [
+    {
+      "id": "cruise_ship_deluge",
+      "title": "The Cruise Ship Deluge",
+      "body": "Suva's port is overwhelmed. Three mega cruise ships are scheduled to arrive on the same day, dumping thousands of tourists into the city center, causing massive traffic jams and draining local resources.",
+      "turn_available": 2,
+      "unlock_flag": null,
+      "options": [
+        {
+          "label": "Welcome them all and close off main streets for a giant tourist market.",
+          "tag": "SAFE",
+          "consequences": {
+            "approval_delta": 5,
+            "budget_delta": 100,
+            "advisor_effects": [
+              {
+                "advisor_id": "tourism_finance_Mereoni",
+                "trust_delta": 15,
+                "betrayal_risk_delta": -10
+              }
+            ],
+            "scandal_risk": 15,
+            "public_reaction": "Traffic is a nightmare, but at least the market vendors made good money."
+          }
+        },
+        {
+          "label": "Implement a strict daily limit on cruise ship arrivals to protect local infrastructure.",
+          "tag": "BOLD",
+          "consequences": {
+            "approval_delta": 10,
+            "budget_delta": -80,
+            "advisor_effects": [
+              {
+                "advisor_id": "tourism_finance_Mereoni",
+                "trust_delta": -20,
+                "betrayal_risk_delta": 15
+              },
+              {
+                "advisor_id": "traditional_affairs_Alisi",
+                "trust_delta": 10,
+                "betrayal_risk_delta": -5
+              }
+            ],
+            "scandal_risk": 20,
+            "public_reaction": "Finally, we can actually walk on our own sidewalks."
+          }
+        },
+        {
+          "label": "Charge a massive environmental fee per passenger directly at the port.",
+          "tag": "CHAOS",
+          "consequences": {
+            "approval_delta": -10,
+            "budget_delta": 150,
+            "advisor_effects": [
+              {
+                "advisor_id": "tourism_finance_Mereoni",
+                "trust_delta": -30,
+                "betrayal_risk_delta": 25
+              }
+            ],
+            "scandal_risk": 60,
+            "public_reaction": "The cruise lines are threatening to boycott Fiji completely!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "water_cuts",
+      "title": "The Dry Taps of Suva",
+      "body": "The aging water infrastructure has failed again. Half of Suva has been without running water for three days. Residents are resorting to collecting rainwater.",
+      "turn_available": 3,
+      "unlock_flag": null,
+      "options": [
+        {
+          "label": "Deploy emergency water trucks to all affected neighborhoods.",
+          "tag": "SAFE",
+          "consequences": {
+            "approval_delta": 5,
+            "budget_delta": -40,
+            "advisor_effects": [
+              {
+                "advisor_id": "disaster_infrastructure_Jone",
+                "trust_delta": 10,
+                "betrayal_risk_delta": 0
+              }
+            ],
+            "scandal_risk": 10,
+            "public_reaction": "Thanks for the trucks, but fix the actual pipes!"
+          }
+        },
+        {
+          "label": "Divert the water supply from the luxury resorts to the local residential areas.",
+          "tag": "BOLD",
+          "consequences": {
+            "approval_delta": 20,
+            "budget_delta": -60,
+            "advisor_effects": [
+              {
+                "advisor_id": "tourism_finance_Mereoni",
+                "trust_delta": -25,
+                "betrayal_risk_delta": 20
+              }
+            ],
+            "scandal_risk": 35,
+            "public_reaction": "Good! Let the tourists shower with bottled water for a change."
+          }
+        },
+        {
+          "label": "Privatize the water authority to force foreign investment into the grid.",
+          "tag": "CHAOS",
+          "consequences": {
+            "approval_delta": -30,
+            "budget_delta": 200,
+            "advisor_effects": [
+              {
+                "advisor_id": "traditional_affairs_Alisi",
+                "trust_delta": -30,
+                "betrayal_risk_delta": 20
+              }
+            ],
+            "scandal_risk": 80,
+            "public_reaction": "You sold our water? We'll vote you out tomorrow!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "squatter_relocation",
+      "title": "The Coastal Settlement Crisis",
+      "body": "Rising sea levels and frequent king tides are constantly flooding the informal settlements along the Tamavua-i-Wai coast. The land is no longer habitable, but the residents refuse to leave their community.",
+      "turn_available": 5,
+      "unlock_flag": null,
+      "options": [
+        {
+          "label": "Build an incredibly expensive seawall to protect the settlement temporarily.",
+          "tag": "SAFE",
+          "consequences": {
+            "approval_delta": 10,
+            "budget_delta": -150,
+            "advisor_effects": [
+              {
+                "advisor_id": "finance_Sunil",
+                "trust_delta": -20,
+                "betrayal_risk_delta": 15
+              },
+              {
+                "advisor_id": "traditional_affairs_Alisi",
+                "trust_delta": 15,
+                "betrayal_risk_delta": -5
+              }
+            ],
+            "scandal_risk": 20,
+            "public_reaction": "We are safe for now, but everyone knows the water will eventually win."
+          }
+        },
+        {
+          "label": "Forcefully evict and relocate the community to higher ground inland.",
+          "tag": "BOLD",
+          "consequences": {
+            "approval_delta": -25,
+            "budget_delta": -50,
+            "advisor_effects": [
+              {
+                "advisor_id": "urban_planning_Priya",
+                "trust_delta": 25,
+                "betrayal_risk_delta": -15
+              },
+              {
+                "advisor_id": "traditional_affairs_Alisi",
+                "trust_delta": -30,
+                "betrayal_risk_delta": 25
+              }
+            ],
+            "scandal_risk": 50,
+            "public_reaction": "You are destroying families and our way of life! Heartless!"
+          }
+        },
+        {
+          "label": "Ignore the flooding but offer free boats and stilts to the residents.",
+          "tag": "CHAOS",
+          "consequences": {
+            "approval_delta": -15,
+            "budget_delta": -10,
+            "advisor_effects": [
+              {
+                "advisor_id": "disaster_infrastructure_Jone",
+                "trust_delta": -25,
+                "betrayal_risk_delta": 20
+              }
+            ],
+            "scandal_risk": 75,
+            "public_reaction": "Is this a joke? We are living in a swamp!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "foreign_port_loan",
+      "title": "The Belt and Road Port Expansion",
+      "body": "A foreign superpower has offered a massive, high-interest loan to completely modernize the Suva Port. If we default, they seize a 99-year lease on the infrastructure.",
+      "turn_available": 7,
+      "unlock_flag": null,
+      "options": [
+        {
+          "label": "Reject the loan and upgrade the port slowly using local council funds.",
+          "tag": "SAFE",
+          "consequences": {
+            "approval_delta": 5,
+            "budget_delta": -80,
+            "advisor_effects": [
+              {
+                "advisor_id": "foreign_liaison_Grace",
+                "trust_delta": -15,
+                "betrayal_risk_delta": 10
+              }
+            ],
+            "scandal_risk": 10,
+            "public_reaction": "Good, we shouldn't sell our sovereignty for a shiny new dock."
+          }
+        },
+        {
+          "label": "Accept the massive loan and fast-track the mega-port construction.",
+          "tag": "BOLD",
+          "consequences": {
+            "approval_delta": 15,
+            "budget_delta": 300,
+            "advisor_effects": [
+              {
+                "advisor_id": "finance_Sunil",
+                "trust_delta": -30,
+                "betrayal_risk_delta": 20
+              },
+              {
+                "advisor_id": "foreign_liaison_Grace",
+                "trust_delta": 25,
+                "betrayal_risk_delta": -10
+              }
+            ],
+            "scandal_risk": 40,
+            "public_reaction": "The port looks great, but aren't we in a massive debt trap now?"
+          }
+        },
+        {
+          "label": "Take the loan money but immediately divert it to build a massive rugby stadium instead.",
+          "tag": "CHAOS",
+          "consequences": {
+            "approval_delta": 25,
+            "budget_delta": 0,
+            "advisor_effects": [
+              {
+                "advisor_id": "youth_sports_Seru",
+                "trust_delta": 40,
+                "betrayal_risk_delta": -30
+              },
+              {
+                "advisor_id": "foreign_liaison_Grace",
+                "trust_delta": -50,
+                "betrayal_risk_delta": 50
+              }
+            ],
+            "scandal_risk": 95,
+            "public_reaction": "International incident incoming... but at least the stadium is world-class!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "minibus_cartel",
+      "title": "The Minibus Menace",
+      "body": "Private, unregulated minibuses are causing chaos on the roads. They drive recklessly, blast loud music, and form cartels that threaten standard bus drivers. They are dangerous, but they are also the fastest way to get around.",
+      "turn_available": 9,
+      "unlock_flag": null,
+      "options": [
+        {
+          "label": "Implement strict speed limits and noise regulations on all minibuses.",
+          "tag": "SAFE",
+          "consequences": {
+            "approval_delta": 5,
+            "budget_delta": 10,
+            "advisor_effects": [
+              {
+                "advisor_id": "transport_Litia",
+                "trust_delta": 10,
+                "betrayal_risk_delta": 0
+              }
+            ],
+            "scandal_risk": 15,
+            "public_reaction": "Safer, but now it takes twice as long to get to work."
+          }
+        },
+        {
+          "label": "Ban private minibuses entirely and launch a council-owned bus fleet.",
+          "tag": "BOLD",
+          "consequences": {
+            "approval_delta": -10,
+            "budget_delta": -100,
+            "advisor_effects": [
+              {
+                "advisor_id": "police_Tevita",
+                "trust_delta": 15,
+                "betrayal_risk_delta": -10
+              },
+              {
+                "advisor_id": "transport_Litia",
+                "trust_delta": 25,
+                "betrayal_risk_delta": -15
+              }
+            ],
+            "scandal_risk": 35,
+            "public_reaction": "The minibus drivers are blockading the city center in protest!"
+          }
+        },
+        {
+          "label": "Remove all traffic rules for minibuses to make commutes as fast as possible.",
+          "tag": "CHAOS",
+          "consequences": {
+            "approval_delta": -5,
+            "budget_delta": 0,
+            "advisor_effects": [
+              {
+                "advisor_id": "police_Tevita",
+                "trust_delta": -35,
+                "betrayal_risk_delta": 25
+              }
+            ],
+            "scandal_risk": 70,
+            "public_reaction": "It's like Mad Max on the highway, but I got home in 10 minutes!"
+          }
+        }
+      ]
+    }
+  ],
+  "crises": [
+    {
+      "id": "category_5_cyclone",
+      "name": "Category 5 Cyclone Landfall",
+      "trigger": "A massive tropical cyclone has shifted paths and is heading directly for Suva Harbor.",
+      "description": "Winds are exceeding 250km/h. Power lines are down, the seawall is breaching, and low-lying informal settlements are completely submerged. The international community is watching.",
+      "turn_min": 2,
+      "turn_max": 4,
+      "war_mode": false,
+      "options": [
+        {
+          "id": "A",
+          "label": "Open all schools and churches as evacuation centers immediately.",
+          "tag": "SAFE",
+          "consequences": {
+            "approval_delta": 15,
+            "budget_delta": -100,
+            "scandal_risk": 10,
+            "advisor_effects": [
+              {
+                "advisor_id": "disaster_infrastructure_Jone",
+                "trust_delta": 15,
+                "betrayal_risk_delta": -10
+              }
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "label": "Call in the military to forcibly evacuate residents who refuse to leave their homes.",
+          "tag": "BOLD",
+          "consequences": {
+            "approval_delta": -5,
+            "budget_delta": -50,
+            "scandal_risk": 40,
+            "advisor_effects": [
+              {
+                "advisor_id": "traditional_affairs_Alisi",
+                "trust_delta": -20,
+                "betrayal_risk_delta": 15
+              },
+              {
+                "advisor_id": "police_Tevita",
+                "trust_delta": 20,
+                "betrayal_risk_delta": -10
+              }
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "label": "Request international aid but insist on managing all funds directly through your office.",
+          "tag": "CHAOS",
+          "consequences": {
+            "approval_delta": -20,
+            "budget_delta": 300,
+            "scandal_risk": 90,
+            "advisor_effects": [
+              {
+                "advisor_id": "foreign_liaison_Grace",
+                "trust_delta": -25,
+                "betrayal_risk_delta": 20
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "dengue_outbreak",
+      "name": "Severe Dengue Fever Outbreak",
+      "trigger": "Weeks of heavy rain and poor drainage have led to a massive spike in dengue fever cases.",
+      "description": "The CWM hospital is completely overwhelmed. Patients are sleeping in the hallways, and the city is running out of medical supplies. Panic is spreading in the densely populated suburbs.",
+      "turn_min": 5,
+      "turn_max": 7,
+      "war_mode": false,
+      "options": [
+        {
+          "id": "A",
+          "label": "Fund a massive, city-wide mosquito spraying and cleanup campaign immediately.",
+          "tag": "SAFE",
+          "consequences": {
+            "approval_delta": 10,
+            "budget_delta": -120,
+            "scandal_risk": 10,
+            "advisor_effects": [
+              {
+                "advisor_id": "health_Dr_Savenaca",
+                "trust_delta": 25,
+                "betrayal_risk_delta": -15
+              }
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "label": "Blame the citizens for not cleaning their yards and impose heavy fines for stagnant water.",
+          "tag": "BOLD",
+          "consequences": {
+            "approval_delta": -15,
+            "budget_delta": 40,
+            "scandal_risk": 30,
+            "advisor_effects": [
+              {
+                "advisor_id": "police_Tevita",
+                "trust_delta": 15,
+                "betrayal_risk_delta": -5
+              }
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "label": "Beg the World Health Organization to step in and take over the city's medical response.",
+          "tag": "CHAOS",
+          "consequences": {
+            "approval_delta": -25,
+            "budget_delta": -20,
+            "scandal_risk": 70,
+            "advisor_effects": [
+              {
+                "advisor_id": "health_Dr_Savenaca",
+                "trust_delta": -30,
+                "betrayal_risk_delta": 20
+              },
+              {
+                "advisor_id": "foreign_liaison_Grace",
+                "trust_delta": 20,
+                "betrayal_risk_delta": -10
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "kava_shortage",
+      "name": "The Great Kava Blight",
+      "trigger": "A sudden agricultural blight has destroyed the local kava crops, sending prices skyrocketing by 400%.",
+      "description": "Kava is the social glue of Suva. With prices astronomical, social gatherings have halted, underground black markets have formed, and the public mood is incredibly hostile.",
+      "turn_min": 8,
+      "turn_max": 10,
+      "war_mode": false,
+      "options": [
+        {
+          "id": "A",
+          "label": "Subsidize kava imports from Vanuatu to stabilize the local price.",
+          "tag": "SAFE",
+          "consequences": {
+            "approval_delta": 15,
+            "budget_delta": -100,
+            "scandal_risk": 15,
+            "advisor_effects": [
+              {
+                "advisor_id": "traditional_affairs_Alisi",
+                "trust_delta": 10,
+                "betrayal_risk_delta": 0
+              }
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "label": "Implement strict price controls and arrest vendors caught price-gouging.",
+          "tag": "BOLD",
+          "consequences": {
+            "approval_delta": 5,
+            "budget_delta": -20,
+            "scandal_risk": 40,
+            "advisor_effects": [
+              {
+                "advisor_id": "police_Tevita",
+                "trust_delta": 15,
+                "betrayal_risk_delta": -10
+              },
+              {
+                "advisor_id": "tourism_finance_Mereoni",
+                "trust_delta": -20,
+                "betrayal_risk_delta": 15
+              }
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "label": "Tell the public to just drink beer instead and heavily tax alcohol.",
+          "tag": "CHAOS",
+          "consequences": {
+            "approval_delta": -40,
+            "budget_delta": 150,
+            "scandal_risk": 85,
+            "advisor_effects": [
+              {
+                "advisor_id": "traditional_affairs_Alisi",
+                "trust_delta": -45,
+                "betrayal_risk_delta": 30
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "aid_withdrawal",
+      "name": "Foreign Aid Suspended",
+      "trigger": "Following rumors of severe council corruption, Australia and New Zealand abruptly suspend all municipal aid funding.",
+      "description": "Half of your operating budget just vanished. Council workers cannot be paid, and garbage collection will stop tomorrow if funds aren't found.",
+      "turn_min": 11,
+      "turn_max": 12,
+      "war_mode": false,
+      "options": [
+        {
+          "id": "A",
+          "label": "Submit to a humiliating public audit by foreign embassies to restore the funding.",
+          "tag": "SAFE",
+          "consequences": {
+            "approval_delta": -15,
+            "budget_delta": 200,
+            "scandal_risk": 50,
+            "advisor_effects": [
+              {
+                "advisor_id": "foreign_liaison_Grace",
+                "trust_delta": 15,
+                "betrayal_risk_delta": -10
+              },
+              {
+                "advisor_id": "finance_Sunil",
+                "trust_delta": -15,
+                "betrayal_risk_delta": 10
+              }
+            ]
+          }
+        },
+        {
+          "id": "B",
+          "label": "Drastically cut all council services and implement a hiring freeze to survive.",
+          "tag": "BOLD",
+          "consequences": {
+            "approval_delta": -25,
+            "budget_delta": 100,
+            "scandal_risk": 20,
+            "advisor_effects": [
+              {
+                "advisor_id": "finance_Sunil",
+                "trust_delta": 25,
+                "betrayal_risk_delta": -15
+              }
+            ]
+          }
+        },
+        {
+          "id": "C",
+          "label": "Pivot entirely and sign a secretive funding deal with a private military contractor.",
+          "tag": "CHAOS",
+          "consequences": {
+            "approval_delta": -35,
+            "budget_delta": 400,
+            "scandal_risk": 100,
+            "advisor_effects": [
+              {
+                "advisor_id": "foreign_liaison_Grace",
+                "trust_delta": -40,
+                "betrayal_risk_delta": 30
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "scandals": [
+    {
+      "id": "kava_session_emergency",
+      "title": "Mayor Caught in Kava Session During Power Grid Failure",
+      "description": "While half of Suva was plunged into darkness, photos leaked of you enjoying a late-night kava session instead of managing the emergency.",
+      "severity_tier": "minor",
+      "approval_penalty": -8
+    },
+    {
+      "id": "cyclone_fund_nepotism",
+      "title": "Cyclone Relief Contracts Awarded to Mayor's Cousin",
+      "description": "Investigative journalists revealed that the primary contractor for rebuilding the seawall is a company owned entirely by your first cousin.",
+      "severity_tier": "moderate",
+      "approval_penalty": -15
+    },
+    {
+      "id": "foreshore_land_grab",
+      "title": "Illegal Sale of Traditional Foreshore to Hotel Developers",
+      "description": "Documents leaked proving you bypassed the traditional landowners to secretly sell protected mangrove forests to an international resort chain.",
+      "severity_tier": "career_ending",
+      "approval_penalty": -45
+    }
+  ],
+  "comment_library": {
+    "positive": [
+      "Set, good job Mayor.",
+      "Vinaka vakalevu, finally some action.",
+      "About time someone fixed that road.",
+      "Good for the community, well done.",
+      "Traffic was actually moving today, miracle!"
+    ],
+    "neutral": [
+      "Fiji time, we'll see if it actually happens.",
+      "Just another politician making promises.",
+      "As long as the power stays on tonight.",
+      "Whatever, I'm just trying to get to the market.",
+      "We shall see."
+    ],
+    "negative": [
+      "Isa, what a complete waste of money.",
+      "Water cuts again! What are we paying rates for?!",
+      "You are ruining Suva.",
+      "Potholes everywhere, fix the roads first!",
+      "Corruption at its finest.",
+      "Oilei, we need a new mayor."
+    ],
+    "media": [
+      "Fiji Village: Uproar in Suva over Council's latest decision.",
+      "The Fiji Times: Residents demand answers from City Hall.",
+      "FBC News: Mixed reactions as Mayor announces new policy.",
+      "Mai TV: Traffic gridlock hits Suva CBD.",
+      "Communications Fiji: Callers flood talkback radio in anger."
+    ],
+    "politician": [
+      "This lacks transparency and consultation.",
+      "We are working for the betterment of all Fijians.",
+      "The opposition strongly condemns this move.",
+      "We must balance development with our environment."
+    ],
+    "activist": [
+      "Save our seawalls! Climate change is real!",
+      "Stop selling our land to foreign hotels!",
+      "Protect our oceans from cruise ship pollution!",
+      "Respect indigenous rights!"
+    ],
+    "street": [
+      "Bro, the water is off again. Have to shower with a bucket.",
+      "So many tourists today, can't even walk on Victoria Parade.",
+      "Rain is bucketing down, stay safe Suva.",
+      "Need a grog session after dealing with this traffic.",
+      "EFL power cut... again."
+    ],
+    "crisis": [
+      "Batten down the hatches, the cyclone is coming.",
+      "Stay safe everyone, move to higher ground.",
+      "The seawall is breaking! Lord help us.",
+      "Where is the emergency response?!",
+      "We are underwater here in Nabua."
+    ],
+    "scandal": [
+      "Shameful behavior, absolutely shameful.",
+      "FICAC needs to investigate this immediately.",
+      "They are all just looking out for their own families.",
+      "Resign now!"
+    ]
+  },
+  "scandal_reactions": {
+    "minor": "Isa, typical. Just another day in politics.",
+    "moderate": "FICAC will be knocking on your door soon.",
+    "major": "You've brought shame to the city.",
+    "career_ending": "Pack your bags, you're finished."
+  },
+  "romance_exposure": {
+    "severity": "moderate",
+    "flavour": "Suva is a small town masquerading as a city. The coconut wireless (gossip network) will spread this instantly, causing massive embarrassment in traditional circles and churches."
+  }
+}

@@ -3,7 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>GOVERNED</title>
+  <title>GOVERNED: Political Governance Simulator</title>
+  <meta name="description" content="Free browser game. You're the new governor of a city in crisis. Survive 12 turns. Manage scandals, advisors, budgets, and how dirty your hands get.">
+  <link rel="canonical" href="https://governed-bice.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://governed-bice.vercel.app/">
+  <meta property="og:title" content="GOVERNED: Political Governance Simulator">
+  <meta property="og:description" content="Run the city. Hide the bodies. Smile for the cameras. A 12-turn governance sim across 25 real cities.">
+  <meta property="og:image" content="https://governed-bice.vercel.app/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="GOVERNED. Run the city. Hide the bodies. Smile for the cameras.">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Favicon inlined as a data URI, so it needs no file in static/.
+       This works in dev and the docs/ build. -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23211c14'/%3E%3Cg fill='none' stroke='%23efe7d2' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 27 L32 14 L52 27 Z'/%3E%3Cpath d='M18 28 V44 M26 28 V44 M38 28 V44 M46 28 V44'/%3E%3Cpath d='M14 45 H50'/%3E%3Cpath d='M10 51 H54'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Caveat:wght@500;600&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Nova+Mono&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
@@ -19,9 +33,40 @@
   <link rel="stylesheet" href="/src/styles/components.css">
   <link rel="stylesheet" href="/src/styles/screens.css">
   <link rel="stylesheet" href="/src/styles/animations.css">
+  <style>
+    /* #boot is real crawlable text (Googlebot defers JS, so an empty #app
+       indexes as blank) that players should never actually see. "Play again"
+       on the report screen does a full location.reload(), so this markup is
+       re-painted on every trip back to the menu.
+
+       It starts transparent and only fades in after 600ms, by which point the
+       cached bundle has booted and replaced it. A genuinely slow or failed
+       load still shows it: the text stays honestly visible, just not on the
+       happy path. */
+    #boot {
+      max-width: 34rem; margin: 15vh auto; padding: 0 1.5rem;
+      text-align: center; line-height: 1.6;
+      font-family: 'IBM Plex Serif', Georgia, serif;
+      color: var(--color-text, #1a1813);
+      opacity: 0; animation: boot-in 240ms ease-out 600ms forwards;
+    }
+    #boot h1 { font-family: 'Playfair Display', Georgia, serif; letter-spacing: .12em; }
+    #boot .boot-tag { color: var(--color-text-muted, #6b6457); font-style: italic; }
+    @keyframes boot-in { to { opacity: 1; } }
+    /* Respect reduced-motion by skipping the fade, not the delay. */
+    @media (prefers-reduced-motion: reduce) { #boot { animation-duration: 1ms; } }
+  </style>
 </head>
 <body>
-  <div id="app"></div>
+  <div id="app">
+    <main id="boot">
+      <h1>GOVERNED</h1>
+      <p class="boot-tag">Run the city. Hide the bodies. Smile for the cameras.</p>
+      <p>A browser-based political governance simulator. You are appointed governor of a city in crisis. Survive a 12-turn term: keep approval above zero, manage scandals, balance the public budget against your own off-books wallet, and decide every turn how dirty your hands are willing to get.</p>
+      <p>25 real cities across five difficulty tiers, advisors with hidden agendas, corrupt pacts, a black market, and a scrutiny meter that remembers everything.</p>
+      <noscript><p>This game requires JavaScript.</p></noscript>
+    </main>
+  </div>
   <script type="module" src="/src/main.js"></script>
 </body>
 </html>

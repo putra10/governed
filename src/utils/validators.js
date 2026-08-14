@@ -277,11 +277,13 @@ export function validateCity(data) {
 
   if (Array.isArray(data.advisors)) {
     // Candidate pools: cities may ship multiple CANDIDATES per domain (the
-    // engine picks one per domain at game start). Validate distinct domains
-    // (2-6) and total candidates (2-12), and require unique ids.
+    // engine picks one per domain at game start, up to the city's
+    // advisor_count). A city may also ship one candidate per domain across
+    // many domains — the engine still only shows advisor_count of them. So we
+    // allow 2-12 distinct domains and 2-12 total candidates, unique ids.
     const domains = new Set(data.advisors.map(a => a.domain_id ?? a.id));
-    if (domains.size < 2 || domains.size > 6) {
-      errors.push('Distinct advisor domains must be 2-6, got ' + domains.size);
+    if (domains.size < 2 || domains.size > 12) {
+      errors.push('Distinct advisor domains must be 2-12, got ' + domains.size);
     }
     if (data.advisors.length < 2 || data.advisors.length > 12) {
       errors.push('Advisor candidate count must be 2-12, got ' + data.advisors.length);

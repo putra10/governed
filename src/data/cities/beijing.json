@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇨🇳",
+    "platform": "Weibo",
+    "media": {
+      "handle": "@BeijingDaily",
+      "label": "北京日报 BJ Daily",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@CentralBroadcast",
+      "label": "CCTV Politics",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@Hutong_Saves",
+        "label": "Hutong Heritage"
+      },
+      {
+        "handle": "@AirQualityBJ",
+        "label": "BJ Air Watch"
+      },
+      {
+        "handle": "@MetroCommuters",
+        "label": "Metro Riders"
+      }
+    ],
+    "citizens": [
+      "@beijing_civil_servant",
+      "@haidian_parent",
+      "@chaoyang_resident",
+      "@fengtai_worker",
+      "@dongcheng_elder",
+      "@xicheng_local"
+    ],
+    "ticker_prefix": "BJ"
+  },
   "id": "beijing",
   "name": "Beijing",
   "country": "China",

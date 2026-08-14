@@ -1,372 +1,252 @@
 [
   {
     "id": "triumph",
-    "when": {
-      "outcome": "term_complete",
-      "minApproval": 65
-    },
-    "text": "Cycle complete. A staggering {approval}% approval rating. You didn't just govern {city}, {governor} — you mastered it. The algorithm is impressed."
+    "when": { "outcome": "term_complete", "minApproval": 65 },
+    "text": "You actually pulled it off, {governor}. The polls in {city} closed at {approval}%. We've been watching you since day one, and honestly, we didn't think you had it in you."
   },
   {
     "id": "triumph",
-    "when": {
-      "outcome": "term_complete",
-      "minApproval": 65
-    },
-    "text": "Term concluded. The populace of {city} reveres you at {approval}%. You broke the historical curve for authoritarian survival, {governor}."
+    "when": { "outcome": "term_complete", "minApproval": 65 },
+    "text": "The streets of {city} are cheering, {governor}. {approval}% approval is no joke. The papers are calling you the architect of a golden age. Enjoy the parade."
   },
   {
     "id": "triumph",
-    "when": {
-      "outcome": "term_complete",
-      "minApproval": 65
-    },
-    "text": "You survived the term and flourished, {governor}. Closing at {approval}%. The system logs this administration as a statistical anomaly."
+    "when": { "outcome": "term_complete", "minApproval": 65 },
+    "text": "Full term served, and {city} still loves you at {approval}%. As someone who tracks political lifespans, I have to admit: you played the game perfectly."
   },
   {
     "id": "triumph",
-    "when": {
-      "outcome": "term_complete",
-      "minApproval": 65
-    },
-    "text": "Term complete. {city} stands united behind you at {approval}%. A dominant performance, {governor}. The simulation acknowledges your supremacy."
+    "when": { "outcome": "term_complete", "minApproval": 65 },
+    "text": "They said you'd crash and burn within a month. Instead, you're walking out with {approval}%. {city} is begging you to stay, {governor}. A masterclass."
   },
   {
     "id": "triumph",
-    "when": {
-      "outcome": "term_complete",
-      "minApproval": 65
-    },
-    "text": "A rare and flawless cycle, {governor}. {approval}% approval. You navigated the pitfalls of {city} with frightening precision."
+    "when": { "outcome": "term_complete", "minApproval": 65 },
+    "text": "We ran the models, {governor}. None of our pundits predicted {approval}%. You didn't just win over {city}, you entirely rewrote the political playbook."
   },
   {
     "id": "triumph",
-    "when": {
-      "outcome": "term_complete",
-      "minApproval": 65
-    },
-    "text": "The calendar ran out, but your mandate did not, {governor}. {approval}% approval. The system archives your term as a benchmark for future iterations."
+    "when": { "outcome": "term_complete", "minApproval": 65 },
+    "text": "Look out the window, {governor}. That's {city} throwing a festival in your honor. At {approval}%, you aren't just a politician anymore; you're a local legend."
   },
   {
     "id": "triumph",
-    "when": {
-      "outcome": "term_complete",
-      "minApproval": 65
-    },
-    "text": "Term concluded. You leave {city} mesmerized at {approval}%. Power usually erodes, {governor}, but you found a way to crystallize it."
+    "when": { "outcome": "term_complete", "minApproval": 65 },
+    "text": "Term complete. {approval}% approval. I've covered every administration in {city} for twenty years, and I've never seen the public this united behind someone."
   },
   {
     "id": "triumph",
-    "when": {
-      "outcome": "term_complete",
-      "minApproval": 65
-    },
-    "text": "An optimal run, {governor}. {approval}% approval rating. The system confirms total systemic compliance from the citizens of {city}."
+    "when": { "outcome": "term_complete", "minApproval": 65 },
+    "text": "You defied every critic, {governor}, myself included. {city} stands at {approval}% behind you. You earned every single bit of this victory lap."
   },
   {
     "id": "triumph",
-    "when": {
-      "outcome": "term_complete",
-      "minApproval": 65
-    },
-    "text": "Full term served. At {approval}%, the people of {city} practically demand you stay. The system files this under 'unprecedented triumph'."
+    "when": { "outcome": "term_complete", "minApproval": 65 },
+    "text": "We've kept a close eye on your policies, {governor}. Finishing at {approval}% in a tough place like {city} proves you are the real deal. Bravo from the press room."
   },
   {
     "id": "triumph",
-    "when": {
-      "outcome": "term_complete",
-      "minApproval": 65
-    },
-    "text": "A full cycle completed with {approval}% approval. The {city} data models failed to predict this level of competence, {governor}."
+    "when": { "outcome": "term_complete", "minApproval": 65 },
+    "text": "The term is up. You survived the meat grinder of {city} and came out with a massive {approval}%. The history books are going to be very kind to you, {governor}."
   },
   {
     "id": "survived",
-    "when": {
-      "outcome": "term_complete",
-      "maxApproval": 64
-    },
-    "text": "You crossed the finish line, {governor}. Just. The system logs your term as 'adequate', though {city} might use less generous terms."
+    "when": { "outcome": "term_complete", "maxApproval": 64 },
+    "text": "You made it to the end, {governor}. At {approval}%, the people of {city} aren't exactly crying to see you go, but they didn't riot either. A quiet finish."
   },
   {
     "id": "survived",
-    "when": {
-      "outcome": "term_complete",
-      "maxApproval": 64
-    },
-    "text": "Term complete. You didn't break {city}, but you didn't fix it either. A perfectly average tenure, {governor}. The database yawns."
+    "when": { "outcome": "term_complete", "maxApproval": 64 },
+    "text": "Well, {governor}, you survived. The pundits are calling it a 'tepid' administration. You kept {city} running, but nobody's going to build a statue of you."
   },
   {
     "id": "survived",
-    "when": {
-      "outcome": "term_complete",
-      "maxApproval": 64
-    },
-    "text": "You survived the term, {governor}. No statues will be built, no songs sung. The system registers your survival as statistically unremarkable."
+    "when": { "outcome": "term_complete", "maxApproval": 64 },
+    "text": "Term over. You limped across the finish line with {approval}%. We watched you compromise and dodge, {governor}. It wasn't inspiring, but it worked."
   },
   {
     "id": "survived",
-    "when": {
-      "outcome": "term_complete",
-      "maxApproval": 64
-    },
-    "text": "The clock ran out before your luck did, {governor}. Term finished. The system rates your performance as an acceptable compromise."
+    "when": { "outcome": "term_complete", "maxApproval": 64 },
+    "text": "The polls in {city} stabilized at {approval}%. We've seen worse, {governor}. You didn't ruin us, but we're definitely ready for some fresh blood in the office."
   },
   {
     "id": "survived",
-    "when": {
-      "outcome": "term_complete",
-      "maxApproval": 64
-    },
-    "text": "You held on until the end, {governor}. {city} barely noticed your departure. An unexceptional but valid completion of the cycle."
+    "when": { "outcome": "term_complete", "maxApproval": 64 },
+    "text": "You served your time, {governor}. At {approval}%, history will likely remember you as a placeholder. We monitored every slip-up, and honestly, you got lucky."
   },
   {
     "id": "survived",
-    "when": {
-      "outcome": "term_complete",
-      "maxApproval": 64
-    },
-    "text": "Term complete. You managed to avoid total catastrophe, {governor}. The system files this run under 'acceptable losses'."
+    "when": { "outcome": "term_complete", "maxApproval": 64 },
+    "text": "Full term. {city} gives you a collective shrug at {approval}%. You didn't inspire us, {governor}, but you didn't burn the place down either. Good enough, I guess."
   },
   {
     "id": "survived",
-    "when": {
-      "outcome": "term_complete",
-      "maxApproval": 64
-    },
-    "text": "You didn't soar; you simply drifted to the end of the term, {governor}. The {city} historical records will likely redact this chapter."
+    "when": { "outcome": "term_complete", "maxApproval": 64 },
+    "text": "You outlasted the clock, {governor}. A solid {approval}% means you kept just enough people happy to avoid a revolt. A masterclass in doing the bare minimum."
   },
   {
     "id": "survived",
-    "when": {
-      "outcome": "term_complete",
-      "maxApproval": 64
-    },
-    "text": "A quiet, grinding finish, {governor}. You outlasted the calendar, but just barely. Survival is a low bar, yet you cleared it."
+    "when": { "outcome": "term_complete", "maxApproval": 64 },
+    "text": "We've tallied the final months. {approval}% approval. You navigated {city} without sinking the ship, {governor}. Let's call it a tactical survival."
   },
   {
     "id": "survived",
-    "when": {
-      "outcome": "term_complete",
-      "maxApproval": 64
-    },
-    "text": "Term ended. You dodged the worst-case scenarios, {governor}. The system detects a collective sigh of relief from {city}."
+    "when": { "outcome": "term_complete", "maxApproval": 64 },
+    "text": "The term is done, {governor}. {city} survived you, and you survived {city}. At {approval}%, we can both just politely walk away and forget this happened."
   },
   {
     "id": "survived",
-    "when": {
-      "outcome": "term_complete",
-      "maxApproval": 64
-    },
-    "text": "You are done, {governor}. Not a spectacular run, but a complete one. Sometimes, merely existing until the simulation ends is enough."
+    "when": { "outcome": "term_complete", "maxApproval": 64 },
+    "text": "You held the seat until the music stopped, {governor}. {approval}% isn't a strong mandate, but it kept the wolves at bay. Safe travels."
   },
   {
     "id": "recalled",
-    "when": {
-      "outcome": "recalled"
-    },
-    "text": "Recalled at {approval}%. {city} grew tired of the experiment, {governor}. The system terminates your administrative access immediately."
+    "when": { "outcome": "recalled" },
+    "text": "Recalled at {approval}%. The petitions circulated faster than we could track, {governor}. {city} simply had enough of you. Pack your bags."
   },
   {
     "id": "recalled",
-    "when": {
-      "outcome": "recalled"
-    },
-    "text": "The populace spoke, and they demanded your exit, {governor}. Recalled at {approval}%. A mathematically predictable downfall."
+    "when": { "outcome": "recalled" },
+    "text": "Did you really not hear the chanting outside the gates, {governor}? {approval}% approval. The public didn't just vote you out; they evicted you."
   },
   {
     "id": "recalled",
-    "when": {
-      "outcome": "recalled"
-    },
-    "text": "Your term was amputated by the very people you sought to manage. Recalled at {approval}%, {governor}. The system initiates a hard reboot."
+    "when": { "outcome": "recalled" },
+    "text": "We warned you about the polling trends, {governor}. Dropping to {approval}% in {city} is a death sentence. The recall was brutal and entirely your fault."
   },
   {
     "id": "recalled",
-    "when": {
-      "outcome": "recalled"
-    },
-    "text": "Recalled. You pushed {city} too far, {governor}, and the data pushed back. Your {approval}% approval rating was your undoing."
+    "when": { "outcome": "recalled" },
+    "text": "The people of {city} have spoken, {governor}, and they are furious. Recalled at {approval}%. We watched your entire coalition crumble in real time."
   },
   {
     "id": "recalled",
-    "when": {
-      "outcome": "recalled"
-    },
-    "text": "The mandate was revoked, {governor}. Recalled at {approval}%. The system watches you pack your desk with cold, automated indifference."
+    "when": { "outcome": "recalled" },
+    "text": "You lost the mandate, {governor}. Recalled at a miserable {approval}%. As a citizen of {city}, I can tell you: we couldn't wait for the term to end naturally."
   },
   {
     "id": "recalled",
-    "when": {
-      "outcome": "recalled"
-    },
-    "text": "A spectacular collapse of public trust. Recalled at {approval}%, {governor}. The citizens of {city} have forcefully canceled your tenure."
+    "when": { "outcome": "recalled" },
+    "text": "They're tearing down your campaign posters in the plaza, {governor}. Recalled. At {approval}%, you didn't just lose an office, you became a cautionary tale."
   },
   {
     "id": "recalled",
-    "when": {
-      "outcome": "recalled"
-    },
-    "text": "You failed to read the metrics, {governor}. Recalled at {approval}%. The system updates the failure logs with your precise coordinates."
+    "when": { "outcome": "recalled" },
+    "text": "We monitored the unrest from the press box, {governor}. When you hit {approval}%, the recall was inevitable. You misjudged {city}, and the voters made you pay."
   },
   {
     "id": "recalled",
-    "when": {
-      "outcome": "recalled"
-    },
-    "text": "The recall vote was swift and merciless, {governor}. You leave {city} at a dismal {approval}%. A textbook case of political miscalculation."
+    "when": { "outcome": "recalled" },
+    "text": "Term aborted. The citizens mobilized against you, {governor}. Recalled at {approval}%. It's fascinating how quickly a city can turn on a leader they despise."
   },
   {
     "id": "recalled",
-    "when": {
-      "outcome": "recalled"
-    },
-    "text": "Term aborted. The citizens of {city} exercised their right of absolute refusal. You are recalled at {approval}%, {governor}. Please exit."
+    "when": { "outcome": "recalled" },
+    "text": "Recalled. You refused to listen to {city}, {governor}, so they forced you out at {approval}%. The streets are literally celebrating your immediate departure."
   },
   {
     "id": "recalled",
-    "when": {
-      "outcome": "recalled"
-    },
-    "text": "Recalled at {approval}%. You lost the crowd, {governor}, and then you lost the grid. The system sweeps the administrative board clean."
+    "when": { "outcome": "recalled" },
+    "text": "You drove this administration off a cliff, {governor}. Recalled at {approval}%. We watched you ignore every single warning sign. Don't let the door hit you."
   },
   {
     "id": "disgrace",
-    "when": {
-      "outcome": "disgrace"
-    },
-    "text": "Removed in disgrace, {governor}. {city} will spend years scrubbing your name from its digital records. The system expected better parameters."
+    "when": { "outcome": "disgrace" },
+    "text": "The headlines this morning are ruthless, {governor}. We found the paper trail. {city} will never forgive you for this. You're leaving in total disgrace."
   },
   {
     "id": "disgrace",
-    "when": {
-      "outcome": "disgrace"
-    },
-    "text": "Your secrets breached the firewall, {governor}. Outcome: Disgrace. The system isolates your data to prevent further administrative contamination."
+    "when": { "outcome": "disgrace" },
+    "text": "You thought you covered your tracks, {governor}, but we were always watching. The scandal is public now. Disgrace is the only word for how this ends."
   },
   {
     "id": "disgrace",
-    "when": {
-      "outcome": "disgrace"
-    },
-    "text": "A catastrophic moral failure, {governor}. You leave in absolute disgrace. The {city} tribunals will deconstruct your legacy from here."
+    "when": { "outcome": "disgrace" },
+    "text": "Removed in absolute disgrace, {governor}. The citizens of {city} are sick to their stomachs. We trusted you with the office, and you turned it into a crime scene."
   },
   {
     "id": "disgrace",
-    "when": {
-      "outcome": "disgrace"
-    },
-    "text": "Terminated for cause. Disgrace is a heavy algorithmic weight to bear, {governor}, but you compiled it yourself."
+    "when": { "outcome": "disgrace" },
+    "text": "The investigation is closed, {governor}. The verdict is disgrace. We documented every shady deal. You won't be able to show your face in {city} again."
   },
   {
     "id": "disgrace",
-    "when": {
-      "outcome": "disgrace"
-    },
-    "text": "You thought the system's oversight was blind, {governor}. It wasn't. You are excised from {city} in total, irrevocable disgrace."
+    "when": { "outcome": "disgrace" },
+    "text": "You flew too close to the sun, {governor}. Disgraced and ousted. The tabloids in {city} are going to feast on your ruined reputation for years to come."
   },
   {
     "id": "disgrace",
-    "when": {
-      "outcome": "disgrace"
-    },
-    "text": "Scandal consumed your administration, {governor}. Disgrace is the only logical conclusion. The system purges your profile with extreme prejudice."
+    "when": { "outcome": "disgrace" },
+    "text": "A spectacular fall from grace, {governor}. We monitored the leaks, but even we didn't think it was this bad. {city} is completely and utterly appalled."
   },
   {
     "id": "disgrace",
-    "when": {
-      "outcome": "disgrace"
-    },
-    "text": "You gambled with your authority and lost everything, {governor}. Disgrace in {city} is an indelible, unpatchable mark."
+    "when": { "outcome": "disgrace" },
+    "text": "You betrayed the oath, {governor}. Leaving in disgrace. As someone who voted for you, watching this corruption unfold in real time has been sickening."
   },
   {
     "id": "disgrace",
-    "when": {
-      "outcome": "disgrace"
-    },
-    "text": "A spectacular ethical implosion, {governor}. Disgrace outcome achieved. The system monitors your downfall with clinical detachment."
+    "when": { "outcome": "disgrace" },
+    "text": "The oversight committee has released its findings, {governor}. Disgrace. You stripped {city} for parts, and now the whole world knows what you really are."
   },
   {
     "id": "disgrace",
-    "when": {
-      "outcome": "disgrace"
-    },
-    "text": "You shattered the fragile trust of {city}, {governor}. Removed in disgrace. Even the cold algorithms find your actions highly irregular."
+    "when": { "outcome": "disgrace" },
+    "text": "We caught you, {governor}. It's over. You're being escorted out in disgrace. The history of {city} will record you as its greatest political embarrassment."
   },
   {
     "id": "disgrace",
-    "when": {
-      "outcome": "disgrace"
-    },
-    "text": "Disgrace, {governor}. The system logs a fatal error in your judgment protocols. You are escorted out of the simulation permanently."
+    "when": { "outcome": "disgrace" },
+    "text": "Disgrace, {governor}. Complete and utter ruin. We watched you build a house of cards in {city}, and honestly, it was a privilege to watch it fall."
   },
   {
     "id": "resigned",
-    "when": {
-      "outcome": "resigned"
-    },
-    "text": "You walked away, {governor}. Resigned. {city} will have to solve its own equations now. The system closes your file prematurely."
+    "when": { "outcome": "resigned" },
+    "text": "You just... quit? We were tracking your policies, {governor}, and you just walked away. The entirety of {city} is completely stunned by your sudden resignation."
   },
   {
     "id": "resigned",
-    "when": {
-      "outcome": "resigned"
-    },
-    "text": "Resignation accepted, {governor}. You chose to fold rather than play the hand. A highly inefficient resolution to the cycle."
+    "when": { "outcome": "resigned" },
+    "text": "Resigned. You couldn't handle the heat of {city}, could you, {governor}? We watched the pressure break you from the sidelines. Enjoy your early retirement."
   },
   {
     "id": "resigned",
-    "when": {
-      "outcome": "resigned"
-    },
-    "text": "You quit, {governor}. The pressure of {city} exceeded your structural integrity. The system resets the parameters for the next candidate."
+    "when": { "outcome": "resigned" },
+    "text": "You left us high and dry, {governor}. Resigned. As a citizen of {city}, I have to ask: why even run for office if you were just going to throw in the towel?"
   },
   {
     "id": "resigned",
-    "when": {
-      "outcome": "resigned"
-    },
-    "text": "A voluntary withdrawal, {governor}. Resigned. The system notes your unwillingness to see the simulation through to its natural end."
+    "when": { "outcome": "resigned" },
+    "text": "We saw the stress lines forming, {governor}, but we didn't expect a sudden resignation. You've left {city} scrambling in a massive power vacuum."
   },
   {
     "id": "resigned",
-    "when": {
-      "outcome": "resigned"
-    },
-    "text": "You surrendered your authority, {governor}. Resigned. {city} watches you leave, slightly perplexed by your unprompted exit."
+    "when": { "outcome": "resigned" },
+    "text": "Resigned on your own terms, {governor}. The rumor mill in {city} is going crazy trying to figure out why you really stepped down. We'll find out eventually."
   },
   {
     "id": "resigned",
-    "when": {
-      "outcome": "resigned"
-    },
-    "text": "Resigned. You stepped out of the crucible before it could finalize the metrics, {governor}. A safe, if entirely uninspiring, choice."
+    "when": { "outcome": "resigned" },
+    "text": "You packed up your office in the middle of the night, {governor}. Resigned. We were monitoring your schedule, and then you just vanished. Bizarre."
   },
   {
     "id": "resigned",
-    "when": {
-      "outcome": "resigned"
-    },
-    "text": "You left the game voluntarily, {governor}. Resignation. The system archives your incomplete data with a sense of lost statistical potential."
+    "when": { "outcome": "resigned" },
+    "text": "Quitting is a bold strategy, {governor}. Resigned. {city} will survive without you, but history won't look kindly on a leader who simply gave up when it got hard."
   },
   {
     "id": "resigned",
-    "when": {
-      "outcome": "resigned"
-    },
-    "text": "Resigned. The variables became too complex, {governor}. You return the keys to {city} and fade quietly into irrelevance."
+    "when": { "outcome": "resigned" },
+    "text": "You issued the statement to the press and walked out, {governor}. Resigned. As your observers, abandoning {city} was the one move we didn't model."
   },
   {
     "id": "resigned",
-    "when": {
-      "outcome": "resigned"
-    },
-    "text": "A self-inflicted end to your term, {governor}. Resigned. The system pauses to calculate the administrative vacuum you left behind."
+    "when": { "outcome": "resigned" },
+    "text": "Resigned. You looked at the mess in {city} and decided it wasn't your problem anymore, {governor}. A very quiet, very selfish exit."
   },
   {
     "id": "resigned",
-    "when": {
-      "outcome": "resigned"
-    },
-    "text": "You opted out, {governor}. Resigned. The narrative of {city} will continue to render, but your character has written themselves out."
+    "when": { "outcome": "resigned" },
+    "text": "We were gearing up to cover your next election cycle, {governor}, but you resigned instead. {city} feels a bit cheated out of a proper ending."
   }
 ]

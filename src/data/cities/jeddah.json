@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇸🇦",
+    "platform": "X / Snapchat",
+    "media": {
+      "handle": "@SaudiGazette",
+      "label": "Saudi Gazette",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@MunicipalityJD",
+      "label": "JD Municipality",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@JeddahRoads",
+        "label": "Road Safety JED"
+      },
+      {
+        "handle": "@Vision2030_Jed",
+        "label": "Vision 2030"
+      },
+      {
+        "handle": "@JeddahGreen",
+        "label": "Jeddah Green"
+      }
+    ],
+    "citizens": [
+      "@al_balad_resident",
+      "@corniche_daily",
+      "@north_jed_family",
+      "@king_fahd_commuter",
+      "@obhur_watcher",
+      "@tahlia_st_local"
+    ],
+    "ticker_prefix": "JED"
+  },
   "id": "jeddah",
   "name": "Jeddah",
   "country": "Saudi Arabia",

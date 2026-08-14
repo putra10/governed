@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇮🇩",
+    "platform": "X / Twitter",
+    "media": {
+      "handle": "@JakartaPost",
+      "label": "The Jakarta Post",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@DPRWatch",
+      "label": "DPR Observer",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@WalHi_Jkt",
+        "label": "WALHI Jakarta"
+      },
+      {
+        "handle": "@KRL_Mania",
+        "label": "KRL Commuters"
+      },
+      {
+        "handle": "@Koalisi_Air",
+        "label": "Water Coalition"
+      }
+    ],
+    "citizens": [
+      "@bantar_gebang",
+      "@ojek_jaksel",
+      "@warga_banjir",
+      "@anak_menteng",
+      "@kost_blok_m",
+      "@supir_transj"
+    ],
+    "ticker_prefix": "Jakarta"
+  },
   "city_id": "jakarta",
   "city_name": "Jakarta",
   "tier": "medium",

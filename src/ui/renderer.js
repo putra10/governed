@@ -1,6 +1,7 @@
 // src/ui/renderer.js — UI Router and delegation layer
 
 import { MenuScreen } from './screens/menu-screen.js';
+import { HowToScreen } from './screens/howto-screen.js';
 import { IntroScreen } from './screens/intro-screen.js';
 import { CitySelectScreen } from './screens/cityselect-screen.js';
 import { SettingsScreen } from './screens/settings-screen.js';
@@ -8,6 +9,8 @@ import { DispatchScreen } from './screens/dispatch-screen.js';
 import { MessengerScreen } from './screens/messenger-screen.js';
 import { CrisisScreen } from './screens/crisis-screen.js';
 import { ReportScreen } from './screens/report-screen.js';
+import { animateStats } from '../utils/animate.js';
+import { Tutorial } from './components/tutorial.js';
 
 export class Renderer {
   constructor(container) {
@@ -23,6 +26,7 @@ export class Renderer {
     this.container.innerHTML = '';
     const handlers = {
       goToMenu: () => window.GOVERNED?.goToMenu(),
+      goToHowTo: () => window.GOVERNED?.goToHowTo(),
       goToSettings: () => window.GOVERNED?.goToSettings(),
       goToCitySelect: () => window.GOVERNED?.goToCitySelect(),
       startGame: (cityKey, govName) => window.GOVERNED?.startGame(cityKey, govName),
@@ -68,6 +72,10 @@ export class Renderer {
         this.container.innerHTML = MenuScreen.render(state);
         MenuScreen.bind(this.container, handlers);
         break;
+      case 'howto':
+        this.container.innerHTML = HowToScreen.render();
+        HowToScreen.bind(this.container, handlers);
+        break;
       case 'cityselect':
         this.container.innerHTML = CitySelectScreen.render(state);
         CitySelectScreen.bind(this.container, handlers);
@@ -100,5 +108,11 @@ export class Renderer {
         this.container.innerHTML = MenuScreen.render(state);
         MenuScreen.bind(this.container, handlers);
     }
+
+    // Animate any stat values that changed since the last render.
+    animateStats(this.container);
+
+    // First-term orientation: coach marks for brand-new players (no-op once done).
+    Tutorial.onRender(screen, state, this.container);
   }
 }

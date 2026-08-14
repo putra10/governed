@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇮🇱",
+    "platform": "X / Twitter",
+    "media": {
+      "handle": "@Haaretz",
+      "label": "Haaretz",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@KnessetWatch",
+      "label": "Knesset Monitor",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@DemocracyNow_IL",
+        "label": "Democracy Now IL"
+      },
+      {
+        "handle": "@TLVAffordable",
+        "label": "Affordable Housing"
+      },
+      {
+        "handle": "@TelAvivProtest",
+        "label": "Protest Movement"
+      }
+    ],
+    "citizens": [
+      "@dizengoff_local",
+      "@florentin_renter",
+      "@jaffa_mixed_city",
+      "@bnei_brak_commuter",
+      "@petah_tikva_fam",
+      "@herzliya_hi_tech"
+    ],
+    "ticker_prefix": "TLV"
+  },
   "id": "tel-aviv",
   "name": "Tel Aviv",
   "country": "Israel",

@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇮🇶",
+    "platform": "X / Facebook",
+    "media": {
+      "handle": "@rudaw",
+      "label": "Rudaw",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@KRG_Watch",
+      "label": "KRG Parliament Monitor",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@WorkersKurdistan",
+        "label": "Workers of Kurdistan"
+      },
+      {
+        "handle": "@ErbilCitizens",
+        "label": "Erbil Citizens"
+      },
+      {
+        "handle": "@ZagrosGreen",
+        "label": "Zagros Environment"
+      }
+    ],
+    "citizens": [
+      "@ainkawa_local",
+      "@citadel_trader",
+      "@kurdistan_st_fam",
+      "@dream_city_resident",
+      "@shorsh_commuter",
+      "@minare_park_local"
+    ],
+    "ticker_prefix": "EBL"
+  },
   "city_id": "erbil",
   "city_name": "Erbil",
   "tier": "hard",

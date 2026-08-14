@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇸🇴",
+    "platform": "X / Facebook",
+    "media": {
+      "handle": "@garoweonline",
+      "label": "Garowe Online",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@VillaSomalia_W",
+      "label": "Villa Somalia Watch",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@DaljirRelief",
+        "label": "Daljir Relief"
+      },
+      {
+        "handle": "@MogadishuRising",
+        "label": "Mogadishu Rising"
+      },
+      {
+        "handle": "@HornPeace",
+        "label": "Horn Peace"
+      }
+    ],
+    "citizens": [
+      "@hamarweyne_trader",
+      "@bakara_market",
+      "@lido_beach_local",
+      "@kaaraan_resident",
+      "@wadajir_family",
+      "@hodan_commuter"
+    ],
+    "ticker_prefix": "MGQ"
+  },
   "city_id": "mogadishu",
   "city_name": "Mogadishu",
   "tier": "extreme",

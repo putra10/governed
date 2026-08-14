@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇮🇷",
+    "platform": "Telegram / X",
+    "media": {
+      "handle": "@IranIntlFa",
+      "label": "Iran International",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@MajlisWatch",
+      "label": "Majlis Observer",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@MahsaVoice",
+        "label": "Women Life Freedom"
+      },
+      {
+        "handle": "@TehranGreen",
+        "label": "Green Movement"
+      },
+      {
+        "handle": "@IranLabour",
+        "label": "Workers Solidarity"
+      }
+    ],
+    "citizens": [
+      "@shemiran_resident",
+      "@tehranpars_local",
+      "@yaft_abad_worker",
+      "@jordan_st_family",
+      "@vanak_sq_trader",
+      "@navab_commuter"
+    ],
+    "ticker_prefix": "THR"
+  },
   "id": "tehran",
   "name": "Tehran",
   "country": "Iran",

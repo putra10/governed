@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇰🇾",
+    "platform": "X / Facebook",
+    "media": {
+      "handle": "@caycompass",
+      "label": "Cayman Compass",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@CIGovWatch",
+      "label": "CIG Monitor",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@AffordableCayman",
+        "label": "Affordable Cayman"
+      },
+      {
+        "handle": "@ReefWatchKY",
+        "label": "Reef Watch"
+      },
+      {
+        "handle": "@SaveEastEnd",
+        "label": "East End Voice"
+      }
+    ],
+    "citizens": [
+      "@george_town_local",
+      "@bodden_town_fam",
+      "@seven_mile_worker",
+      "@west_bay_native",
+      "@east_end_villager",
+      "@camana_bay_expat"
+    ],
+    "ticker_prefix": "GCM"
+  },
   "city_id": "cayman_islands",
   "city_name": "Cayman Islands",
   "tier": "hard",

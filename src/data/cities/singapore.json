@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇸🇬",
+    "platform": "X / Threads",
+    "media": {
+      "handle": "@STimes",
+      "label": "Straits Times",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@ParliamentSG",
+      "label": "Parliament Watch",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@BTO_5Years",
+        "label": "Housing Advocates"
+      },
+      {
+        "handle": "@CyclistsSG",
+        "label": "Cyclists SG"
+      },
+      {
+        "handle": "@WorkersPartyFan",
+        "label": "Opposition Watch"
+      }
+    ],
+    "citizens": [
+      "@tampines_auntie",
+      "@buona_vista_grad",
+      "@jurong_kopitiam",
+      "@amk_teacher",
+      "@bedok_uncle",
+      "@clementi_parent"
+    ],
+    "ticker_prefix": "SGP"
+  },
   "id": "singapore",
   "name": "Singapore",
   "country": "Singapore",

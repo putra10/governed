@@ -5,7 +5,7 @@ import mediaScandal from '../../Hardcoded things/media_scandal.json';
 import politicalPressure from '../../Hardcoded things/political_pressure.json';
 import publicProtest from '../../Hardcoded things/public_protest.json';
 import followupProblems from '../../Hardcoded things/followup_problems.json';
-import { randomPick } from '../utils/random.js';
+import { randomPick, random } from '../utils/random.js';
 
 // _domain maps a problem to the advisor whose trust gates it (null = always visible)
 // Follow-up problems (_followup) never enter the random pool — they unlock when
@@ -79,6 +79,14 @@ export function getGenericProblemById(id, city) {
   return normalizeProblem(prob, city);
 }
 
+// City-specific decisions live in the city JSON (city.decisions), separate from
+// the shared generic pool. Used both for carryover lookup and the daily draw.
+export function getCityDecisionById(id, city) {
+  const dec = (city?.decisions ?? []).find(d => d.id === id);
+  if (!dec) return null;
+  return normalizeProblem(dec, city);
+}
+
 export function getNextGenericProblem(state) {
   if (!state.city) return null;
 
@@ -89,7 +97,8 @@ export function getNextGenericProblem(state) {
     !state.pastDecisions.some(p => p.decisionId === id)
   );
   if (unresolvedId) {
-    const unresolvedProb = getGenericProblemById(unresolvedId, state.city);
+    const unresolvedProb = getGenericProblemById(unresolvedId, state.city)
+      ?? getCityDecisionById(unresolvedId, state.city);
     if (unresolvedProb) return unresolvedProb;
   }
 
@@ -112,6 +121,37 @@ export function getNextGenericProblem(state) {
     state.lastPresentTurn = state.turn;
     console.log(`[Problem] Follow-up surfaces: ${followup.id}`);
     return normalizeProblem(followup, state.city);
+  }
+
+  // City-specific decisions: the hand-authored problems in the city JSON get
+  // mixed into the daily draw, but capped so they never dominate — at most
+  // ~30-40% of a game's problems come from the city's own file; the rest are
+  // the shared generic pool. Respects turn_available and unlock_flag.
+  const cityDecisions = state.city.decisions ?? [];
+  if (cityDecisions.length) {
+    const cityIds = new Set(cityDecisions.map(d => d.id));
+    const usedCity = state.presentedDecisions.filter(id => cityIds.has(id)).length;
+    const EXPECTED_PROBLEMS = 9; // ~12 turns minus the 3 crisis-only turns (4/8/12)
+    const CITY_DECISION_CAP = Math.round(EXPECTED_PROBLEMS * 0.35); // ≈ 30-40%
+    if (usedCity < CITY_DECISION_CAP) {
+      const eligibleCity = cityDecisions.filter(d =>
+        !state.pastDecisions.some(past => past.decisionId === d.id) &&
+        !state.presentedDecisions.includes(d.id) &&
+        (d.turn_available ?? 1) <= state.turn &&
+        (!d.unlock_flag || state.flags?.[d.unlock_flag])
+      );
+      // Coin-flip whether today's new problem is a city decision, so they're
+      // spread across the term rather than front-loaded until the cap.
+      if (eligibleCity.length && random() < 0.5) {
+        const chosen = randomPick(eligibleCity);
+        state.presentedDecisions.push(chosen.id);
+        if (!state.problemDeadlines) state.problemDeadlines = {};
+        state.problemDeadlines[chosen.id] = state.turn;
+        state.lastPresentTurn = state.turn;
+        console.log(`[Problem] City decision surfaces: ${chosen.id}`);
+        return normalizeProblem(chosen, state.city);
+      }
+    }
   }
 
   // Surface a new eligible problem

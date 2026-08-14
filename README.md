@@ -4,7 +4,7 @@
 
 **GOVERNED** is a browser-based political governance simulator. You are appointed governor of a city in crisis. Survive a 12-turn term — keep your approval above zero, manage scandals, balance the public budget and your own off-books wallet, and decide every turn how dirty your hands are willing to get.
 
-Play it live → **[putra10.github.io/governed](https://putra10.github.io/governed/)**
+Play it live → **[governed-bice.vercel.app](https://governed-bice.vercel.app/)**
 
 ---
 
@@ -86,13 +86,21 @@ The engine never touches the DOM. All state lives in `game-state.js`; all render
 **Interface Design:** Claude Opus 4.8  
 **Engine Development:** Claude Sonnet 4.6, Kimi K2.6  
 
-Development Assistance — AI Systems:
-- Claude Fable 5, Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 4.6 (Anthropic)
+Development Assistance, AI Systems:
+- Claude Opus 5, Claude Fable 5, Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 4.6 (Anthropic)
 - Gemini 3.1 Pro, Gemini 3.5 Flash (Google)
 - GPT-5.5 (OpenAI)
 - DeepSeek-V3 (DeepSeek)
 - Kimi K2.6 (Moonshot AI)
 - Qwen 3.7 Pro, Qwen 3.6 27B (Alibaba Cloud)
+
+Sound Effects:
+- [Mixkit](https://mixkit.co/free-sound-effects/) under the Mixkit Free License: interface, typewriter, camera, coins, and city ambience
+- [Pixabay](https://pixabay.com/sound-effects/) under the Pixabay Content License: "newspaper flipping" by finneganmilla, "Crowd noise" by JARASNAT
+
+Per-file sources are listed in [`static/sfx/CREDITS.md`](static/sfx/CREDITS.md). All audio was
+trimmed and loudness matched for the web; neither licence permits redistributing it as a
+standalone sound library. Icons are based on [Tabler Icons](https://tabler.io/icons) (MIT).
 
 Built with Vite and vanilla JavaScript.
 

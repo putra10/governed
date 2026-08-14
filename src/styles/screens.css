@@ -1392,6 +1392,212 @@
   pointer-events: none;
 }
 
+/* ── First-term tutorial — coach marks ─────────────────────────────────── */
+
+.tut-anchor {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+  border-radius: var(--radius-md);
+  animation: tutPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes tutPulse {
+  0%, 100% { outline-color: var(--color-accent); }
+  50%      { outline-color: color-mix(in srgb, var(--color-accent) 35%, transparent); }
+}
+
+.tut-card {
+  position: fixed;
+  left: 50%;
+  bottom: 1.25rem;
+  transform: translateX(-50%);
+  width: min(30rem, calc(100vw - 2rem));
+  z-index: 10000;
+  background: var(--news-paper);
+  color: var(--news-ink);
+  border: 1px solid var(--color-border-light);
+  border-top: 3px solid var(--color-accent);
+  box-shadow: var(--shadow-lg);
+  padding: 0.9rem 1.1rem 1rem;
+}
+
+.tut-kick {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: .24em;
+  color: var(--color-accent);
+  margin-bottom: 0.35rem;
+}
+
+.tut-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 0.35rem;
+}
+
+.tut-text {
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--news-muted);
+}
+
+.tut-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 0.75rem;
+}
+
+.tut-next {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.7rem;
+  letter-spacing: .18em;
+  color: var(--news-paper);
+  background: var(--color-accent);
+  border: none;
+  padding: 0.55rem 1.1rem;
+  cursor: pointer;
+}
+
+.tut-next:hover { filter: brightness(1.1); }
+
+.tut-skip {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: .14em;
+  color: var(--news-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.tut-skip:hover { color: var(--news-ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tut-anchor { animation: none; }
+}
+
+/* ── How to Play — full-page orientation dossier ───────────────────────── */
+
+.howto-screen {
+  overflow-y: auto;
+  background: var(--color-bg);
+}
+
+.ht-wrap {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 1.5rem 1.25rem 3rem;
+}
+
+.ht-masthead {
+  background: var(--news-paper);
+  color: var(--news-ink);
+  border: 1px solid var(--color-border-light);
+  box-shadow: var(--shadow-md);
+  padding: 1.25rem 1.5rem 1.5rem;
+  margin-bottom: 1.25rem;
+  position: relative;
+}
+
+.ht-back {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: .12em;
+  background: none;
+  border: 1px solid var(--news-muted);
+  color: var(--news-muted);
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+.ht-back:hover { color: var(--news-ink); border-color: var(--news-ink); }
+
+.ht-kick {
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  letter-spacing: .26em;
+  text-transform: uppercase;
+  color: var(--news-muted);
+}
+
+.ht-title {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(1.75rem, 6vw, 3rem);
+  line-height: 1.05;
+  margin: 0.35rem 0 0.4rem;
+  border-bottom: 3px double var(--news-rule);
+  padding-bottom: 0.5rem;
+}
+
+.ht-sub {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 0.9rem;
+  color: var(--news-muted);
+}
+
+.ht-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(21rem, 1fr));
+  gap: 1rem;
+}
+
+.ht-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--news-rule);
+  box-shadow: var(--shadow-sm);
+  padding: 1rem 1.15rem 1.1rem;
+}
+
+.ht-card-kick {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  color: var(--color-accent);
+  margin-bottom: 0.6rem;
+}
+
+.ht-card p {
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  margin: 0 0 0.6rem;
+}
+
+.ht-card p:last-child { margin-bottom: 0; }
+
+.ht-card strong { color: var(--color-text); }
+
+.ht-card ol {
+  margin: 0 0 0.6rem 1.2rem;
+  padding: 0;
+}
+
+.ht-card li {
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--color-text-secondary);
+  margin-bottom: 0.35rem;
+}
+
+.ht-foot {
+  text-align: center;
+  margin-top: 1.75rem;
+}
+
+.ht-stamp { display: inline-block; }
+
 .md-kick {
   font-family: var(--font-mono);
   font-size: 0.5rem;
@@ -1508,7 +1714,8 @@
 
 .menu-link {
   font-size: 0.5625rem;
-  color: var(--color-border-light);
+  /* Opposite of the theme surface: dark ink on light, light ink on dark */
+  color: var(--color-text);
   letter-spacing: .1em;
   cursor: pointer;
   transition: color .15s;
@@ -2897,6 +3104,21 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
+  }
+
+  /* How to Play is a long document — it must scroll on phones. This block is
+     appended after the generic .screen{overflow:hidden}, so it wins. */
+  .howto-screen {
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ht-wrap {
+    padding: 1rem 1rem 3rem;
+  }
+
+  .ht-grid {
+    grid-template-columns: 1fr;
   }
 
   /* Fixed-size rows */

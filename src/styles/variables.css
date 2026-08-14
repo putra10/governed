@@ -26,16 +26,8 @@
   --color-green-bg: #e6f0e6;
   --color-amber-bg: #f5edda;
   --color-blue: #1f5fa8;
-  --space-xs: 4px;
-  --space-sm: 8px;
-  --space-md: 12px;
-  --space-lg: 16px;
-  --space-xl: 24px;
-  --space-xxl: 32px;
-  --radius-sm: 0px;
-  --radius-md: 3px;
-  --radius-lg: 4px;
-  --radius-xl: 6px;
+  --space-xs: 4px; --space-sm: 8px; --space-md: 12px; --space-lg: 16px; --space-xl: 24px; --space-xxl: 32px;
+  --radius-sm: 0px; --radius-md: 3px; --radius-lg: 4px; --radius-xl: 6px;
   --shadow-sm: 0 1px 2px rgba(40, 34, 22, 0.06);
   --shadow-md: 0 2px 8px rgba(40, 34, 22, 0.10);
   --shadow-lg: 0 8px 28px rgba(40, 34, 22, 0.14);

@@ -1,9 +1,11 @@
+import { Tutorial } from '../components/tutorial.js';
+
 export class MenuScreen {
   static render(state) {
     // Morning Desk: the governor's desk on day zero. The ambient citizen feed
     // (#menu-feed-layer, spawned in bind) keeps cycling behind everything.
     return `
-      <div class="screen menu-screen md">
+      <div class="screen menu-screen md md-open">
         <div class="menu-feed-layer" id="menu-feed-layer"></div>
 
         <div class="md-center">
@@ -36,13 +38,23 @@ export class MenuScreen {
 
   static bind(container, handlers) {
     container.querySelector('#btn-play')?.addEventListener('click', () => {
-      handlers.goToCitySelect();
+      // Brand-new player (empty career record): walk them through their
+      // first two turns in office.
+      Tutorial.armIfNewPlayer();
+      const screen = container.querySelector('.menu-screen');
+      const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches
+        || window.GOVERNED?.state?.settings?.reduceMotion;
+      if (reduce || !screen) { handlers.goToCitySelect(); return; }
+      // Descend into the world: the desk pushes past the paper, then city-select
+      // mounts and the map descends in.
+      screen.classList.add('md-exit');
+      setTimeout(() => handlers.goToCitySelect(), 460);
     });
     container.querySelector('#btn-settings')?.addEventListener('click', () => {
       handlers.goToSettings();
     });
     container.querySelector('#btn-howto')?.addEventListener('click', () => {
-      this.showHowToPlay(container);
+      handlers.goToHowTo();
     });
     container.querySelector('#btn-credits')?.addEventListener('click', () => {
       this.showCredits(container);
@@ -196,54 +208,6 @@ export class MenuScreen {
 
   // -- Modals ---------------------------------------------------------------
 
-  static showHowToPlay(container) {
-    const overlay = document.createElement('div');
-    overlay.className = 'modal-overlay';
-    overlay.innerHTML = `
-      <div class="modal-box">
-        <div class="modal-title">HOW TO PLAY</div>
-        <div class="modal-body">
-          <p><strong>JOB.</strong> You are governor. Survive <strong>12 turns</strong>. Approval hits 0% and you're recalled. How clean your hands stay is up to you.</p>
-
-          <p><strong>EACH TURN.</strong> You face a strict sequence of events each day.</p>
-          <ol>
-            <li><strong>The Morning Paper:</strong> Read yesterday's fallout and see who's talking to the press.</li>
-            <li><strong>The Dispatch:</strong> Face the day's problem. You have <strong>3 hours/day</strong> to spend: take a meeting with a named player, get an advisor's private read, or work the back channel (each costs one hour). Then you must make a decision: SAFE is expensive, BOLD is risky, CHAOS is cheap and unhinged.</li>
-            <li><strong>The Black Market:</strong> Off-the-books fixers may offer deals. Buy, sell, or walk away.</li>
-            <li><strong>Urban Unrest:</strong> If the city is furious and broke, strikes or riots may break out requiring immediate action.</li>
-            <li><strong>Scandals:</strong> Finally, any breaking scandals hit your desk. You must suppress, accept, or manage the story before the day ends.</li>
-          </ol>
-          <p>Crises hit on turns <strong>4, 8 and 12</strong>; they cannot be ignored.</p>
-          <p><strong>ADVISORS.</strong> Each has trust and a hidden agenda (at 80, they betray you). They argue their advice in chat with reasons — and a restless advisor's pick may be designed to hurt you, so watch the agenda bar. Trust is <strong>earned, not farmed</strong>: take the option an advisor recommends in their domain and they warm to you (overrule them and it erodes — harder each time in a row); fund their ministry when they ask; or deepen things in the back channel (with diminishing returns). <strong>Chatting and consulting are just talk</strong> — they cost nothing and grant no trust. Ignore advice and pay for it, and a smug "I told you so" lands in your messages the next morning — red badge and all.</p>
-
-          <p><strong>BACK CHANNEL.</strong> In any advisor's chat: get closer (all the way to romance — loyal, useful, and one leaked photo from disaster), run a corrupt pact, launder the trail, threaten, leak dirt, or throw someone under the bus. One dirty move per turn, and <strong>every back-channel move is paid from your personal funds</strong> — never the city budget. Lovers and crime partners are <strong>needy</strong>: most turns one wants something, and a long-running, fat scheme can curdle into the partner <strong>blackmailing you</strong> — pay for silence, or call their bluff and watch them run to the investigators.</p>
-
-          <p><strong>SCANDALS.</strong> Suppress them with money, accept the hit, or manage the story with a response. Ignore one and it runs at full force tomorrow. Career-ending scandals offer only a 25% miracle — or resignation. The final report names the scandal that ended you.</p>
-
-          <p><strong>STEP DOWN.</strong> Done with this term? Open your <em>most trusted advisor's</em> chat and choose <strong>Step down from office</strong> — you resign on your own terms, any turn, no scandal required.</p>
-
-          <p><strong>SCRUTINY.</strong> Every scandal and every scheme raises the press's attention: MURMURS &rarr; WATCHED &rarr; INVESTIGATED &rarr; UNDER SIEGE. High scrutiny makes everything leak faster; three turns under siege ends you. Stay clean to cool off — or address the nation, sacrifice a colleague, or pay to make files disappear.</p>
-
-          <p><strong>BLACK MARKET.</strong> Some nights after your decision, dealers knock: bought approval, wiretaps, fixers, militia payoffs, or cash for pieces of your city. Every deal works. Every deal raises scrutiny. Every deal can go wrong at the printed odds.</p>
-
-          <p><strong>MONEY.</strong> Taxes scale with approval. Deficits bleed approval every turn, and a broke, hated city riots. Contracts and emergency powers are your lifelines. The city budget is <em>public</em> money — what you govern with.</p>
-          <p><strong>PERSONAL FUNDS.</strong> You also keep an <em>off-books wallet</em>. It starts at 30% of the city's opening treasury (your first paycheck), and a salary — 4% of the city budget, at least 1M — lands on turns 3, 5, 7, 9 and 11. This wallet pays for every dirty move, and corrupt skims flow straight into it. The bridge runs both ways: from your sidebar you can <strong>donate</strong> personal money back into the city treasury for <strong>+1% approval</strong> and a flattering front page tomorrow. Every coin you pocket — or burn on a leak — is a coin that can't save the city later.</p>
-          <p><strong>CORRUPT PACTS.</strong> A pact with a trusted advisor skims money into your wallet every turn while reading as loyalty. The paper trail <em>never resets</em>, so discovery odds climb the longer it runs and the eventual scandal scales from minor to career-ending. You can run <strong>several pacts at once</strong> for compounding income — and compounding risk. <strong>Launder the trail</strong> (30M) rolls the discovery clock back and cools scrutiny.</p>
-          <p><strong>RAIDS.</strong> Corruption has no separate meter — running schemes push your <strong>SCRUTINY</strong> up like everything else. Once the press is <strong>INVESTIGATING</strong> or you're <strong>UNDER SIEGE</strong>, investigators can <strong>raid</strong>: every active pact blown open at once, half your slush seized. The more schemes you run, the faster the heat climbs and the bigger the blast. Launder, wind schemes down, or lie low to cool off.</p>
-
-          <p><strong>25 CITIES</strong>, five difficulty tiers — from stable and well-funded to war zones where the city is on fire before you arrive. Each has its own advisors, scandals, and voice.</p>
-
-          <p><strong>YOUR NAME.</strong> The name you choose threads through the headlines, your advisors' greetings, the protest placards, and the history books. Prefer the dark? <strong>Settings &rarr; Display &rarr; Theme</strong> switches between light and dark — both built to stay readable in sunlight.</p>
-
-          <p>Finish at <strong>65%+ approval</strong> for the good ending. Finish at all for an honest one. The final report remembers everything — including what happened in the back rooms.</p>
-        </div>
-        <button class="modal-close" id="modal-close">UNDERSTOOD</button>
-      </div>`;
-    container.querySelector('.menu-screen')?.appendChild(overlay);
-    container.querySelector('#modal-close')?.addEventListener('click', () => overlay.remove());
-    overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
-  }
-
   static showCredits(container) {
     const overlay = document.createElement('div');
     overlay.className = 'modal-overlay';
@@ -251,20 +215,27 @@ export class MenuScreen {
       <div class="modal-box">
         <div class="modal-title">CREDITS</div>
         <div class="modal-body">
-          <p><strong>GOVERNED</strong> — A Governance Simulator</p>
+          <p><strong>GOVERNED</strong>: A Governance Simulator</p>
           <p>Game Design &amp; Direction: Hunt</p>
           <p>Narrative &amp; World Design: Hunt</p>
           <p>Interface Design: Claude Opus 4.8</p>
           <p>Engine Development: Claude Sonnet 4.6, Kimi K2.6</p>
-          <p>Development Assistance — AI Systems:</p>
+          <p>Development Assistance, AI Systems:</p>
           <ul>
-            <li>Claude Fable 5, Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 4.6 (Anthropic)</li>
+            <li>Claude Opus 5, Claude Fable 5, Claude Opus 4.8, Claude Opus 4.7, Claude Sonnet 4.6 (Anthropic)</li>
             <li>Gemini 3.1 Pro, Gemini 3.5 Flash (Google)</li>
             <li>GPT-5.5 (OpenAI)</li>
             <li>DeepSeek-V3 (DeepSeek)</li>
             <li>Kimi K2.6 (Moonshot AI)</li>
             <li>Qwen 3.7 Pro, Qwen 3.6 27B (Alibaba Cloud)</li>
           </ul>
+          <p>Sound Effects:</p>
+          <ul>
+            <li>Mixkit (Mixkit Free License): interface, typewriter, camera, coins, and city ambience</li>
+            <li>Pixabay (Pixabay Content License): "newspaper flipping" by finneganmilla, "Crowd noise" by JARASNAT</li>
+          </ul>
+          <p>Icons based on Tabler Icons (MIT).</p>
+          <p>All audio was trimmed and loudness matched for the web. Neither licence permits redistributing it as a standalone sound library.</p>
           <p>Built with Vite and vanilla JavaScript.</p>
           <p>&copy; 2026 Hunt. All rights reserved.</p>
         </div>

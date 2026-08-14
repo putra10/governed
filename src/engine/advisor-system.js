@@ -265,10 +265,11 @@ export class AdvisorSystem {
     }
 
     if (demand.type === 'bigger_cut') {
+      const cut = demand.demand ?? 25;
       if (accept) {
-        s.shiftPersonal(-25);
+        s.shiftPersonal(-cut);
         advisor.trust = Math.min(100, (advisor.trust ?? 50) + 5);
-        return { ok: true, msg: `You paid ${advisor.name}'s bigger cut. (-25M, +5 trust) Partners stay loyal when fed.` };
+        return { ok: true, msg: `You paid ${advisor.name}'s bigger cut. (-${cut}M, +5 trust) Partners stay loyal when fed.` };
       }
       advisor.trust = Math.max(0, (advisor.trust ?? 50) - 8);
       advisor.pactTurns = (advisor.pactTurns ?? 0) + 1;
@@ -835,9 +836,14 @@ export class AdvisorSystem {
           } else {
             type = random() < 0.5 ? 'bigger_cut' : 'cold_feet';
           }
+          // Demands scale with the corruption income you've made together:
+          // blackmail asks for half the joint haul, a bigger cut asks for 20%.
+          const haul = advisor.totalSkimmed ?? 0;
           s.pendingPartnerDemand = {
             advisorId: advisor.id, advisorName: advisor.name, type,
-            demand: Math.max(20, Math.round((advisor.totalSkimmed ?? 0) * 0.5)),
+            demand: type === 'blackmail'
+              ? Math.max(20, Math.round(haul * 0.5))
+              : Math.max(10, Math.round(haul * 0.2)),
           };
           console.log(`[Pact] ${advisor.name} needs an answer (${type})`);
         }

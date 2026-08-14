@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇯🇵",
+    "platform": "X / LINE",
+    "media": {
+      "handle": "@asahi",
+      "label": "Asahi Shimbun",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@TokyoMetroGov",
+      "label": "Metro Gov Watch",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@HousingNowTokyo",
+        "label": "Housing Now Tokyo"
+      },
+      {
+        "handle": "@HeritageTokyo",
+        "label": "Heritage Tokyo"
+      },
+      {
+        "handle": "@CommutersUnion",
+        "label": "Commuters Union"
+      }
+    ],
+    "citizens": [
+      "@setagaya_oyaji",
+      "@shibuya_worker",
+      "@adachi_family",
+      "@nerima_parent",
+      "@koto_resident",
+      "@tama_commuter"
+    ],
+    "ticker_prefix": "TYO"
+  },
   "city_id": "tokyo",
   "city_name": "Tokyo",
   "tier": "easy",

@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇳🇬",
+    "platform": "X / Twitter",
+    "media": {
+      "handle": "@PunchNewsPaper",
+      "label": "Punch Newspapers",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@LasgovWatch",
+      "label": "LASG Monitor",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@EndSARS_Keep",
+        "label": "Reform Coalition"
+      },
+      {
+        "handle": "@MakokoVoice",
+        "label": "Makoko Community"
+      },
+      {
+        "handle": "@LagosTechNaija",
+        "label": "Tech Hub Lagos"
+      }
+    ],
+    "citizens": [
+      "@mainland_hustler",
+      "@banana_island_critic",
+      "@vi_banker_life",
+      "@ajegunle_rep",
+      "@yaba_startup_bro",
+      "@mushin_mechanic"
+    ],
+    "ticker_prefix": "Lagos"
+  },
   "id": "lagos",
   "name": "Lagos",
   "country": "Nigeria",

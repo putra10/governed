@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇺🇸",
+    "platform": "X / Twitter",
+    "media": {
+      "handle": "@NYPost",
+      "label": "New York Post",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@CityHallNews",
+      "label": "City Hall Bureau",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@HousingIsARight",
+        "label": "Housing Advocates"
+      },
+      {
+        "handle": "@TransitRiders",
+        "label": "Transit Riders"
+      },
+      {
+        "handle": "@BrooklynUnited",
+        "label": "Brooklyn United"
+      }
+    ],
+    "citizens": [
+      "@outer_borough_dad",
+      "@bronx_resident_irl",
+      "@hell_kitchen_apt",
+      "@subway_survivor",
+      "@crown_heights_mom",
+      "@harlem_homeowner"
+    ],
+    "ticker_prefix": "NYC"
+  },
   "id": "nyc",
   "name": "New York City",
   "country": "USA",

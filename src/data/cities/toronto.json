@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇨🇦",
+    "platform": "X / Bluesky",
+    "media": {
+      "handle": "@TorontoStar",
+      "label": "Toronto Star",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@CityCouncilTO",
+      "label": "City Council Watch",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@ACORN_Toronto",
+        "label": "ACORN Tenants"
+      },
+      {
+        "handle": "@TTC_Riders",
+        "label": "TTC Riders"
+      },
+      {
+        "handle": "@ClimateTO",
+        "label": "Climate Action TO"
+      }
+    ],
+    "citizens": [
+      "@scarborough_commuter",
+      "@etobicoke_homeowner",
+      "@north_york_parent",
+      "@kensington_renter",
+      "@parkdale_local",
+      "@leslieville_condo"
+    ],
+    "ticker_prefix": "YYZ"
+  },
   "id": "toronto",
   "name": "Toronto",
   "country": "Canada",

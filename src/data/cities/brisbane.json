@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇦🇺",
+    "platform": "X / Facebook",
+    "media": {
+      "handle": "@couriermail",
+      "label": "The Courier-Mail",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@BrisCityCouncil",
+      "label": "City Council Watch",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@RailBackOnTrack",
+        "label": "Rail Back On Track"
+      },
+      {
+        "handle": "@BrisFloodAction",
+        "label": "Flood Action"
+      },
+      {
+        "handle": "@GreenBrisbane",
+        "label": "Green Brisbane"
+      }
+    ],
+    "citizens": [
+      "@westend_local",
+      "@logan_commuter",
+      "@northside_parent",
+      "@bayside_homeowner",
+      "@fortitude_renter",
+      "@ipswich_worker"
+    ],
+    "ticker_prefix": "BNE"
+  },
   "city_id": "brisbane",
   "city_name": "Brisbane",
   "tier": "easy",

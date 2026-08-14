@@ -106,7 +106,9 @@ export class MessengerScreen {
             <div class="qrs">
               ${qrs.slice(0, 4).map((qr, i) => {
       const dng = trust < 40 && i >= 2 ? 'dng' : '';
-      return `<div class="qr ${dng}" data-qr-index="${i}">${qr}</div>`;
+      // <button>, not <div>: these are the primary controls on the screen and
+      // were unreachable by keyboard. The existing click listener is unchanged.
+      return `<button type="button" class="qr ${dng}" data-qr-index="${i}">${qr}</button>`;
     }).join('')}
             </div>
           </div>
@@ -159,7 +161,7 @@ export class MessengerScreen {
     return `
       <div class="consult-box">
         <button class="consult-btn" data-consult="${advisor.id}" ${noAP ? 'disabled' : ''}>
-          \u{1F50D} ${label} <span class="consult-cost">(1 hour${noAP ? ' — none left' : ''})</span>
+          ${label} <span class="consult-cost">(1 hour${noAP ? ', none left' : ''})</span>
         </button>
         <div class="consult-desc">${desc}</div>
       </div>`;
@@ -290,8 +292,9 @@ export class MessengerScreen {
       </div>`;
     }
     const isCut = d.type === 'bigger_cut';
+    const cut = d.demand ?? 25;
     const ask = isCut
-      ? `"My people are taking all the risk out there. We need a bigger cut — 25M keeps everyone smiling and silent."`
+      ? `"My people are taking all the risk out there. We need a bigger cut — 20% of what we've moved. ${cut}M keeps everyone smiling and silent."`
       : `"I don't like it. Someone's been asking questions at the depot. Maybe we go quiet for a while... maybe we stop."`;
     return `
       <div class="adv-bc partner-demand">
@@ -299,7 +302,7 @@ export class MessengerScreen {
         <div class="ld-ask">${ask}</div>
         <button class="bc-action" data-partner-demand="accept">
           <span class="bca-label">${isCut ? 'PAY THEM' : 'LIE LOW'}</span>
-          <span class="bca-note">${isCut ? '-25M personal, +5 trust' : 'No skim or discovery risk next turn'}</span>
+          <span class="bca-note">${isCut ? `-${cut}M personal, +5 trust` : 'No skim or discovery risk next turn'}</span>
         </button>
         <button class="bc-action" data-partner-demand="refuse">
           <span class="bca-label">REFUSE</span>
@@ -340,7 +343,7 @@ export class MessengerScreen {
 
     return `
       <div class="adv-bc">
-        <div class="adv-bc-header">&#x1F56F; BACK CHANNEL</div>
+        <div class="adv-bc-header">BACK CHANNEL</div>
         ${pactHtml}
         ${body}
         <div class="adv-bc-warn">One back-channel action per turn &middot; nothing here is deniable forever</div>

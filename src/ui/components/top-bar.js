@@ -22,9 +22,9 @@ export function renderTopBar(state, opts = {}) {
       <div class="masthead">GOVERNED</div>
       <div class="stats">
         <div class="stat"><span class="sl">CITY</span><span class="sv w">${(state.city?.city_name ?? '—').toUpperCase()}</span></div>
-        <div class="stat"><span class="sl">TURN</span><span class="sv a">${state.turn}</span></div>
-        <div class="stat"><span class="sl">APPROVAL</span><span class="sv ${ac}">${state.approval}%</span></div>
-        <div class="stat"><span class="sl">BUDGET</span><span class="sv ${bc}">${state.budget}M</span></div>
+        <div class="stat"><span class="sl">TURN</span><span class="sv a" data-stat="turn" data-value="${state.turn}">${state.turn}</span></div>
+        <div class="stat"><span class="sl">APPROVAL</span><span class="sv ${ac}" data-stat="approval" data-value="${state.approval}" data-suffix="%">${state.approval}%</span></div>
+        <div class="stat"><span class="sl">BUDGET</span><span class="sv ${bc}" data-stat="budget" data-value="${state.budget}" data-suffix="M">${state.budget}M</span></div>
         ${report ? '' : scrutinyHtml(state)}
         ${crises > 0 ? `<div class="stat"><span class="sl">ACTIVE</span><span class="sv r">${crises} CRISIS</span></div>` : ''}
       </div>

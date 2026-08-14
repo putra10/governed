@@ -9,7 +9,7 @@ import { ContractSystem } from './contract-system.js';
 import { MarketSystem } from './market-system.js';
 import { ActorSystem } from './actor-system.js';
 import { buildNewspaper } from './newspaper.js';
-import { getGenericProblemById } from './generic-problems.js';
+import { getGenericProblemById, getCityDecisionById } from './generic-problems.js';
 import { heatLevel, scandalChanceMult, addHeat } from './heat-system.js';
 import { logCrossGameEvent, fetchCrossGameHeadlines } from './cross-game-news.js';
 
@@ -304,7 +304,7 @@ export class TurnManager {
       if (s.problemDeadlines) delete s.problemDeadlines[id];
       s.ignoredProblems = (s.ignoredProblems ?? 0) + 1;
 
-      const prob  = getGenericProblemById(id, s.city);
+      const prob  = getGenericProblemById(id, s.city) ?? getCityDecisionById(id, s.city);
       const title = prob?.title ?? 'a city problem';
 
       if (random() < 0.5) {
@@ -336,7 +336,9 @@ export class TurnManager {
 
   resolveDecision(decisionId, optionIndex) {
     const s = this.state;
-    const decision = getGenericProblemById(decisionId, s.city);
+    // Problems come from the shared generic pool OR the city's own decisions.
+    const decision = getGenericProblemById(decisionId, s.city)
+      ?? getCityDecisionById(decisionId, s.city);
     if (!decision) { console.warn('Decision not found:', decisionId); return; }
 
     const option = decision.options[optionIndex];

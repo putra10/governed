@@ -618,7 +618,6 @@ export class DispatchScreen {
                 <div class="cards">${renderDecisionCards(decision)}</div>
                 <button class="confirm-btn" id="btn-confirm-decision" disabled>SELECT AN OPTION ABOVE</button>
                 ${renderMeetingResult(state)}
-                ${renderAddressCard(state)}
               </div>
             ` : `
               <div class="story">
@@ -631,6 +630,7 @@ export class DispatchScreen {
               </div>
               <div class="dec">
                 <div class="dec-l">YOUR DECISION</div>
+                ${renderAddressCard(state)}
                 <button class="skip-btn" id="btn-next-turn">END TURN</button>
               </div>
             `}

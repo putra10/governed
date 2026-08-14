@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇿🇦",
+    "platform": "X / Twitter",
+    "media": {
+      "handle": "@ewnreporter",
+      "label": "Eyewitness News",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@JoburgCouncil",
+      "label": "Joburg Council Watch",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@OutaSA",
+        "label": "OUTA"
+      },
+      {
+        "handle": "@SowetoElectric",
+        "label": "Soweto Electricity Crisis"
+      },
+      {
+        "handle": "@WaterCrisisJHB",
+        "label": "Water Crisis JHB"
+      }
+    ],
+    "citizens": [
+      "@soweto_resident",
+      "@sandton_commuter",
+      "@alexandra_voice",
+      "@randburg_homeowner",
+      "@hillbrow_local",
+      "@midrand_parent"
+    ],
+    "ticker_prefix": "JNB"
+  },
   "city_id": "johannesburg",
   "city_name": "Johannesburg",
   "tier": "medium",

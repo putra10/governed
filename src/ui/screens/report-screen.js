@@ -3,6 +3,7 @@ import { govRaw, govLast } from '../../utils/governor.js';
 import { pickClosingRemark } from '../../utils/closing-remark.js';
 import { pickLegacy, pickClipping } from '../../utils/report-content.js';
 import { typeText } from '../../utils/typewriter.js';
+import { flapReveal } from '../../utils/animate.js';
 import { getGenericProblemById } from '../../engine/generic-problems.js';
 
 const LVL = { red: 'var(--color-red)', reddim: 'var(--color-red-dim)', amber: 'var(--color-amber)', green: 'var(--color-green)', dim: 'var(--color-text-muted)' };
@@ -62,7 +63,7 @@ function relationNews(a) {
 export class ReportScreen {
   static render(state) {
     const scandalExit = state.endReason === 'career_ending_scandal';
-    const walkedAway  = state.endReason === 'resigned';
+    const walkedAway = state.endReason === 'resigned';
     const resigned = scandalExit || walkedAway;
     const recalled = !resigned && (state.endReason === 'recalled' || state.approval <= 0);
 
@@ -181,7 +182,7 @@ export class ReportScreen {
       const dSrc = (dd.skimmed ? 1 : 0) + (dd.sold ? 2 : 0);
       const dDesc = dSrc === 1 ? 'diverted from the treasury'
         : dSrc === 2 ? 'made selling city assets on the black market'
-        : 'in dirty income — treasury skims and black-market sales';
+          : 'in dirty income — treasury skims and black-market sales';
       anomalies.push(`{R:${dirtyMoney}M} ${dDesc} — funds unaccounted`);
     }
     if ((dd.threats ?? 0) > 0) anomalies.push(`${dd.threats} subject(s) coerced into compliance`);
@@ -198,7 +199,7 @@ export class ReportScreen {
         <div class="sst"><strong>${endSc.title}</strong>${endSc.description ? ` — ${endSc.description}` : ''}</div>
       </div>` : '';
 
-    const shareText = `${subject} — ${stampWord} · ${state.approval}% · ${state.city?.city_name ?? ''} · Relevance: ${classification}. GOVERNED — putra10.github.io/governed`;
+    const shareText = `${subject} — ${stampWord} · ${state.approval}% · ${state.city?.city_name ?? ''} · Relevance: ${classification}. GOVERNED — governed-bice.vercel.app`;
 
     // ── Verdict overlay payload ──
     const verdict = walkedAway ? 'RESIGNED' : scandalExit ? 'RESIGNED IN DISGRACE' : recalled ? 'RECALLED' : 'TERM COMPLETE';
@@ -278,7 +279,6 @@ export class ReportScreen {
             <div class="sv2-arrow hidden" id="rvarrow"></div>
             <button class="sv2-cta hidden" id="rvcta">VIEW FINAL REPORT &#9656;</button>
           </div>
-          <div class="sv-verdict-skip" id="rvskip">SKIP &#9656;</div>
         </div>
         ${renderTopBar(state, { report: true })}
         <div class="report-screen">
@@ -306,7 +306,7 @@ export class ReportScreen {
                 <div class="dsr-verdict-strip"><strong>${outcomeTitle}.</strong> ${outcomeDesc}</div>
                 <div class="dsr-grid2">
                   <div class="dsr-mini"><span class="ml">City reaction</span><span class="mv" style="color:${cityCol}">${cityReaction}</span></div>
-                  <div class="dsr-mini"><span class="ml">Relevance index</span><span class="mv big" style="color:${LVL[tone]}">${state.approval}</span></div>
+                  <div class="dsr-mini"><span class="ml">Relevance index</span><span class="mv big" data-flap="${state.approval}" style="color:${LVL[tone]}">${state.approval}</span></div>
                 </div>
                 <div class="dsr-ph">Legacy</div>
                 <div class="dsr-legacy">${legacy}</div>
@@ -322,8 +322,8 @@ export class ReportScreen {
                   <div class="clip-deck">${clip.deck}</div>
                   <div class="clip-pull">&ldquo;${clip.pull}&rdquo;</div>
                   ${scandalSheet
-                    ? `<div class="clip-sub">Also in this edition</div><div class="clip-briefs">${scandalSheet}</div>`
-                    : `<div class="clip-sub clean">A quiet term &mdash; nothing else made the front page.</div>`}
+        ? `<div class="clip-sub">Also in this edition</div><div class="clip-briefs">${scandalSheet}</div>`
+        : `<div class="clip-sub clean">A quiet term &mdash; nothing else made the front page.</div>`}
                 </div>
               </div>
 
@@ -331,7 +331,7 @@ export class ReportScreen {
               <div class="dsr-panel" data-panel="persons">
                 <div class="dsr-ph">Signal Analysis &middot; Departmental</div>
                 <div class="dsr-sig">
-                  ${domains.map(d => `<div class="sig-row"><span class="sig-n">${d.name}</span><span class="sig-bar"><i data-w="${d.score}" style="background:${d.col}"></i></span><span class="sig-pc" style="color:${d.col}">${d.score}</span></div>`).join('')}
+                  ${domains.map(d => `<div class="sig-row"><span class="sig-n">${d.name}</span><span class="sig-bar"><i data-w="${d.score}" style="background:${d.col}"></i></span><span class="sig-pc" data-flap="${d.score}" style="color:${d.col}">${d.score}</span></div>`).join('')}
                 </div>
                 <div class="dsr-ph">Associated Persons &middot; Watchlist</div>
                 <div class="dsr-watch">${watchHTML}</div>
@@ -379,6 +379,9 @@ export class ReportScreen {
       container.querySelectorAll('.dsr-tab').forEach(x => x.classList.toggle('active', x === t));
       container.querySelectorAll('.dsr-panel').forEach(p => p.classList.toggle('active', p.dataset.panel === tab));
       if (tab === 'persons') fillBars();
+      // Re-flip the board every time a panel is shown so it feels live.
+      const panel = container.querySelector(`.dsr-panel[data-panel="${tab}"]`);
+      if (panel) flapReveal(panel);
     }));
 
     // Click-to-declassify
@@ -422,14 +425,19 @@ export class ReportScreen {
       }
     });
 
-    const dropStamp = () => container.querySelector('.dsr')?.classList.add('stamped');
+    const dropStamp = () => {
+      container.querySelector('.dsr')?.classList.add('stamped');
+      // Flip the initially-shown panel's numbers once the file is revealed.
+      const active = container.querySelector('.dsr-panel.active');
+      if (active) flapReveal(active);
+    };
 
     // Verdict reveal overlay
     const ov = container.querySelector('#sv-verdict');
     if (!ov) { dropStamp(); return; }
     const $ = id => container.querySelector(id);
     const box = $('#rvbox'), title = $('#rvtitle'), body = $('#rvbody'),
-          text = $('#rvtext'), line = $('#rvline'), arrow = $('#rvarrow'), cta = $('#rvcta');
+      text = $('#rvtext'), line = $('#rvline'), arrow = $('#rvarrow'), cta = $('#rvcta');
     const d = ov.dataset;
     const timers = [];
     let stopTyping = null, dismissed = false;
@@ -443,9 +451,10 @@ export class ReportScreen {
       setTimeout(() => ov.remove(), 800);
       dropStamp();
     };
+    // The Samaritan verdict reveal is deliberately un-skippable: the only way
+    // forward is the CTA, which appears once the sequence finishes. No SKIP
+    // button and no click-to-dismiss.
     cta?.addEventListener('click', e => { e.stopPropagation(); done(); });
-    container.querySelector('#rvskip')?.addEventListener('click', e => { e.stopPropagation(); done(); });
-    ov.addEventListener('click', done);
 
     const startVerdict = () => {
       at(1200, () => { body.innerHTML = 'COMPILING FINAL REPORT'; });
@@ -460,7 +469,6 @@ export class ReportScreen {
       at(5600, () => {
         text.classList.add('sv2-remark');
         stopTyping = typeText(text, d.comment, { speed: 24, done: () => { cta.classList.remove('hidden'); } });
-        container.querySelector('#rvskip')?.classList.add('hidden');
       });
     };
 
@@ -485,8 +493,8 @@ export class ReportScreen {
   static async _makeNewsCard(tab, d) {
     const W = 1080, H = 1920;
     const PAPER = '#f0ead9', CLIPPAPER = '#efe7d2', INK = '#211c14', MUTE = '#5c5341',
-          RULE = '#b5ab8e', RED = '#7a1f12', GREEN = '#3b6d11', AMBER = '#92640b',
-          TAPE = 'rgba(197,183,142,.6)';
+      RULE = '#b5ab8e', RED = '#7a1f12', GREEN = '#3b6d11', AMBER = '#92640b',
+      TAPE = 'rgba(197,183,142,.6)';
     const TONE = d.tone === 'green' ? GREEN : d.tone === 'amber' ? AMBER : RED;
     const SERIF = "'IBM Plex Serif', serif", MONO = "'IBM Plex Mono', monospace";
     try { if (document.fonts && document.fonts.ready) await document.fonts.ready; } catch { /* ignore */ }
@@ -675,7 +683,7 @@ export class ReportScreen {
     c.font = `italic 700 31px ${SERIF}`; c.fillStyle = INK;
     c.fillText('What does your file say?', W / 2, 1806);
     c.font = `400 22px ${MONO}`; c.fillStyle = MUTE;
-    c.fillText('GOVERNED · putra10.github.io/governed', W / 2, 1850);
+    c.fillText('GOVERNED · governed-bice.vercel.app', W / 2, 1850);
 
     return await new Promise((res, rej) => cv.toBlob(b => b ? res(b) : rej(new Error('toBlob failed')), 'image/png'));
   }

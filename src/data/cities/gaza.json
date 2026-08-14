@@ -1,8 +1,63 @@
 {
+  "persona": {
+    "flag": "🇵🇸",
+    "platform": "X / Telegram",
+    "media": {
+      "handle": "@AlJazeera",
+      "label": "Al Jazeera",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@UNOCHANews",
+      "label": "OCHA Reports",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@GazaAidNow",
+        "label": "Gaza Aid Coalition"
+      },
+      {
+        "handle": "@MedicsGaza",
+        "label": "Medical Workers"
+      },
+      {
+        "handle": "@UNRWA_Field",
+        "label": "UNRWA Field"
+      }
+    ],
+    "citizens": [
+      "@north_gaza_family",
+      "@rafah_camp_voice",
+      "@shujayya_resident",
+      "@jabalia_survivor",
+      "@khan_yunis_local",
+      "@deir_balah_doc"
+    ],
+    "ticker_prefix": "GZA"
+  },
   "id": "gaza",
   "name": "Gaza",
   "country": "Palestine",
   "tier": "extreme",
+  "public_feed_persona": {
+    "flag": "🇵🇸",
+    "platform": "X / Telegram",
+    "media":    { "handle": "@AlJazeera",  "label": "Al Jazeera",          "badge": "mn", "ck": "ck-g" },
+    "politics": { "handle": "@UNOCHANews", "label": "OCHA Reports",        "badge": "pn", "ck": "ck-s" },
+    "activists": [
+      { "handle": "@GazaAidNow",  "label": "Gaza Aid Coalition" },
+      { "handle": "@MedicsGaza",  "label": "Medical Workers"    },
+      { "handle": "@UNRWA_Field", "label": "UNRWA Field"        }
+    ],
+    "citizens": [
+      "@north_gaza_family", "@rafah_camp_voice", "@shujayya_resident",
+      "@jabalia_survivor", "@khan_yunis_local", "@deir_balah_doc"
+    ],
+    "ticker_prefix": "GZA"
+  },
   "primary_problems": [
     "Active warzone",
     "Humanitarian collapse",

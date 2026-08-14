@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇷🇺",
+    "platform": "Telegram / VK",
+    "media": {
+      "handle": "@vlru_news",
+      "label": "VL.ru",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@PrimoryeWatch",
+      "label": "Primorye Krai Monitor",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@SaveTaiga_DV",
+        "label": "Taiga Watch"
+      },
+      {
+        "handle": "@FarEastLabour",
+        "label": "Workers Far East"
+      },
+      {
+        "handle": "@VladEco",
+        "label": "Eco Vladivostok"
+      }
+    ],
+    "citizens": [
+      "@egersheld_local",
+      "@churkin_worker",
+      "@vtoraya_rechka",
+      "@pervorechensky_fam",
+      "@sea_port_dockman",
+      "@russky_bridge_daily"
+    ],
+    "ticker_prefix": "VVO"
+  },
   "city_id": "vladivostok",
   "city_name": "Vladivostok",
   "tier": "hard",

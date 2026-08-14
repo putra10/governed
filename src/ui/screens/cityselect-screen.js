@@ -1,5 +1,7 @@
 import * as d3 from 'd3';
 import * as topo from 'topojson-client';
+import { prefersReducedMotion } from '../../utils/animate.js';
+import { playCity } from '../../utils/sfx.js';
 import landData from '../../data/geo/land-50m.json';
 import countriesData from '../../data/geo/countries-50m.json';
 
@@ -12,7 +14,6 @@ const CITIES = [
   { key: 'jakarta', name: 'Jakarta', tier: 'medium', color: 'var(--tier-medium)', lon: 106.87, lat: -6.21, zoomW: 160, problems: 'Governance, Climate, Traffic', flavor: 'Chaotic, exhausted, somehow still functioning.' },
   { key: 'lagos', name: 'Lagos', tier: 'medium', color: 'var(--tier-medium)', lon: 3.38, lat: 6.52, zoomW: 160, problems: 'Governance, Tech boom, Infrastructure', flavor: 'Loud, ambitious, and not taking your calls.' },
   { key: 'frankfurt', name: 'Frankfurt', tier: 'medium', color: 'var(--tier-medium)', lon: 8.68, lat: 50.11, zoomW: 160, problems: 'Migration, EU bureaucracy, Finance', flavor: 'Efficient on the outside. Quietly overwhelmed.' },
-  { key: 'jeddah', name: 'Jeddah', tier: 'medium', color: 'var(--tier-medium)', lon: 39.19, lat: 21.49, zoomW: 160, problems: 'Holy city governance, Warzone area', flavor: 'Sacred, oil-rich, and increasingly nervous.' },
   { key: 'beijing', name: 'Beijing', tier: 'medium', color: 'var(--tier-medium)', lon: 116.41, lat: 39.90, zoomW: 160, problems: 'Surveillance, Housing, Geopolitics', flavor: 'Watching you as much as you watch it.' },
   { key: 'nyc', name: 'New York City', tier: 'medium', color: 'var(--tier-medium)', lon: -74.01, lat: 40.71, zoomW: 160, problems: 'Housing, Inequality, Political chaos', flavor: 'Infinite ambition. Zero patience.' },
   { key: 'toronto', name: 'Toronto', tier: 'medium', color: 'var(--tier-medium)', lon: -79.38, lat: 43.65, zoomW: 160, problems: 'Housing crisis, Identity, Immigration', flavor: 'Polite on the outside. Housing crisis within.' },
@@ -21,8 +22,7 @@ const CITIES = [
   { key: 'cayman', name: 'George Town', tier: 'hard', color: 'var(--tier-hard)', lon: -81.37, lat: 19.29, zoomW: 160, problems: 'Housing, Inequality, Climate change', flavor: 'Offshore accounts overflowing. Locals priced out of paradise.' },
   { key: 'tehran', name: 'Tehran', tier: 'war', color: 'var(--tier-war)', lon: 51.39, lat: 35.69, zoomW: 130, problems: 'Active War, Internal faction war', flavor: 'Sanctions, strikes, and a city holding its breath.' },
   { key: 'tel_aviv', name: 'Tel Aviv', tier: 'war', color: 'var(--tier-war)', lon: 34.78, lat: 32.09, zoomW: 40, labelDx: 3, labelDy: -4, labelAnchor: 'start', problems: 'Active War, Missile threat', flavor: 'Modern, brilliant, under fire. Literally.' },
-  { key: 'crimea', name: 'Crimea', tier: 'war', color: 'var(--tier-war)', lon: 34.10, lat: 45.00, zoomW: 130, problems: 'Active warzone, Split allegiance', flavor: 'Two flags. One peninsula. No easy answers.' },
-  { key: 'gaza', name: 'Gaza', tier: 'extreme', color: 'var(--tier-extreme)', lon: 34.47, lat: 31.51, zoomW: 40, labelDx: -3, labelDy: 0, labelAnchor: 'end', problems: 'Destroyed, Active warzone', flavor: 'Survival mode only. Just endure.' },
+  { key: 'sevastopol', name: 'Sevastopol', tier: 'war', color: 'var(--tier-war)', lon: 34.10, lat: 45.00, zoomW: 130, problems: 'Active War, Regime change', flavor: 'Two flags. One peninsula. No easy answers.' },
   { key: 'caracas', name: 'Caracas', tier: 'extreme', color: 'var(--tier-extreme)', lon: -66.90, lat: 10.48, zoomW: 130, problems: 'Instability, Economic collapse', flavor: "Everything is broken. You're in charge. Good luck." },
   { key: 'mogadishu', name: 'Mogadishu', tier: 'extreme', color: 'var(--tier-extreme)', lon: 45.34, lat: 2.05, zoomW: 130, problems: 'Terrorism, Corruption, Infrastructure', flavor: 'The city is rebuilding from decades of war, but the shadows are long.' },
   { key: 'tokyo', name: 'Tokyo', tier: 'easy', color: 'var(--tier-easy)', lon: 139.69, lat: 35.68, zoomW: 160, problems: 'Aging society, Governance, Housing', flavor: 'Impeccably organized. Quietly buckling under the surface.' },
@@ -30,6 +30,8 @@ const CITIES = [
   { key: 'guatemala', name: 'Guatemala City', tier: 'hard', color: 'var(--tier-hard)', lon: -90.51, lat: 14.63, zoomW: 160, problems: 'Crime, Corruption, Migration', flavor: 'The capital the country deserves. Not the one it needs.' },
   { key: 'vladivostok', name: 'Vladivostok', tier: 'hard', color: 'var(--tier-hard)', lon: 131.92, lat: 43.12, zoomW: 160, problems: 'Isolation, Geopolitics, Sanctions', flavor: 'Russia\u2019s Pacific edge. Far from Moscow, close to the fire.' },
   { key: 'erbil', name: 'Erbil', tier: 'extreme', color: 'var(--tier-extreme)', lon: 44.00, lat: 36.19, zoomW: 160, problems: 'Conflict, Autonomy, Regional instability', flavor: 'A Kurdish city navigating empires. As always.' },
+  { key: 'suva', name: 'Suva', tier: 'easy', color: 'var(--tier-easy)', lon: 178.44, lat: -18.14, zoomW: 160, labelDx: -3, labelAnchor: 'end', problems: 'Climate, Tourism, Infrastructure', flavor: 'Rising seas, bursting pipes, and a bowl of kava.' },
+  { key: 'swansea', name: 'Swansea', tier: 'easy', color: 'var(--tier-easy)', lon: -3.94, lat: 51.62, zoomW: 160, problems: 'Identity, Regeneration, Housing', flavor: 'Rain, rugby, and Cardiff getting all the funding.' },
 ];
 
 const PLANNED_CITIES = [
@@ -42,7 +44,7 @@ const PLANNED_CITIES = [
   { name: 'Bangkok', lon: 100.52, lat: 13.75 }, { name: 'Dubai', lon: 55.30, lat: 25.20 },
   { name: 'Chisinau', lon: 28.86, lat: 47.01 }, { name: 'Djibouti', lon: 43.15, lat: 11.59 },
   { name: 'Barcelona', lon: 2.17, lat: 41.39 }, { name: 'Lima', lon: -77.04, lat: -12.04 },
-  { name: 'Swansea', lon: -3.94, lat: 51.62 }, { name: 'Ho Chi Minh', lon: 106.63, lat: 10.82 },
+  { name: 'Ho Chi Minh', lon: 106.63, lat: 10.82 },
   { name: 'Vancouver', lon: -123.12, lat: 49.28 },
   { name: 'Kampala', lon: 32.58, lat: 0.35 }, { name: 'Tunis', lon: 10.17, lat: 36.80 },
   { name: 'Casablanca', lon: -7.62, lat: 33.57 }, { name: 'Cape Town', lon: 18.42, lat: -33.93 },
@@ -51,8 +53,8 @@ const PLANNED_CITIES = [
   { name: 'Havana', lon: -82.36, lat: 23.11 },
   { name: 'Manila', lon: 120.98, lat: 14.60 }, { name: 'Chengdu', lon: 104.06, lat: 30.67 },
   { name: 'Austin', lon: -97.74, lat: 30.27 },
-  { name: 'Suva', lon: 178.44, lat: -18.14 },
-  { name: 'Falkland', lon: -58.43, lat: -51.80 }, { name: 'Perth', lon: 115.86, lat: -31.95 }
+  { name: 'Falkland', lon: -58.43, lat: -51.80 }, { name: 'Perth', lon: 115.86, lat: -31.95 },
+  { name: 'Jeddah', lon: 39.19, lat: 21.49 }, { name: 'Gaza', lon: 34.47, lat: 31.51 }
 ];
 
 const TIER_LABEL = { easy: 'EASY', medium: 'MEDIUM', hard: 'HARD', extreme: 'EXTREME', war: 'WAR ZONE' };
@@ -96,9 +98,9 @@ export class CitySelectScreen {
               <div class="cs-term-title">CITY SELECT &gt; POSTING BOARD</div>
               <input class="cs-term-search" id="cs-term-search" placeholder="search cities..." />
             </div>
-            <div class="cs-term-list cs-ledger-list" id="cs-term-list">${termList}</div>
+            <div class="cs-term-list cs-ledger-list cs-power-list" id="cs-term-list">${termList}</div>
           </div>
-          <div class="cs-map-panel" id="cs-map-panel" style="background-color: var(--map-ocean); position: relative; overflow: hidden;">
+          <div class="cs-map-panel cs-power" id="cs-map-panel" style="background-color: var(--map-ocean); position: relative; overflow: hidden;">
             <svg id="cs-worldmap" xmlns="http://www.w3.org/2000/svg"
               style="width:100%;height:100%;display:block;cursor:grab;touch-action:none">
               <!-- Giant rect behind everything for ocean color consistency -->
@@ -106,9 +108,11 @@ export class CitySelectScreen {
               <g class="countries-group"></g>
               <g class="pins-group"></g>
             </svg>
+            <div class="cs-map-veil"></div>
+            <div class="cs-map-scan"></div>
             <div class="cs-map-loading" id="cs-map-loading">LOADING MAP DATA...</div>
           </div>
-          <div class="cs-dossier">
+          <div class="cs-dossier cs-power-dossier">
             <div class="cs-term-detail" id="cs-term-detail">
               <div class="cs-td-empty" id="cs-td-empty">
                 <div class="cs-td-empty-icon">_</div>
@@ -146,6 +150,11 @@ export class CitySelectScreen {
 
   static bind(container, handlers) {
     container.querySelector('#cs-back')?.addEventListener('click', () => handlers.goToMenu());
+
+    // Power-on cascade: stagger each ledger row (tier labels + cities).
+    container.querySelectorAll('.cs-power-list > *').forEach(function (el, i) {
+      el.style.setProperty('--d', (i * 0.022).toFixed(3) + 's');
+    });
 
     // --- MATHEMATICAL LIMITS OF THE D3 MAP ---
     // The scale(153) projection specifically draws the continents exactly inside this box:
@@ -193,8 +202,18 @@ export class CitySelectScreen {
       vb.y = Math.max(WORLD_Y, Math.min(vb.y, maxY));
     }
 
-    // Call on load and window resize to constantly adjust boundaries
-    setTimeout(() => { clampVB(); applyVB(); }, 10);
+    // Call on load and window resize to constantly adjust boundaries. On first
+    // load we "descend": start zoomed all the way out, then ease to the default
+    // framing so taking office feels like dropping onto the world.
+    setTimeout(() => {
+      if (prefersReducedMotion()) { clampVB(); applyVB(); return; }
+      const rect = svg.getBoundingClientRect();
+      const sr = (rect.width ? rect.height / rect.width : 0.52) || 0.52;
+      const outW = Math.min(WORLD_W, WORLD_H / sr);
+      vb = { w: outW, h: outW * sr, x: WORLD_X + Math.max(0, (WORLD_W - outW) / 2), y: WORLD_Y };
+      clampVB(); applyVB();
+      requestAnimationFrame(() => animateToVB(getResetTarget(), 1300));
+    }, 10);
     window.addEventListener('resize', () => { clampVB(); applyVB(); });
 
     function getResetTarget() {
@@ -372,15 +391,20 @@ export class CitySelectScreen {
       tdTier.textContent = TIER_LABEL[c.tier] || c.tier.toUpperCase();
       tdTier.style.color = c.color;
       tdName.textContent = c.name;
-      tdProblems.innerHTML = c.problems.split(',').map(function (p) {
-        return '<span class="cs-td-tag" style="border-color:' + c.color + ';color:' + c.color + '">' + p.trim() + '</span>';
+      tdProblems.innerHTML = c.problems.split(',').map(function (p, i) {
+        return '<span class="cs-td-tag" style="border-color:' + c.color + ';color:' + c.color + ';animation-delay:' + (0.12 + i * 0.06).toFixed(2) + 's">' + p.trim() + '</span>';
       }).join('');
       tdFlavor.textContent = c.flavor;
       const meta = TIER_META[c.tier] || TIER_META.medium;
       tdDiffBars.innerHTML = Array.from({ length: 5 }, function (_, i) {
-        return '<span class="cs-td-bar' + (i < meta.bars ? ' active' : '') + '"' + (i < meta.bars ? ' style="background:' + c.color + '"' : '') + '/>';
+        const active = i < meta.bars;
+        return '<span class="cs-td-bar' + (active ? ' active' : '') + '" style="' + (active ? 'background:' + c.color + ';' : '') + 'animation-delay:' + (0.2 + i * 0.05).toFixed(2) + 's"/>';
       }).join('');
       tdMandate.textContent = meta.mandate;
+      // Re-trigger the slide-up + fill each time a city is previewed or selected.
+      tdContent.classList.remove('cs-td-anim');
+      void tdContent.offsetWidth;
+      tdContent.classList.add('cs-td-anim');
     }
 
     function clearDetail() {
@@ -390,6 +414,7 @@ export class CitySelectScreen {
 
     function selectCity(key) {
       selectedKey = key;
+      playCity(key); // single funnel — the list rows and the map markers both land here
       const c = CITIES_MAP[key];
       showDetail(c);
       acceptBtn.disabled = false;
@@ -503,6 +528,7 @@ export class CitySelectScreen {
 
       // Playable City pins
       const pinsG = container.querySelector('.pins-group');
+      let pinIdx = 0, pinWarIdx = 0; // stagger normal pins first, war/extreme last
       CITIES.forEach(function (c) {
         const proj = projection([c.lon, c.lat]);
         const px = proj[0], py = proj[1];
@@ -527,6 +553,8 @@ export class CitySelectScreen {
         g.dataset.key = c.key;
         g.dataset.tier = c.tier;
         g.dataset.color = c.color;
+        // Power-on stagger: normal pins ping in first, war/extreme land last.
+        g.style.animationDelay = (isWar ? (1.5 + pinWarIdx++ * 0.12) : (0.5 + pinIdx++ * 0.03)).toFixed(2) + 's';
 
         const hitCircle = document.createElementNS(ns, 'circle');
         hitCircle.setAttribute('cx', String(px));

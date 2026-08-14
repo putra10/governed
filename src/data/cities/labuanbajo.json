@@ -1,4 +1,43 @@
 {
+  "persona": {
+    "flag": "🇮🇩",
+    "platform": "X / Instagram",
+    "media": {
+      "handle": "@FloresPos",
+      "label": "Flores Pos",
+      "badge": "mn",
+      "ck": "ck-g"
+    },
+    "politics": {
+      "handle": "@PemkabMabar",
+      "label": "Manggarai Barat Gov",
+      "badge": "pn",
+      "ck": "ck-s"
+    },
+    "activists": [
+      {
+        "handle": "@KomodoSurvival",
+        "label": "Komodo Survival"
+      },
+      {
+        "handle": "@TolakReklamasi",
+        "label": "Coastal Coalition"
+      },
+      {
+        "handle": "@NelayanBajo",
+        "label": "Fishers Union"
+      }
+    ],
+    "citizens": [
+      "@warga_bajo",
+      "@nelayan_komodo",
+      "@pemandu_wisata",
+      "@kampung_ujung",
+      "@wae_kelambu_local",
+      "@batu_cermin_guide"
+    ],
+    "ticker_prefix": "LBJ"
+  },
   "city_id": "labuanbajo",
   "city_name": "Labuan Bajo",
   "tier": "medium",
