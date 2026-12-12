@@ -10,6 +10,17 @@ const NEWSWORTHY = new Set([
   'scandal', 'crisis', 'decision_bad', 'decision_good', 'betrayal', 'donation',
 ]);
 
+// Other players' rows come from a table the public key can write to, so a
+// headline is untrusted text: anyone can insert one by hand. Keep it short and
+// plain; the newspaper also escapes it before rendering.
+export const MAX_WIRE_HEADLINE = 140;
+
+export function cleanWireHeadline(raw) {
+  if (typeof raw !== 'string') return '';
+  const flat = raw.replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return flat.length > MAX_WIRE_HEADLINE ? flat.slice(0, MAX_WIRE_HEADLINE - 1) + '…' : flat;
+}
+
 // ── Headline formatters ───────────────────────────────────────────────────────
 
 const FORMATTERS = {
@@ -47,7 +58,7 @@ export async function logCrossGameEvent(state, type, extra = {}) {
   if (!state.gameId) return;
 
   const city     = state.city?.city_name ?? 'Unknown';
-  const headline = formatHeadline(type, city, extra);
+  const headline = cleanWireHeadline(formatHeadline(type, city, extra));
 
   try {
     await supabase.from('player_events').insert({
@@ -87,9 +98,13 @@ export async function fetchCrossGameHeadlines(gameId, currentCity, currentTurn) 
 
     if (error || !data?.length) return [];
 
+    const clean = data
+      .map(h => ({ ...h, headline: cleanWireHeadline(h?.headline) }))
+      .filter(h => h.headline);
+
     // One headline per event_type — no four "betrayal" stories in a row
     const seen    = new Set();
-    const deduped = data.filter(h => {
+    const deduped = clean.filter(h => {
       if (seen.has(h.event_type)) return false;
       seen.add(h.event_type);
       return true;

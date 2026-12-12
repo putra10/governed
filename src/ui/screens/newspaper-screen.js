@@ -4,6 +4,14 @@
 // headline, and a freshly broken scandal gets a red banner plus a brief box
 // telling the player it lands on their desk today.
 
+// Wire headlines come from other players' games, so they are escaped here
+// rather than trusted as HTML.
+function escapeHtml(text) {
+  return String(text ?? '').replace(/[&<>"']/g, c => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+}
+
 const TIER_LABEL = { minor: 'Minor', moderate: 'Moderate', major: 'Major', career_ending: 'Career-ending' };
 
 export function renderNewspaper(paper) {
@@ -56,7 +64,7 @@ export function renderNewspaper(paper) {
             ${(paper.crossGame ?? []).length ? `
             <div class="np-wire">
               <div class="np-wire-label">From the Wire &mdash; Other Cities</div>
-              ${paper.crossGame.map(h => `<div class="np-wire-item">${h.headline}</div>`).join('')}
+              ${paper.crossGame.map(h => `<div class="np-wire-item">${escapeHtml(h.headline)}</div>`).join('')}
             </div>` : ''}
           </div>
           <div class="np-col">
